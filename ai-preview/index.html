@@ -58,6 +58,8 @@ video,img{display:block;max-width:100%}
 .strip::after{content:"";position:absolute;top:-1px;height:4px;width:140px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--a3),var(--a1),transparent);box-shadow:0 0 18px var(--a1);animation:run 3.2s linear infinite}
 @keyframes run{from{right:-160px}to{right:100%}}
 .topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(15,6,8,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.lstrip{position:relative;z-index:30;display:block;text-align:center;padding:9px 14px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;font:800 clamp(13px,3.7vw,15px)/1.35 var(--f);text-decoration:none}
+.lstrip[hidden]{display:none}
 .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg-2);box-shadow:0 0 0 1px rgba(255,106,61,.4),0 0 22px rgba(255,46,136,.35);text-decoration:none}
 .logo span{font:700 26px/1 'Playfair Display',Georgia,serif;color:var(--ink);text-shadow:0 0 10px var(--a1),0 0 24px var(--a2);direction:ltr}
 .topbar .btn{min-height:42px;padding:0 20px;font-size:15px}
@@ -595,6 +597,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="dots-bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<a class="lstrip" id="lstrip" href="#offer">מחיר השקה עד 13.12 בחצות. אחר כך 1,140 ₪</a>
 <div class="topbar"><a class="logo" href="#top" aria-label="איב, לראש הדף"><span>e.</span></a><a class="btn" href="#offer">להצטרף לקורס</a></div>
 <main>
 <!-- 1 HERO -->
@@ -976,7 +979,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="sec center" id="offer">
   <div class="wrap">
-    <div class="cd glass" id="cd" hidden data-end="2026-11-06T22:00:00+02:00" role="timer" aria-live="off">
+    <div class="cd glass" id="cd" data-end="2026-12-14T00:00:00+02:00" role="timer" aria-live="off">
       <p class="cd-label">מחיר ההשקה נגמר בעוד</p>
       <div class="cd-n">
         <span><b id="cdD">02</b>ימים</span><i aria-hidden="true">:</i>
@@ -985,12 +988,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <span><b id="cdS">00</b>שניות</span>
       </div>
     </div>
-    <p class="sub" id="cdSub" hidden>מחיר השקה. אחריו המחיר עולה.</p>
+    <p class="sub" id="cdSub">מחיר השקה עד יום ראשון 13.12 בחצות. אחר כך המחיר עולה ב-250 ₪.</p>
     <div class="tickets">
       <div class="ticket led rec" id="tCourse">
         <span class="badge">מתאים לכם</span>
         <h3>קורס יצירה וחשיבה ב-AI</h3>
-        <div class="amount">890 ₪</div>
+        <div class="amount">890 ₪ <span class="was">1,140 ₪</span></div>
         <p class="fine pay">או עד 3 תשלומים</p>
         <ul class="incl">
           <li>26 שיעורים בשלושה חלקים: המסר, ה-AI והתאום הדיגיטלי</li>
@@ -1013,7 +1016,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="ticket led" id="tBundle">
         <span class="badge">מתאים לכם</span>
         <h3>הבאנדל: הקורס + קורס הבסיס</h3>
-        <div class="amount">1,120 ₪</div>
+        <div class="amount">1,120 ₪ <span class="was">1,370 ₪</span></div>
         <p class="fine pay">או עד 3 תשלומים</p>
         <ul class="incl">
           <li>גישה לקורס ה-AI במלואו</li>
@@ -1387,7 +1390,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var D=document.getElementById('cdD'),H=document.getElementById('cdH'),M=document.getElementById('cdM'),S=document.getElementById('cdS');
   function p(n){return (n<10?'0':'')+n;}
   function over(){
-    box.hidden=true; var sub=document.getElementById('cdSub'); if(sub) sub.hidden=true;
+    box.hidden=true; var sub=document.getElementById('cdSub'); if(sub) sub.hidden=true; var ls=document.getElementById('lstrip'); if(ls) ls.hidden=true;
     document.querySelectorAll('#offer .ticket .amount').forEach(function(a){
       var was=a.querySelector('.was'); if(!was) return;
       a.textContent=was.textContent.trim();

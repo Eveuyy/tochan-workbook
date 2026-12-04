@@ -597,7 +597,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="dots-bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<a class="lstrip" id="lstrip" href="#offer">מחיר השקה עד 13.12 בחצות. אחר כך 1,140 ₪</a>
+<a class="lstrip" id="lstrip" href="#offer">מחיר השקה. בקרוב המחיר עולה ל-1,140 ₪</a>
 <div class="topbar"><a class="logo" href="#top" aria-label="איב, לראש הדף"><span>e.</span></a><a class="btn" href="#offer">להצטרף לקורס</a></div>
 <main>
 <!-- 1 HERO -->
@@ -979,7 +979,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="sec center" id="offer">
   <div class="wrap">
-    <div class="cd glass" id="cd" data-end="2026-12-14T00:00:00+02:00" role="timer" aria-live="off">
+    <div class="cd glass" id="cd" hidden data-end="2026-12-14T00:00:00+02:00" role="timer" aria-live="off">
       <p class="cd-label">מחיר ההשקה נגמר בעוד</p>
       <div class="cd-n">
         <span><b id="cdD">02</b>ימים</span><i aria-hidden="true">:</i>
@@ -988,7 +988,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <span><b id="cdS">00</b>שניות</span>
       </div>
     </div>
-    <p class="sub" id="cdSub">מחיר השקה עד יום ראשון 13.12 בחצות. אחר כך המחיר עולה ב-250 ₪.</p>
+    <p class="sub" id="cdSub">מחיר השקה. בקרוב המחיר עולה ב-250 ₪.</p>
     <div class="tickets">
       <div class="ticket led rec" id="tCourse">
         <span class="badge">מתאים לכם</span>
@@ -1385,7 +1385,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 <script>
 (function(){
-  var box=document.getElementById('cd'); if(!box) return;
+  var box=document.getElementById('cd'); if(!box||box.hidden) return;
   var end=new Date(box.getAttribute('data-end')).getTime();
   var D=document.getElementById('cdD'),H=document.getElementById('cdH'),M=document.getElementById('cdM'),S=document.getElementById('cdS');
   function p(n){return (n<10?'0':'')+n;}

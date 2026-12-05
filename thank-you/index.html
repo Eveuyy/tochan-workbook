@@ -106,7 +106,13 @@ p:last-child { margin-bottom: 0; }
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '2014675365814954');
     fbq('track', 'PageView');
-    try{if(!sessionStorage.getItem('purchase_sent')){fbq('track','Purchase',{currency:'ILS'});sessionStorage.setItem('purchase_sent','1');}}catch(x){}
+    try{if(!sessionStorage.getItem('purchase_sent')){
+      var read=function(k,age){try{var o=JSON.parse(localStorage.getItem(k));return o&&Date.now()-o.t<age?o:null;}catch(x){return null;}};
+      var buy=read('buy',3*3600e3),ig=read('igr',7*864e5),data={currency:'ILS'};if(buy)data.value=buy.v;
+      fbq('track','Purchase',data);sessionStorage.setItem('purchase_sent','1');
+      if(buy&&ig&&/^[a-f0-9]{12}$/.test(ig.r)&&navigator.sendBeacon)navigator.sendBeacon('https://ig-auto.evecontent.co.il/p/'+ig.r+'?v='+buy.v);
+      localStorage.removeItem('buy');
+    }}catch(x){}
   </script>
   <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=2014675365814954&ev=PageView&noscript=1"

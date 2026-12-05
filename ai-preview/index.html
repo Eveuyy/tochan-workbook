@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* measurement (5.12): random code from the link sent in the Instagram message, kept in this browser to measure purchases */
+(function(){try{var u=new URL(location.href),r=u.searchParams.get('igr');if(!r)return;if(/^[a-f0-9]{12}$/.test(r))localStorage.setItem('igr',JSON.stringify({r:r,t:Date.now()}));u.searchParams.delete('igr');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(x){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דף הנחיתה של קורס ה-AI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -558,7 +560,7 @@ src="https://www.facebook.com/tr?id=2014675365814954&ev=PageView&noscript=1"
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9b8e3iupu");
 </script>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="mrng.to"]');if(!a)return;try{if(window.fbq)fbq('track','InitiateCheckout');if(window.clarity)clarity('event','checkout_click');clarity('event',a.closest('#tBundle')?'checkout_bundle':'checkout_course');}catch(x){}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="mrng.to"]');if(!a)return;try{var am=a.closest('.ticket');am=am&&am.querySelector('.amount');var n=am&&am.firstChild&&parseInt(String(am.firstChild.textContent).replace(/[^0-9]/g,''),10);if(n)localStorage.setItem('buy',JSON.stringify({v:n,t:Date.now()}));else localStorage.removeItem('buy');}catch(x){}try{if(window.fbq)fbq('track','InitiateCheckout');if(window.clarity)clarity('event','checkout_click');clarity('event',a.closest('#tBundle')?'checkout_bundle':'checkout_course');}catch(x){}},true);
 /* funnel events for Clarity (15.11): which part of the funnel people reach. Clarity only, nothing sent to the ad pixel. */
 (function(){
   function ev(n){try{if(window.clarity)clarity('event',n);}catch(x){}}

@@ -212,7 +212,7 @@ main{position:relative;z-index:1}
 .dots i.on{width:22px;background:var(--a1);box-shadow:0 0 10px var(--a1)}
 
 .ls{max-width:1100px;margin:0 auto;padding:0 16px;text-align:right}
-.ls-part{margin:44px 0 14px;font-size:clamp(19px,2.2vw,24px);font-weight:900}
+.ls-part{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:900}
 .ls-part span{display:inline-block;margin-inline-start:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
 .ls-grid{display:grid;gap:10px}
 @media (min-width:900px){.ls-grid{grid-template-columns:1fr 1fr}}
@@ -223,10 +223,13 @@ main{position:relative;z-index:1}
 .li-gift{width:84px;height:104px;border-radius:12px;display:grid;place-items:center;font-size:44px;background:rgba(255,194,61,.1);border:1px solid rgba(255,194,61,.45)}
 .li-bonus{border-color:rgba(255,194,61,.45)}
 .li-bonus .n{color:var(--a3)}
-.ls-d{margin-top:14px}
+.ls-d{margin-top:16px;padding:18px 16px;border-radius:22px;background:var(--surface);border:1px solid rgba(255,106,61,.4);box-shadow:0 0 26px -14px var(--glow-2)}
+.ls-d .ls-grid{margin-top:16px}
+.ls-hint{margin-top:10px;font-size:16px;font-weight:800;color:var(--ink)}
+@media (min-width:900px){.ls-grid .li-bonus{grid-column:1/-1}}
 .ls-d > summary{list-style:none;cursor:pointer}
 .ls-d > summary::-webkit-details-marker{display:none}
-.ls-open{display:block;width:fit-content;margin-top:10px;font-style:normal;font-size:15px;font-weight:800;color:#fff;padding:8px 18px;border-radius:999px;border:0;background:var(--grad);box-shadow:0 0 16px rgba(255,90,120,.35)}
+.ls-open{display:block;text-align:center;margin-top:14px;font-style:normal;font-size:16.5px;font-weight:800;color:#fff;padding:13px 18px;border-radius:999px;border:0;background:var(--grad);box-shadow:0 0 16px rgba(255,90,120,.35)}
 .ls-open::after{content:" ▾"}
 .ls-d[open] .ls-open{display:none}
 .pv-q{margin-top:10px;font-size:14.5px;line-height:1.4;color:var(--ink);padding:10px 12px;border-radius:14px 14px 14px 4px;background:var(--surface);border:1px solid var(--line)}
@@ -824,10 +827,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wrap narrow">
     <h2 class="h2-s">26 שיעורים. <span class="lit">שלושה חלקים.</span></h2>
     <p class="sub">מה תדעו לעשות אחרי כל שיעור.</p>
+    <p class="ls-hint">👇 לחצו על כל חלק כדי לפתוח את רשימת השיעורים שלו</p>
   </div>
   <div class="ls">
     <details class="ls-d">
-    <summary class="ls-part">חלק 1 · הופכים רעיון לטקסט שאנשים מרגישים <span>בלי שום מנוי בתשלום · שיעורים 1-6</span><em class="ls-open" aria-hidden="true">לכל השיעורים</em></summary>
+    <summary class="ls-part">חלק 1 · הופכים רעיון לטקסט שאנשים מרגישים <span>בלי שום מנוי בתשלום · שיעורים 1-6</span><em class="ls-open" aria-hidden="true">לחצו כאן לכל שיעורי חלק 1</em></summary>
     <div class="ls-grid">
       <article class="li"><img src="../ai-preview/clips/coffee.jpg" alt="" loading="lazy"><div><span class="n">שיעור 1 · איפה נולדת מחשבה</span><h3>למצוא רעיון שאנשים מזהים בו את עצמם</h3><p>איפה מחפשים את הרגע שגורם לצופה לעצור ולהגיד ״רגע, זה אני״.</p></div></article>
       <article class="li"><img src="../ai-preview/clips/alone.jpg" alt="" loading="lazy"><div><span class="n">שיעור 2 · מה אני רוצה שיקרה</span><h3>להחליט מה הסרטון צריך לעשות</h3><p>למה סרטון עם מאות אלפי צפיות יכול לא לקדם אתכם בכלום, ואיך מכוונים מראש למה שאתם באמת רוצים.</p></div></article>
@@ -838,7 +842,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
     </details>
     <details class="ls-d">
-    <summary class="ls-part">חלק 2 · הופכים את הטקסט לסרטון AI <span>שיעורים 7-24</span><em class="ls-open" aria-hidden="true">לכל השיעורים</em></summary>
+    <summary class="ls-part">חלק 2 · הופכים את הטקסט לסרטון AI <span>שיעורים 7-24</span><em class="ls-open" aria-hidden="true">לחצו כאן לכל שיעורי חלק 2</em></summary>
     <div class="ls-grid">
       <article class="li"><img src="../ai-preview/clips/barbie.jpg" alt="" loading="lazy"><div><span class="n">שיעור 7 · מכירים את מגרש המשחקים</span><h3>להבין איך מדברים עם מחוללים</h3><p>למה אותה בקשה נותנת כל פעם תוצאה אחרת, ואיך מתחילים לשלוט במה שיוצא.</p></div></article>
       <article class="li"><img src="../ai-preview/clips/peek-pixie.jpg" alt="" loading="lazy"><div><span class="n">שיעור 8 · להכיר את Kolbo</span><h3>להתמצא ב-Kolbo, הבית של כל המחוללים</h3><p>סיור עם פיקסי: איפה בוחרים מה לייצר, איך בוחרים מחולל, ואיפה רואים כמה קרדיטים נשארו.</p></div></article>
@@ -861,10 +865,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
     </details>
     <details class="ls-d">
-    <summary class="ls-part">חלק 3 · התאום הדיגיטלי <span>שיעורים 25-26</span><em class="ls-open" aria-hidden="true">לכל השיעורים</em></summary>
+    <summary class="ls-part">חלק 3 · התאום הדיגיטלי <span>שיעורים 25-26 · ועוד קורס מתנה 🎁</span><em class="ls-open" aria-hidden="true">לחצו כאן לכל שיעורי חלק 3</em></summary>
     <div class="ls-grid">
       <article class="li"><img src="../ai-preview/clips/twin-l25.jpg" alt="" loading="lazy"><div><span class="n">שיעור 25 · מה זה תאום ואיך בונים אותו</span><h3>לבנות תאומה דיגיטלית שנראית כמוכם</h3><p>מתי תאומה עדיפה על מחולל וידאו, איך בונים אותה ב-HeyGen מתמונה ומסרטון שלכם, ואיך נותנים לה לוק חדש.</p></div></article>
       <article class="li"><img src="../ai-preview/clips/twin-l26.jpg" alt="" loading="lazy"><div><span class="n">שיעור 26 · הקול, החיבור והסיכום</span><h3>לתת לתאומה את הקול שלכם</h3><p>משבטים את הקול שלכם, מחברים אותו לתאומה ומפיקים איתה סרטון ראשון.</p></div></article>
+      <article class="li li-bonus"><div class="li-gift" aria-hidden="true">🎁</div><div><span class="n">מתנה · קורס קצר של זוהר וענונו, מייסד קולבו</span><h3>עבודה אוטומטית עם קלוד ועם קולבו</h3><p>מתאים למי שעובד עם מחשב. זוהר מראה איך מחברים את קלוד לקולבו בחיבור מיוחד, ונותנים לו לנהל הפקה שלמה. 7 שיעורים, כשעה של צפייה.</p></div></article>
     </div>
     </details>
   </div>

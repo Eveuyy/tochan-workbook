@@ -504,7 +504,7 @@ body.rv-on{overflow:hidden}
 .st-dots{display:flex;gap:8px}
 .st-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
 .st-dots button[aria-current=true]{background:var(--ink)}
-@media (max-width:760px){.st{grid-template-columns:minmax(0,1fr)}.st-v{max-width:300px;margin-inline:auto}.st-msgs{--cw:74%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}}
+@media (max-width:760px){.st{grid-template-columns:minmax(0,1fr)}.st-v{max-width:300px;margin-inline:auto}.st-msgs{--cw:74%;padding-block:14px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}}
 @media (max-width:560px){
   body{font-size:16px}
   .arc{height:min(100vw,440px)}
@@ -765,6 +765,66 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </section>
 
+<!-- STUDENTS (Eve 8.12; moved up after #peek the same day, it sat at screen 17 of 26 on a phone): "מה התלמידים מספרים?" Adi's video (edited 8.12, captions word for word) + 4 messages students sent Eve, typed word for word from her screenshots (no names) -->
+<section class="sec center" id="students">
+  <div class="wrap narrow">
+    <h2 class="h2-s">מה התלמידים <span class="lit">מספרים?</span></h2>
+  </div>
+  <div class="st">
+    <figure class="st-v">
+      <video src="../ai-preview/clips/adi-testimonial.mp4" poster="../ai-preview/clips/adi-testimonial.jpg" controls playsinline preload="none" data-tap></video>
+      <figcaption>עדי מספרת</figcaption>
+    </figure>
+    <div class="st-car">
+      <div class="st-msgs" id="stMsgs" tabindex="0" role="region" aria-label="הודעות מתלמידות, אפשר לגלול לצדדים">
+        <i class="st-sp" aria-hidden="true"></i>
+        <figure class="st-m"><img src="../ai-preview/clips/student-msg-1.webp" width="800" height="308" loading="lazy" decoding="async" alt="הודעה מתלמידה: איבבב אני חייבת לשתף אותך 🥹 העליתי את הסרטון הראשון שלי היום. ישבתי עליו מלא ויש דברים שעוד הייתי מתקנת אבל לפני שבועיים לא הייתי יודעת בכלל מאיפה להתחיל. איזה סיפוק"></figure>
+        <figure class="st-m"><img src="../ai-preview/clips/student-msg-2.webp" width="800" height="362" loading="lazy" decoding="async" alt="הודעה מתלמידה: תקשיבי, באתי ללמוד איך עושים לעשות פרסומות ובסוף אני מוצאת את עצמי חושבת על עומק המסר באמצע הסופר 😂 תקשיבי את משוגעת איזה מוח יש לךך יש לי כבר רעיון לסרטון מטורף זה פתח לי את הראש ברמות"></figure>
+        <figure class="st-m"><img src="../ai-preview/clips/student-msg-3.webp" width="800" height="360" loading="lazy" decoding="async" alt="הודעה מתלמידה: הייתי חייבת לכתוב לך. אני מלא זמן מנסה להגיע לתוצאה של דמות דומה לי ולא מצליחה, ואחרי השיעור גיליון זה סוף סוף קרההה. תודה לך על זה 🙏🏻🙏🏻 והצפייה כיפית והקורס מושקע ברמות, רכישה מהטובות שלי תודה תודה!"></figure>
+        <figure class="st-m"><img src="../ai-preview/clips/student-msg-4.webp" width="800" height="561" loading="lazy" decoding="async" alt="הודעה מתלמידה: היי. רכשתי את הקורס וסיימתי היום. רק רציתי לפרגן ולהגיד שקניתי לא מעט קורסים בחיי חח. וממש כיף להתקל באחד שרואים שהשקיעו בו, גם מחשבה, גם בממשק שהיה מסודר, וכיף! הכל בגובה העיניים ובלי חפירות סליחה על הבוטות חחח. בקיצור באמת ואוו ומתרגשת להמשיך לתרגל כבר רואה תוצאות וזה הכי כיף שיש."></figure>
+        <i class="st-sp" aria-hidden="true"></i>
+      </div>
+      <div class="st-nav"><button type="button" class="opt" id="stPrev" aria-label="ההודעה הקודמת">→</button><div class="st-dots" id="stDots"></div><button type="button" class="opt" id="stNext" aria-label="ההודעה הבאה">←</button></div>
+    </div>
+  </div>
+</section>
+<script>
+/* 8.12 students carousel: right-to-left, the message in the middle stands out, the others turn away in 3D */
+(function(){
+  var box=document.getElementById('stMsgs'); if(!box) return;
+  var cards=[].slice.call(box.querySelectorAll('.st-m')), dots=document.getElementById('stDots'), cur=0, raf=0;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','הודעה '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b);});
+  /* the 3D transform sits on the picture, the card box keeps its real place: centring is measured on the box */
+  function ctr(el){ var r=el.getBoundingClientRect(); return r.left+r.width/2; }
+  function upd(){
+    raf=0; var vc=ctr(box), best=0, bd=1e9;
+    cards.forEach(function(c,i){
+      var d=(ctr(c)-vc)/c.offsetWidth, a=Math.min(1,Math.abs(d)), dc=Math.max(-1,Math.min(1,d)), im=c.firstElementChild;
+      if(Math.abs(d)<bd){bd=Math.abs(d);best=i;}
+      var tx=calm?0:-dc*c.offsetWidth*.22; c.style.zIndex=String(10-Math.round(a*9));
+      im.style.transform=calm?'scale('+(1-.12*a).toFixed(3)+')':'translateX('+tx.toFixed(1)+'px) perspective(1000px) rotateY('+(dc*32).toFixed(1)+'deg) scale('+(1-.18*a).toFixed(3)+')';
+      c.style.opacity=(1-.55*a).toFixed(2);
+    });
+    cur=best;
+    cards.forEach(function(c,i){c.classList.toggle('on',i===best);});
+    [].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===best?'true':'false');});
+  }
+  function go(i){
+    i=Math.max(0,Math.min(cards.length-1,i));
+    box.scrollBy({left:ctr(cards[i])-ctr(box),behavior:calm?'auto':'smooth'});
+  }
+  box.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(upd);});
+  document.getElementById('stNext').addEventListener('click',function(){go(cur+1);});
+  document.getElementById('stPrev').addEventListener('click',function(){go(cur-1);});
+  box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowRight'){e.preventDefault();go(cur-1);}});
+  cards.forEach(function(c,i){c.addEventListener('click',function(){if(i!==cur)go(i);});});
+  [].forEach.call(box.querySelectorAll('img'),function(im){im.addEventListener('load',upd);});
+  upd();
+})();
+</script>
+
 <!-- bridge: differentiation (Eve, 15.11) -->
 <section class="sec center bridge" id="flood">
   <div class="wrap narrow">
@@ -993,66 +1053,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p class="kr-link">מתוך הפודקאסט המושלם של קרן שחם ועדי עייש 💛 <a href="https://www.youtube.com/watch?v=i4y7M297tFk&amp;t=2574s" target="_blank" rel="noopener">לפודקאסט המלא ←</a></p>
 </section>
 
-
-<!-- 9f STUDENTS (Eve 8.12): "מה התלמידים מספרים?" Adi's video (edited 8.12, captions word for word) + 4 messages students sent Eve, typed word for word from her screenshots (no names) -->
-<section class="sec center" id="students">
-  <div class="wrap narrow">
-    <h2 class="h2-s">מה התלמידים <span class="lit">מספרים?</span></h2>
-  </div>
-  <div class="st">
-    <figure class="st-v">
-      <video src="../ai-preview/clips/adi-testimonial.mp4" poster="../ai-preview/clips/adi-testimonial.jpg" controls playsinline preload="none" data-tap></video>
-      <figcaption>עדי מספרת</figcaption>
-    </figure>
-    <div class="st-car">
-      <div class="st-msgs" id="stMsgs" tabindex="0" role="region" aria-label="הודעות מתלמידות, אפשר לגלול לצדדים">
-        <i class="st-sp" aria-hidden="true"></i>
-        <figure class="st-m"><img src="../ai-preview/clips/student-msg-1.webp" width="800" height="308" loading="lazy" decoding="async" alt="הודעה מתלמידה: איבבב אני חייבת לשתף אותך 🥹 העליתי את הסרטון הראשון שלי היום. ישבתי עליו מלא ויש דברים שעוד הייתי מתקנת אבל לפני שבועיים לא הייתי יודעת בכלל מאיפה להתחיל. איזה סיפוק"></figure>
-        <figure class="st-m"><img src="../ai-preview/clips/student-msg-2.webp" width="800" height="362" loading="lazy" decoding="async" alt="הודעה מתלמידה: תקשיבי, באתי ללמוד איך עושים לעשות פרסומות ובסוף אני מוצאת את עצמי חושבת על עומק המסר באמצע הסופר 😂 תקשיבי את משוגעת איזה מוח יש לךך יש לי כבר רעיון לסרטון מטורף זה פתח לי את הראש ברמות"></figure>
-        <figure class="st-m"><img src="../ai-preview/clips/student-msg-3.webp" width="800" height="360" loading="lazy" decoding="async" alt="הודעה מתלמידה: הייתי חייבת לכתוב לך. אני מלא זמן מנסה להגיע לתוצאה של דמות דומה לי ולא מצליחה, ואחרי השיעור גיליון זה סוף סוף קרההה. תודה לך על זה 🙏🏻🙏🏻 והצפייה כיפית והקורס מושקע ברמות, רכישה מהטובות שלי תודה תודה!"></figure>
-        <figure class="st-m"><img src="../ai-preview/clips/student-msg-4.webp" width="800" height="561" loading="lazy" decoding="async" alt="הודעה מתלמידה: היי. רכשתי את הקורס וסיימתי היום. רק רציתי לפרגן ולהגיד שקניתי לא מעט קורסים בחיי חח. וממש כיף להתקל באחד שרואים שהשקיעו בו, גם מחשבה, גם בממשק שהיה מסודר, וכיף! הכל בגובה העיניים ובלי חפירות סליחה על הבוטות חחח. בקיצור באמת ואוו ומתרגשת להמשיך לתרגל כבר רואה תוצאות וזה הכי כיף שיש."></figure>
-        <i class="st-sp" aria-hidden="true"></i>
-      </div>
-      <div class="st-nav"><button type="button" class="opt" id="stPrev" aria-label="ההודעה הקודמת">→</button><div class="st-dots" id="stDots"></div><button type="button" class="opt" id="stNext" aria-label="ההודעה הבאה">←</button></div>
-    </div>
-  </div>
-</section>
-<script>
-/* 8.12 students carousel: right-to-left, the message in the middle stands out, the others turn away in 3D */
-(function(){
-  var box=document.getElementById('stMsgs'); if(!box) return;
-  var cards=[].slice.call(box.querySelectorAll('.st-m')), dots=document.getElementById('stDots'), cur=0, raf=0;
-  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','הודעה '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b);});
-  /* the 3D transform sits on the picture, the card box keeps its real place: centring is measured on the box */
-  function ctr(el){ var r=el.getBoundingClientRect(); return r.left+r.width/2; }
-  function upd(){
-    raf=0; var vc=ctr(box), best=0, bd=1e9;
-    cards.forEach(function(c,i){
-      var d=(ctr(c)-vc)/c.offsetWidth, a=Math.min(1,Math.abs(d)), dc=Math.max(-1,Math.min(1,d)), im=c.firstElementChild;
-      if(Math.abs(d)<bd){bd=Math.abs(d);best=i;}
-      var tx=calm?0:-dc*c.offsetWidth*.22; c.style.zIndex=String(10-Math.round(a*9));
-      im.style.transform=calm?'scale('+(1-.12*a).toFixed(3)+')':'translateX('+tx.toFixed(1)+'px) perspective(1000px) rotateY('+(dc*32).toFixed(1)+'deg) scale('+(1-.18*a).toFixed(3)+')';
-      c.style.opacity=(1-.55*a).toFixed(2);
-    });
-    cur=best;
-    cards.forEach(function(c,i){c.classList.toggle('on',i===best);});
-    [].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===best?'true':'false');});
-  }
-  function go(i){
-    i=Math.max(0,Math.min(cards.length-1,i));
-    box.scrollBy({left:ctr(cards[i])-ctr(box),behavior:calm?'auto':'smooth'});
-  }
-  box.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
-  addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(upd);});
-  document.getElementById('stNext').addEventListener('click',function(){go(cur+1);});
-  document.getElementById('stPrev').addEventListener('click',function(){go(cur-1);});
-  box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowRight'){e.preventDefault();go(cur-1);}});
-  cards.forEach(function(c,i){c.addEventListener('click',function(){if(i!==cur)go(i);});});
-  [].forEach.call(box.querySelectorAll('img'),function(im){im.addEventListener('load',upd);});
-  upd();
-})();
-</script>
 
 
 <div class="strip" aria-hidden="true"></div>

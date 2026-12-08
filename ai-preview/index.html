@@ -566,6 +566,12 @@ body.rv-on{overflow:hidden}
 @media (max-width:560px){.ring-stage{height:260px;margin-top:0}}
 #offer{padding-top:30px}
 #formula .caption{max-width:640px;margin-inline:auto;font-size:clamp(20px,2.4vw,26px);line-height:1.4}
+.ls-journey{margin:18px auto 0;max-width:620px;font-size:clamp(17px,1.8vw,20px);font-weight:500;line-height:1.65;color:var(--ink-2)}
+.big3.one{grid-template-columns:1fr;max-width:520px}
+.big3-row{display:flex;justify-content:center;gap:0;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.big3-row>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;color:var(--ink-2)}
+.big3-row>span+span{border-inline-start:1px solid var(--line)}
+.big3 .big3-row b{font-size:clamp(24px,6.5vw,32px);font-weight:900;color:var(--ink);line-height:1.1}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -717,18 +723,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </section>
 
-<section class="sec center" id="asked">
-  <div class="wrap narrow">
-    <h2 class="h2-s">״איב, איך את עושה <span class="lit">את הסרטונים האלה?״</span></h2>
-    <p class="sub">זו השאלה שחוזרת אליי כמעט אחרי כל סרטון.</p>
-    <div class="dm-list" tabindex="0" aria-label="הודעות ותגובות, גוללים הצידה">
-      <p class="dm glass">״כמה אני צריכה לשלם לך כדי שתעבירי אותי קורס ai ברמה שאת מייצרת?״<small>הודעה פרטית</small></p>
-      <p class="dm glass">״...האם בקורס שלך את ממש מלמדת צעד אחרי צעד איך ליצור תוכן עם שימוש בכלי הזה…. אני מאוד רוצה להתחיל להשתמש בזה״<small>הודעה פרטית</small></p>
-    </div>
-    <p class="dm-hint">← גוללים הצידה →</p>
-    <p class="sub">אז לקחתי את כל תהליך העבודה שלי, מהרעיון הראשון ועד הסרטון הסופי, ובניתי ממנו קורס.<br>כולל כל מה שלא רואים בתוצאה: הניסיונות, הטעויות, ההחלטות הקטנות והדברים שעושים את ההבדל.</p>
-  </div>
-</section>
 
 <section class="sec" id="eve">
   <div class="wrap">
@@ -757,12 +751,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <figure class="pk"><button type="button" class="pk-v" aria-label="הפעלת סאונד: הפתיחה"><video src="../ai-preview/clips/peek-world.mp4" poster="../ai-preview/clips/peek-world.jpg" muted loop playsinline preload="none"></video><span class="pk-snd glass" aria-hidden="true">🔇</span></button><figcaption><b>הפתיחה</b>להחליף לה בגדים, שיער, תאורה, תקופה</figcaption></figure>
       <figure class="pk"><button type="button" class="pk-v" aria-label="הפעלת סאונד: הקייס"><video src="../ai-preview/clips/peek-case-inside.mp4" poster="../ai-preview/clips/peek-case-inside.jpg" muted loop playsinline preload="none"></video><span class="pk-snd glass" aria-hidden="true">🔇</span></button><figcaption><b>הקייס</b>כל מחולל, כל פרומפט, למה הוא עבד ומה לא</figcaption></figure>
       <figure class="pk"><button type="button" class="pk-v" aria-label="הפעלת סאונד: הדגש הכי חשוב"><video src="../ai-preview/clips/peek-tip.mp4" poster="../ai-preview/clips/peek-tip.jpg" muted loop playsinline preload="none"></video><span class="pk-snd glass" aria-hidden="true">🔇</span></button><figcaption><b>הדגש הכי חשוב</b>ואת ההמשך שומעים בקורס</figcaption></figure>
-  </div>
-  <div class="wrap">
-    <ul class="peek-lines">
-      <li>״היום? <span class="lit">הדמיון שלנו הוא ההפקה.</span>״</li>
-      <li>״כלי אפשר להעתיק. סגנון אפשר לחקות. אבל הדרך שבה אתם חושבים, מרגישים ומסתכלים על העולם, <span class="lit">זה החומר שאין לאף אחד אחר.</span>״</li>
-    </ul>
   </div>
 </section>
 
@@ -832,7 +820,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <p class="ask" style="margin-top:0">בקרוב כולם ידעו ליצור <span style="white-space:nowrap">ב-AI.</span> <span class="lit">אז מה יגרום לסרטון שלכם להיות שונה?</span></p>
     <p class="soft">הכלים הופכים נגישים יותר, והיכולת לייצר תמונה או סרטון כבר לא תהיה משהו יוצא דופן.</p>
     <p style="margin-top:22px">אבל לדעת לייצר, ולדעת מה לייצר — אלה שני דברים שונים לגמרי.</p>
-    <p class="soft">בגלל זה הקורס מתחיל דווקא בחשיבה: איך מוצאים רעיון, איך בונים מסר, ואיך מחליטים מה אנחנו רוצים שהצופה ירגיש.<br>ומשם עוברים לצד המעשי. דמויות, מחוללים, שוטים, תנועה, קול, וכל מה שצריך כדי להפוך את הרעיון לסרטון.</p>
     <p class="ask">״ה-AI הוא רק הצינור. <span class="lit">אתם המקור.</span>״</p>
   </div>
 </section>
@@ -842,10 +829,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="sec center" id="proof">
   <div class="wrap">
     <h2 class="h2-s">מכוונים לחיבור. <span class="lit">לפעמים זה בדיוק מה שגורם לסרטון להתפשט.</span></h2>
-    <div class="big3">
-      <div class="glass main"><b class="lit">יותר מ-2.1 מיליון צפיות</b>רק מחמישה סרטונים</div>
-      <div class="glass"><b>43,800</b>שליחות</div>
-      <div class="glass"><b>9,681</b>עוקבים חדשים</div>
+    <div class="big3 one">
+      <div class="glass main"><b class="lit">יותר מ-2.1 מיליון צפיות</b>רק מחמישה סרטונים<span class="big3-row"><span><b>43,800</b>שליחות</span><span><b>9,681</b>עוקבים חדשים</span></span></div>
     </div>
     <p class="sub">בקורס אני מפרקת אותם ומראה בדיוק איך הם נבנו.</p>
     <div class="pv-row" tabindex="0" aria-label="הסרטונים, להחלקה">
@@ -879,26 +864,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <p class="pv-q">״מדהימה! תודה בזכותך אני יכולה להסביר לעצמי מה אני מרגישה ❤️״</p>
         </div>
       </article>
-      <article class="pv led">
-        <button type="button" class="pv-media clip" data-i="3" aria-label="לצפייה בסרטון קצת מטומטמת"><img src="../ai-preview/clips/pvc-dumb.jpg" alt="" loading="lazy"><span class="play glass" aria-hidden="true">▶</span></button>
-        <div class="pv-body">
-          <h3>קצת מטומטמת</h3>
-          <p class="pv-views"><b class="lit">307K</b> צפיות</p>
-          <p class="pv-more">10,700 לייקים · 569 תגובות</p>
-          <p class="pv-where">מפורק בשיעור 1</p>
-          <p class="pv-q">״כאילו נכנסת למוח שלי ועשית על זה סרטון !!! אלופה 😍🤍״</p>
-        </div>
-      </article>
-      <article class="pv led">
-        <button type="button" class="pv-media clip" data-i="4" aria-label="לצפייה בסרטון הורמונים"><img src="../ai-preview/clips/pvc-horm.jpg" alt="" loading="lazy"><span class="play glass" aria-hidden="true">▶</span></button>
-        <div class="pv-body">
-          <h3>הורמונים</h3>
-          <p class="pv-views"><b class="lit">307K</b> צפיות</p>
-          <p class="pv-more">13,400 לייקים · 700 תגובות</p>
-          <p class="pv-where">מפורק בשיעור 4</p>
-          <p class="pv-q">״שלחתי לבעלי כדי שמישהו יסביר לו כי לי אין אפשרות״</p>
-        </div>
-      </article>
     </div>
     <p class="note">הנתונים מהאינסטגרם של @eve.harosh, נכונים ל-28.11.2026.</p>
   </div>
@@ -911,6 +876,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="sec center" id="learn">
   <div class="wrap narrow">
     <h2 class="h2-s">26 שיעורים<br><span class="lit">3 חלקים</span><br><span class="h2-spec">למפרט הקורס ↓</span></h2>
+    <p class="ls-journey">הקורס מתחיל דווקא בחשיבה: איך מוצאים רעיון, איך בונים מסר, ואיך מחליטים מה אנחנו רוצים שהצופה ירגיש.<br>ומשם עוברים לצד המעשי. דמויות, מחוללים, שוטים, תנועה, קול, וכל מה שצריך כדי להפוך את הרעיון לסרטון.</p>
     <p class="sub">מה תדעו לעשות אחרי כל שיעור.</p>
     <p class="ls-hint">לחצו על כל חלק כדי לפתוח את רשימת השיעורים שלו</p>
   </div>
@@ -971,38 +937,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </section>
 
 <!-- 7b GET: everything included in the course -->
-<section class="sec center" id="get">
-  <div class="wrap">
-    <h2 class="h2-s">מה מקבלים <span class="lit">בקורס.</span></h2>
-    <ul class="get">
-      <li class="glass"><span class="gi" aria-hidden="true">🎬</span><div><b>26 שיעורים מוקלטים</b><span>בשלושה חלקים: המסר, ה-AI והתאום הדיגיטלי</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">🖥️</span><div><b>הדגמות מוקלטות בתוך הכלים</b><span>עם פיקסי, העוזרת הדיגיטלית שמלווה אתכם בכל ההדרכות הטכניות</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">🗺️</span><div><b>מפת המסר</b><span>דף עבודה שלוקח רעיון כללי לסרטון ובונה ממנו מסר מדויק, שלב אחרי שלב</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">📄</span><div><b>מסמכים לכל הדרך</b><span>זבוב על הקיר, הפרומפט לכתיבה, השוטים והזוויות, מתכוני הצילום וטבלת התכנון</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">📂</span><div><b>תיקיית קייס סטאדיז</b><span>איך נעשו הסרטונים שלי, ומה קרה בדרך</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">💬</span><div><b>קבוצת וואטסאפ</b><span>לשאלות, תמיכה והעשרה</span></div></li>
-      <li class="glass"><span class="gi" aria-hidden="true">♾️</span><div><b>גישה לתמיד</b><span>לצפות שוב בכל שיעור, מתי שרוצים</span></div></li>
-    </ul>
-    <details class="gift-line">
-      <summary>🎁 ועוד במתנה: קורס קצר של זוהר וענונו, מותאם במיוחד לעבודה בקולבו</summary>
-      <div class="gift-body">
-        <p>זוהר וענונו הוא מייסד קולבו. בקורס הזה, שנבנה במיוחד לעבודה בתוך קולבו, הוא מראה איך מחברים את קלוד, עוזרת שעובדת במחשב, לקולבו, ונותנים לה לנהל הפקה שלמה: מהודעה מבולגנת של לקוח לקטלוג, תמונות וסרטון.</p>
-        <p>7 שיעורים, כשעה של צפייה. ברמה מתקדמת, למי שסיימה את הקורס ועובדת במחשב. מדגים, ולא מלמד צעד אחר צעד.</p>
-        <ol>
-          <li>פתיחה: מה נבנה בקורס</li>
-          <li>התקנת Claude Code וחיבור Kolbo MCP</li>
-          <li>מבריף קולי לפרויקט מסודר</li>
-          <li>מחקר רפרנסים וסקיל</li>
-          <li>דוגמניות, Visual DNA וקטלוג</li>
-          <li>סרטון אופנה עם Seedance</li>
-          <li>Black Friday, Premiere וסיכום</li>
-        </ol>
-        <p class="gift-deal">ובנוסף, הנחה בלעדית בקולבו לרוכשי הקורס: 50% על החודש הראשון, או 30% לשלושה חודשים.</p>
-      </div>
-    </details>
-    <p class="sub">בבאנדל מקבלים גם את קורס יצירת התוכן המלא.</p>
-  </div>
-</section>
 
 <!-- 9b FIT: two tap-to-open questions, after "מה מקבלים" (Eve, 10.11) -->
 <section class="sec center" id="fit">
@@ -1081,7 +1015,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <span><b id="cdS">00</b>שניות</span>
       </div>
     </div>
-    <p class="sub" id="cdSub">מחיר השקה. בקרוב המחיר עולה ב-250 ₪.</p>
+    <p class="sub" id="cdSub">מחיר השקה. בקרוב המחיר עולה ל-1,140 ₪.</p>
     <div class="tickets">
       <div class="ticket led rec" id="tCourse">
         <span class="badge">מתאים לכם</span>
@@ -1089,18 +1023,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="amount">890 ₪ <span class="was">1,140 ₪</span></div>
         <p class="fine pay">או עד 3 תשלומים</p>
         <ul class="incl">
-          <li>26 שיעורים בשלושה חלקים: המסר, ה-AI והתאום הדיגיטלי</li>
-          <li>גיליון דמות מתמונות אמיתיות, ובדיקת זהות</li>
-          <li>החלפת עולם על סרטון שצילמתם, ועברית בליפסינק</li>
+          <li>26 שיעורים מוקלטים</li>
           <li>הדגמות מוקלטות בתוך הכלים</li>
-          <li>מסמכים לכל הדרך: זבוב על הקיר, הפרומפט לכתיבה, השוטים והזוויות, מתכוני הצילום וטבלת התכנון</li>
+          <li>חוברת עבודה לכל שלב, מהרעיון ועד הצילום</li>
+          <li>ספריית קייס סטאדיז: איך נוצרו הסרטונים שלי</li>
           <li>קבוצת וואטסאפ לשאלות, תמיכה והעשרה</li>
-          <li>תיקיית קייס סטאדיז</li>
-          <li>חלק 1: בלי שום מנוי בתשלום</li>
-          <li>חלק 2: עובדים בקולבו. להתחלה מספיקה חבילת הקרדיטים הקטנה (בערך 55 ₪, חד-פעמי), או המנוי הבסיסי (בערך 100 ₪ לחודש). החבילה הקטנה היא להתחלת תרגול. עלות סרטון שלם תלויה במספר הניסיונות ובמחוללים</li>
-          <li>🎁 לתלמידי הקורס, הנחה בקולבו: 50% על החודש הראשון (בערך 50 ₪), או 30% לשלושה חודשים (בערך 70 ₪ לחודש)</li>
-          <li>🎁 במתנה: קורס קצר של זוהר וענונו, מייסד קולבו, מותאם במיוחד לעבודה בקולבו</li>
-          <li>כבר יש לכם מנוי בפלטפורמה אחרת, כמו Higgsfield? אפשר לעבוד גם שם</li>
+          <li>🎁 קורס מתנה של זוהר וענונו, מייסד קולבו</li>
+          <li>🎁 הנחה בלעדית בפלטפורמת יצירת הסרטונים קולבו לרוכשי הקורס</li>
         </ul>
         <a class="btn" href="https://mrng.to/XeGb9OUChG">להצטרפות לקורס ה-AI</a>
         <p class="fine">גישה לתמיד</p>
@@ -1121,9 +1050,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <a class="more-base" href="https://www.evecontent.co.il/" target="_blank" rel="noopener" style="display:block;text-align:center;margin:14px 0 4px;padding:13px 18px;border:2px solid #FFC23D;border-radius:999px;color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-decoration:none;box-shadow:0 0 16px rgba(255,194,61,.35)">לעמוד המלא של קורס הבסיס ←</a>
         <a class="btn" href="https://mrng.to/ZrmjqmJK3M">להצטרפות לבאנדל</a>
         <p class="fine">גישה לתמיד</p>
-        <p class="fine"><a href="#free" style="color:inherit;text-decoration:underline">רוצים לראות קודם שיעור? יש אחד פתוח ←</a></p>
       </div>
     </div>
+    <p class="fine new-line" style="text-align:center;margin-top:18px">אפשר לבטל תוך 14 יום, כל עוד לא נפתחה הגישה לתכני הקורס.</p>
     <h2 class="h2-s" style="margin-top:80px">מה קורה <span class="lit">אחרי שמצטרפים?</span></h2>
     <ol class="after">
       <li><div><b>היום</b><span>מצטרפים לקורס.</span></div></li>

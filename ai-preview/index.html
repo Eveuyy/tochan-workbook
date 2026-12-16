@@ -492,6 +492,12 @@ body.rv-on{overflow:hidden}
 .st-v video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;box-shadow:var(--shadow)}
 .st-v figcaption{margin-top:14px;font-weight:700;font-size:20px;color:var(--ink)}
 .st-car{position:relative;min-width:0}
+/* 16.12: two student videos (Adi + Renana) side by side above the messages */
+.st{max-width:860px;grid-template-columns:minmax(0,1fr)}
+.st-vs{display:flex;justify-content:center;gap:clamp(14px,3vw,36px)}
+.st-vs .st-v{flex:0 1 300px;min-width:0;max-width:300px;margin:0}
+@media (max-width:560px){.st-vs .st-v figcaption{font-size:16px;margin-top:10px}.st-v video{border-radius:16px}}
+
 .st-msgs{position:relative;--cw:min(64%,400px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);display:flex;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:34px;outline:none}
 .st-msgs::-webkit-scrollbar{display:none}
 .st-sp{flex:0 0 calc((100% - var(--cw)) / 2 - 6px);align-self:stretch}
@@ -763,10 +769,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <h2 class="h2-s">מה התלמידים <span class="lit">מספרים?</span></h2>
   </div>
   <div class="st">
-    <figure class="st-v">
-      <video src="../ai-preview/clips/adi-testimonial.mp4" poster="../ai-preview/clips/adi-testimonial.jpg" controls playsinline preload="none" data-tap></video>
-      <figcaption>עדי מספרת</figcaption>
-    </figure>
+    <div class="st-vs">
+      <figure class="st-v">
+        <video src="../ai-preview/clips/adi-testimonial.mp4" poster="../ai-preview/clips/adi-testimonial.jpg" controls playsinline preload="none" data-tap></video>
+        <figcaption>עדי מספרת</figcaption>
+      </figure>
+      <!-- 16.12 Renana: her Instagram voice message to Eve, the real screen at the original 1.5x, captions word for word (Eve approved v4) -->
+      <figure class="st-v">
+        <video src="../ai-preview/clips/renana-testimonial.mp4" poster="../ai-preview/clips/renana-testimonial.jpg" controls playsinline preload="none" data-tap></video>
+        <figcaption>רננה מספרת</figcaption>
+      </figure>
+    </div>
     <div class="st-car">
       <div class="st-msgs" id="stMsgs" tabindex="0" role="region" aria-label="הודעות מתלמידות, אפשר לגלול לצדדים">
         <i class="st-sp" aria-hidden="true"></i>

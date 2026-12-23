@@ -136,14 +136,14 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 <main>
   <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
   <section class="welcome">
-    <h1>נרשמתם! 🎉</h1>
-    <p>איזה כיף שאתם איתנו ב-4.1. המקום שלכם בסדנה שמור.</p>
-    <p>נשארה רק עוד דקה אחת: כמה שאלות קצרות, כדי שנגיע ליום הזה כבר מכירים אתכם.</p>
+    <h1>איזה כיף שנרשמתם! 🎉</h1>
+    <p>מצפים לראות אתכם ב-4.1. המקום שלכם בסדנה שמור.</p>
+    <p>רגע לפני שנפגשים, בואו נכיר קצת לעומק.</p>
   </section>
   <form id="lead" novalidate>
-    <div class="prog" aria-live="polite"><div class="row"><span>הפרטים שלכם</span><b id="pc">0 מתוך 5</b></div><div class="bar"><i id="pb"></i></div></div>
-    <h2>כמה שאלות קצרות</h2>
-    <p class="hint">כדי שנכיר אתכם לפני ונתאים את היום אליכם. זה לוקח פחות מדקה.</p>
+    <div class="prog" aria-live="polite"><div class="row"><span>הפרטים שלכם</span><b id="pc">0 מתוך 6</b></div><div class="bar"><i id="pb"></i></div></div>
+    <h2>בואו נכיר</h2>
+    <p class="hint">כמה שאלות קצרות, כדי שנתאים את היום אליכם. זה לוקח בערך דקה.</p>
 
     <div class="grid">
       <div class="f" id="w-first"><label for="first">שם פרטי <span class="req">*</span></label><input type="text" id="first" name="first" placeholder=" " autocomplete="given-name" required></div>
@@ -152,31 +152,22 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
       <div class="f full" id="w-email"><label for="email">אימייל <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required></div>
     </div>
 
-    <span class="q"><span class="n">1</span>כבר יצרתם תוכן עם AI? <span class="req">*</span></span>
+    <span class="q"><span class="n">1</span>מאיזה תחום אתם מגיעים? <span class="req">*</span></span>
+    <div class="chips" id="w-role">
+      <label class="chip"><input type="radio" name="role" id="role-0" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label><label class="chip"><input type="radio" name="role" id="role-1" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label><label class="chip"><input type="radio" name="role" id="role-2" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label><label class="chip"><input type="radio" name="role" id="role-3" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
+    </div>
+
+    <span class="q"><span class="n">2</span>מה הניסיון שלכם כרגע ביצירת תוכן עם <bdi dir="ltr">AI</bdi>? <span class="req">*</span></span>
     <div class="chips" id="w-exp" role="radiogroup">
-      <label class="chip"><input type="radio" name="exp" id="exp-yes" value="כן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>כן</span></label>
-      <label class="chip"><input type="radio" name="exp" id="exp-no" value="עוד לא"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא</span></label>
+      <label class="chip"><input type="radio" name="exp" id="exp-0" value="עוד לא התחלתי"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא התחלתי</span></label><label class="chip"><input type="radio" name="exp" id="exp-1" value="ניסיתי קצת"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>ניסיתי קצת</span></label><label class="chip"><input type="radio" name="exp" id="exp-2" value="יוצרים עם AI באופן קבוע"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרים עם AI באופן קבוע</span></label><label class="chip"><input type="radio" name="exp" id="exp-3" value="עושים את זה מקצועית"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עושים את זה מקצועית</span></label>
     </div>
 
-    <div class="opt">
-      <h3>ועוד קצת, רק אם בא לכם</h3>
-      <p class="hint">אפשר לדלג על הכול כאן.</p>
+    <span class="q"><span class="n">3</span>מה הייתם רוצים לקבל מהסדנה?</span>
+    <p class="hint" style="margin:-4px 0 12px">אפשר לבחור כמה</p>
+    <div class="chips one" id="goals"></div>
 
-      <span class="q"><span class="n">2</span>מה אתם עושים?</span>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="role" id="role-biz" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-creator" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-social" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-other" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
-      </div>
-
-      <span class="q"><span class="n">3</span>מה הייתי רוצה לקבל מהסדנה?</span>
-      <p class="hint" style="margin:-4px 0 12px">אפשר לבחור כמה</p>
-      <div class="chips one" id="goals"></div>
-
-      <div class="f"><label for="stopped" class="q"><span class="n">4</span>הסרטון האחרון שעצר אתכם באמצע הגלילה. מה עצר אתכם בו?</label><textarea id="stopped" name="stopped" placeholder=" "></textarea></div>
-      <div class="f"><label for="ig">האינסטגרם שלכם</label><input type="text" id="ig" name="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
-    </div>
+    <div class="f"><label for="stuck" class="q"><span class="n">4</span>במה אתם הכי תקועים כרגע?</label><textarea id="stuck" name="stuck" placeholder="למשל: יש לי רעיונות אבל לא יודעים איך להפוך אותם לסרטון"></textarea></div>
+    <div class="f"><label for="ig">האינסטגרם שלכם (לא חובה)</label><input type="text" id="ig" name="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
 
     <label class="consent"><input type="checkbox" id="consent" name="consent"><span>מאשרים לקבל עדכונים על הסדנה בוואטסאפ ובמייל</span></label>
     <p class="err" id="err" role="alert"></p>
@@ -194,7 +185,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 <script>
 {
   const CK=document.querySelector('.ck').outerHTML;
-  const GOALS=['יותר שימוש בכלי AI','יותר הכנסה','רעיונות שלא רואים אצל אף אחד אחר','להבין מה הקהל שלי חושב ולא אומר','סרטונים שאנשים זוכרים ושולחים הלאה','להפסיק לנחש מה לצלם'];
+  const GOALS=['שיטה לפצח רעיונות לסרטונים','סרטונים שנראים מקצועיים וריאליסטיים ב-AI','לדעת לכתוב פרומפטים לתמונה ולווידאו','יותר הכנסה מתוכן','להבין מה עוצר את הקהל שלי','לעבוד מהר יותר עם כלי AI'];
   document.getElementById('goals').innerHTML=GOALS.map((g,i)=>`<label class="chip"><input type="checkbox" name="goals" id="goal-${i}" value="${g}"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${g}</span></label>`).join('');
 
   // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" דרך הוובהוק הקיים (כמו דפי ה-DM)
@@ -212,6 +203,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
       ['w-last',!val('last')],
       ['w-phone',phone.replace(/\D/g,'').length<9],
       ['w-email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))],
+      ['w-role',!form.querySelector('input[name=role]:checked')],
       ['w-exp',!form.querySelector('input[name=exp]:checked')]
     ];
     checks.forEach(([id,bad])=>mark(id,bad));
@@ -221,16 +213,16 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     const data={
       first:val('first'),last:val('last'),phone,email:val('email'),
       exp:form.querySelector('input[name=exp]:checked').value,
-      role:(form.querySelector('input[name=role]:checked')||{}).value||'',
+      role:form.querySelector('input[name=role]:checked').value,
       goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value),
-      stopped:val('stopped'),ig:val('ig'),consent:document.getElementById('consent').checked
+      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked
     };
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/welcome/',gender:'',answers:Object.assign({type:'שאלון אחרי תשלום'},data)})}).catch(()=>{})}
     form.reset();
     form.hidden=true;
     const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'start'});
   });
-  const prog=()=>{const d=[val('first'),val('last'),val('phone').replace(/\D/g,'').length>=9,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')),form.querySelector('input[name=exp]:checked')].filter(Boolean).length;document.getElementById('pc').textContent=d===5?'מוכן לשליחה ✓':d+' מתוך 5';document.getElementById('pb').style.width=(d/5*100)+'%'};
+  const prog=()=>{const d=[val('first'),val('last'),val('phone').replace(/\D/g,'').length>=9,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')),form.querySelector('input[name=role]:checked'),form.querySelector('input[name=exp]:checked')].filter(Boolean).length;document.getElementById('pc').textContent=d===6?'מוכן לשליחה ✓':d+' מתוך 6';document.getElementById('pb').style.width=(d/6*100)+'%'};
   form.addEventListener('input',e=>{const w=e.target.closest('.f,.chips');if(w)w.classList.remove('bad');prog()});
   form.addEventListener('change',prog);prog();
 }

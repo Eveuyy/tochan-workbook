@@ -101,6 +101,7 @@ input[type=text]:not(:placeholder-shown),input[type=tel]:not(:placeholder-shown)
 .err{color:#ff8a8a;font-size:14px;min-height:20px;margin:4px 0 0}
 .f.bad input{border-color:#ff6b6b}
 .chips.bad span{border-color:#ff6b6b}
+.consent.bad{color:#ff6b6b}
 button,.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;font:800 20px var(--f);color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange),var(--amber));cursor:pointer;text-decoration:none;box-shadow:0 10px 30px rgba(255,46,136,.25)}
 button:focus-visible,.cta:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .small{font-size:13px;color:#c9a99f;margin:14px 0 0;text-align:center}
@@ -167,6 +168,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     <div class="f"><label for="stuck" class="q"><span class="n">4</span>במה אתם הכי תקועים כרגע?</label><textarea id="stuck" name="stuck" placeholder="למשל: יש לי רעיונות אבל לא יודעים איך להפוך אותם לסרטון"></textarea></div>
     <div class="f"><label for="ig">האינסטגרם שלכם (לא חובה)</label><input type="text" id="ig" name="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
 
+    <label class="consent" id="w-terms" hidden><input type="checkbox" id="terms"><span>קראתי ואני מאשר/ת את <a href="/leave-contact/terms/" target="_blank" rel="noopener" style="color:#C8FF3E">תנאי ההשתתפות והביטול</a> <span class="req">*</span></span></label>
     <label class="consent"><input type="checkbox" id="consent" name="consent"><span>מאשרים לקבל עדכונים על הסדנה בוואטסאפ ובמייל</span></label>
     <p class="err" id="err" role="alert"></p>
     <button type="submit" id="send">שליחה</button>
@@ -192,6 +194,10 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   const form=document.getElementById('lead'),err=document.getElementById('err');
   const val=id=>document.getElementById(id).value.trim();
   const mark=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
+  let TERMS={v:'',t:'',where:''};
+  try{const x=JSON.parse(localStorage.getItem('kesem_terms')||'null');if(x&&x.v){TERMS={v:x.v,t:x.t,where:'לפני התשלום'}}}catch(_){}
+  const termsBox=document.getElementById('w-terms');
+  if(!TERMS.v)termsBox.hidden=false;
 
   form.addEventListener('submit',e=>{
     e.preventDefault();
@@ -199,18 +205,20 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
       ['w-first',!val('first')],
       ['w-last',!val('last')],
       ['w-role',!form.querySelector('input[name=role]:checked')],
-      ['w-exp',!form.querySelector('input[name=exp]:checked')]
+      ['w-exp',!form.querySelector('input[name=exp]:checked')],
+      ['w-terms',!termsBox.hidden&&!document.getElementById('terms').checked]
     ];
     checks.forEach(([id,bad])=>mark(id,bad));
     const bad=checks.filter(c=>c[1]);
     if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
     err.textContent='';
+    if(!termsBox.hidden)TERMS={v:'1.2',t:new Date().toISOString(),where:'בשאלון אחרי התשלום'};
     const data={
       first:val('first'),last:val('last'),
       exp:form.querySelector('input[name=exp]:checked').value,
       role:form.querySelector('input[name=role]:checked').value,
       goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value),
-      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked
+      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked,terms_version:TERMS.v,terms_accepted_at:TERMS.t,terms_where:TERMS.where
     };
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/welcome/',gender:'',answers:Object.assign({type:'שאלון אחרי תשלום'},data)})}).catch(()=>{})}
     form.reset();

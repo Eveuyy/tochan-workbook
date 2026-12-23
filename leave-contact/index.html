@@ -300,7 +300,9 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const TEST_PAY_URL = 'https://mrng.to/IH06rfjCIg'; // בדיקה של שקל, רק עם ?paytest=1 בכתובת
   const PAY_URL = new URLSearchParams(location.search).has('paytest') ? TEST_PAY_URL : REAL_PAY_URL; // בדיקת ₪1 רק עם ?paytest
   const SEATS_TOTAL = 15;
-  const SEATS_TAKEN = 6;    // יתעדכן מהמערכת אחרי שהחיבור לתשלומים יעלה
+  const SEATS_TAKEN = 6;    // מספר גיבוי. המספר החי מגיע מ-SEATS_URL (השרת קורא אותו מהגיליון כל דקה)
+  const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
+  let FULL = false;
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
   // ==================
 
@@ -310,9 +312,23 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     document.querySelector('.dots').innerHTML=Array.from({length:SEATS_TOTAL},(_,i)=>chair(i<taken)).join('');
     document.querySelectorAll('.taken-n').forEach(e=>e.textContent=taken);
     document.querySelectorAll('.left-n').forEach(e=>e.textContent=left);
-    if(!left)document.querySelector('.seat-cap').textContent='הסדנה מלאה';
+    if(!left)goFull();
+  };
+  const goFull=()=>{
+    if(FULL)return; FULL=true;
+    document.querySelector('.seat-cap').innerHTML='<span class="r">הסדנה מלאה</span> · אפשר להצטרף לרשימת ההמתנה לתאריך הבא';
+    document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'רשימת המתנה':'לרשימת ההמתנה לתאריך הבא');
+    const pl=document.querySelector('.price-left'); if(pl)pl.innerHTML='<span class="r">כל 15 המקומות נתפסו</span>';
+    const f=document.getElementById('lead');
+    f.querySelector('h2').textContent='הסדנה מלאה. רוצים להיות ראשונים בתאריך הבא?';
+    f.querySelector('.hint').textContent='השאירו פרטים ונעדכן אתכם ראשונים כשייפתח המחזור הבא.';
+    document.getElementById('send').textContent='הוסיפו אותי לרשימת ההמתנה';
+    const th=document.querySelector('#thanks p'); if(th)th.textContent='נעדכן אתכם ראשונים כשייפתח המחזור הבא.';
   };
   drawSeats(SEATS_TAKEN);
+  fetch(SEATS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(d&&Number.isFinite(+d.taken))drawSeats(Math.max(0,Math.min(SEATS_TOTAL,Math.round(+d.taken))));
+  }).catch(()=>{});
 
   const toast=document.getElementById('toast');let tt;
   const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,4500)};
@@ -325,6 +341,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const priceBox=document.getElementById('price');
   document.querySelectorAll('.join').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();
+    if(FULL){const f=document.getElementById('lead');f.scrollIntoView({behavior:'smooth',block:'start'});return}
     if(a.closest('#price')){openSheet(a);return}
     priceBox.scrollIntoView({behavior:'smooth',block:'start'});
     priceBox.classList.remove('flash');void priceBox.offsetWidth;priceBox.classList.add('flash');
@@ -349,7 +366,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     checks.forEach(([id,bad])=>document.getElementById(id).classList.toggle('bad',bad));
     if(checks.some(c=>c[1])){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';return}
     err.textContent='';
-    const data={type:'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString()};
+    const data={type:FULL?'רשימת המתנה':'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString()};
     if(SEND_URL.startsWith('https://'))fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/',gender:'',answers:data})}).catch(()=>{});
     form.reset();form.hidden=true;
     const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});

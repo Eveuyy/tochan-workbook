@@ -118,6 +118,18 @@ button:focus-visible,.cta:focus-visible{outline:3px solid var(--amber);outline-o
 .welcome p{margin:0 auto 10px;max-width:30em;font-size:18px}
 form h2,form>.hint{text-align:center}
 .thanks p{max-width:30em}
+:root{--bg:#0A0D12;--ink:#E9EDF2;--soft:#C5CCD5;--pink:#C8FF3E;--orange:#C8FF3E;--amber:#C8FF3E;--line:#222A35;--surface:#10151C;--grad:linear-gradient(#C8FF3E,#C8FF3E)}
+body::after{background:linear-gradient(180deg,rgba(10,13,18,.45) 0%,rgba(10,13,18,.65) 40%,rgba(10,13,18,.9) 100%)!important}
+form,.thanks{background-color:rgba(10,13,18,.8)!important;border-color:#222A35!important}
+button,.cta{color:#0A0D12!important;background:#C8FF3E!important;box-shadow:0 0 30px -6px rgba(200,255,62,.55)!important}
+.prog{background:#10151C!important}
+.chip input:checked+span{background:rgba(200,255,62,.1)!important;box-shadow:0 0 0 1px rgba(200,255,62,.6)!important}
+.chip input:checked+span .ck{background:#C8FF3E!important;box-shadow:none!important}
+.chip input:checked+span .ck svg{stroke:#0A0D12}
+.ck svg{stroke:#0A0D12}
+input[type=text],input[type=tel],input[type=email],textarea,.chip span{background:#10151C!important;border-color:#222A35!important}
+.bar-top{background:rgba(10,13,18,.85)!important}
+.q .n{color:#C8FF3E!important;border-color:rgba(200,255,62,.45)!important;background:rgba(200,255,62,.08)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -142,8 +154,8 @@ form h2,form>.hint{text-align:center}
 
     <span class="q"><span class="n">1</span>כבר יצרתם תוכן עם AI? <span class="req">*</span></span>
     <div class="chips" id="w-exp" role="radiogroup">
-      <label class="chip"><input type="radio" name="exp" id="exp-yes" value="כן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>כן</span></label>
-      <label class="chip"><input type="radio" name="exp" id="exp-no" value="עוד לא"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא</span></label>
+      <label class="chip"><input type="radio" name="exp" id="exp-yes" value="כן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>כן</span></label>
+      <label class="chip"><input type="radio" name="exp" id="exp-no" value="עוד לא"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא</span></label>
     </div>
 
     <div class="opt">
@@ -152,10 +164,10 @@ form h2,form>.hint{text-align:center}
 
       <span class="q"><span class="n">2</span>מה אתם עושים?</span>
       <div class="chips">
-        <label class="chip"><input type="radio" name="role" id="role-biz" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-creator" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-social" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label>
-        <label class="chip"><input type="radio" name="role" id="role-other" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
+        <label class="chip"><input type="radio" name="role" id="role-biz" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label>
+        <label class="chip"><input type="radio" name="role" id="role-creator" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label>
+        <label class="chip"><input type="radio" name="role" id="role-social" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label>
+        <label class="chip"><input type="radio" name="role" id="role-other" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
       </div>
 
       <span class="q"><span class="n">3</span>מה הייתי רוצה לקבל מהסדנה?</span>
@@ -183,7 +195,7 @@ form h2,form>.hint{text-align:center}
 {
   const CK=document.querySelector('.ck').outerHTML;
   const GOALS=['יותר שימוש בכלי AI','יותר הכנסה','רעיונות שלא רואים אצל אף אחד אחר','להבין מה הקהל שלי חושב ולא אומר','סרטונים שאנשים זוכרים ושולחים הלאה','להפסיק לנחש מה לצלם'];
-  document.getElementById('goals').innerHTML=GOALS.map((g,i)=>`<label class="chip"><input type="checkbox" name="goals" id="goal-${i}" value="${g}"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${g}</span></label>`).join('');
+  document.getElementById('goals').innerHTML=GOALS.map((g,i)=>`<label class="chip"><input type="checkbox" name="goals" id="goal-${i}" value="${g}"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${g}</span></label>`).join('');
 
   // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" דרך הוובהוק הקיים (כמו דפי ה-DM)
   const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';

@@ -101,6 +101,16 @@ h2 em{font-style:normal;color:var(--lime)}
 .sheet .cta[aria-disabled=true]{opacity:.45}
 .sheet .later{display:block;margin:12px auto 0;padding:8px 14px;border:0;background:none;font:400 14px var(--f);color:var(--muted);cursor:pointer}
 @media(prefers-reduced-motion:reduce){.sheet .box,.agree.need{animation:none}}
+/* price */
+.price{border:1px solid rgba(200,255,62,.4);background:linear-gradient(180deg,rgba(200,255,62,.06),rgba(10,13,18,.78) 55%)}
+.amount{margin:6px 0 2px;font:800 clamp(40px,11vw,52px)/1 var(--f);color:var(--ink);letter-spacing:-.5px}
+.amount small{font-size:.5em;font-weight:700;margin-inline-start:4px;color:var(--soft)}
+.amount-note{margin:6px 0 18px;font-size:14px;color:var(--muted)}
+.incl{list-style:none;margin:0 auto;padding:0;max-width:360px;text-align:right}
+.incl li{position:relative;padding:9px 26px 9px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--soft)}
+.incl li::before{content:"✓";position:absolute;right:2px;top:9px;font-weight:700;color:var(--lime)}
+.price-left{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.price-left .r{font-weight:700}
 /* hosts */
 .hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .host{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
@@ -223,6 +233,23 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     </div>
   </section>
 
+  <section class="panel price" id="price">
+    <span class="kicker">ההשקעה</span>
+    <h2>יום אחד, שיטה לכל החיים</h2>
+    <p class="amount">1,888<small>₪</small></p>
+    <p class="amount-note">כולל מע״מ · מקום אחד בסדנה</p>
+    <ul class="incl">
+      <li>6 שעות פרונטליות, בקבוצה של עד 15</li>
+      <li>פיצוח קריאייטיב, ויצירת הסרטון <span style="white-space:nowrap">ב-<bdi>AI</bdi></span></li>
+      <li>תרגול מעשי על הלפטופ שלכם בכל חלק</li>
+      <li>יוצאים עם סרטון גמור שיצרתם בעצמכם</li>
+      <li>גישה לחומר המצולם של הסדנה</li>
+      <li>קייטרינג לאורך כל היום</li>
+    </ul>
+    <a class="cta join" href="#">לרכישת מקום בסדנה</a>
+    <p class="price-left"><span class="r">נותרו <span class="left-n">10</span> מקומות</span> מתוך 15</p>
+  </section>
+
   <form class="panel" id="lead" novalidate>
     <h2>יש שאלות? בואו נדבר</h2>
     <p class="hint">השאירו פרטים ונחזור אליכם לשיחה קצרה.</p>
@@ -250,7 +277,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   <div class="box">
     <div class="grip"></div>
     <h3 id="ps-t">כמעט שם 🎉</h3>
-    <p class="s-sub">רגע לפני התשלום, מה שחשוב לדעת:</p>
+    <p class="s-sub">רגע לפני התשלום (1,888 ₪, כולל מע״מ), מה שחשוב לדעת:</p>
     <ul>
       <li><b>יום שני 4.1 · 9:30–15:00</b>, פתח תקווה או בני ברק. הכתובת המדויקת נשלחת 3 ימים לפני.</li>
       <li><b>מגיעים עם לפטופ</b>, הקייטרינג עלינו.</li>

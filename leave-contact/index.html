@@ -298,7 +298,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 <script>
 {
   // ===== הגדרות =====
-  const REAL_PAY_URL = 'https://app.upay.co.il/API6/clientsecure/redirectpage.php?msg=VktsRi9TdlR6MjhTbUNCMXVBVnpuNTlkdTR4RnJXUS81SnpGaHBCem12MG9yOG9uUm1namVmZnJDMmN0VWs5MTJtbm9ZSndYd01hRElzS2lQRW5ZcEE1R0I4cGU2ekg1TVdYS2RlOU5DNE9ZcjBYS1ZQNWZrYXBmOUZLMHVBSDc4NVR5VDNvbThacUhJVm4wemlzdTRxSjJwd0lHNHhEZncydi9Oa1FiY0t4VWoxR2YxNldFMm9pSDV0NWI2WG00'; // הלינק של קסם (Upay, 1,888 ₪), 23.12  // לינק התשלום האמיתי (של קסם). ריק = הכפתור מוביל לטופס השיחה
+  const REAL_PAY_URL = 'https://app.upay.co.il/API6/clientsecure/redirectpage.php?msg=VktsRi9TdlR6MjhTbUNCMXVBVnpuNTlkdTR4RnJXUS81SnpGaHBCem12MG9yOG9uUm1namVmZnJDMmN0VWs5MTJtbm9ZSndYd01hRElzS2lQRW5ZcE5nQnFSeEdvN0JDOWQxTDVkaUI5T3BzdmJocHpqcXIrM2xUTmkycEwxSDI0bG9wOGE5MzNjNk1rc3FLU2krYUFMekc4Q2NyL3picE9RYzRQM3FIblA1RU1kNzkvQWVueWV3a3VsL0VCNEZsdFl6dUl1a3VhanAxazIxTkZGNkFlSjUvKzQwQk9qcHFZdnFQc2pjK0YzQ3lRUkhQL1hUU3N0YkxTaE5weUhaOG04d04zTTc2WkxLV25aMzRLaitrOE5yZzJIcTZuTytDQWZPenlrWVAvVWY2dmd0Z2xSanp4S2EvdjgyZEtWWjQ0ZktZVjExNFRaKzRJcHoxeGNaVWNRPT0equal'; // הלינק של קסם (Upay, 1,888 ₪), 23.12  // לינק התשלום האמיתי (של קסם). ריק = הכפתור מוביל לטופס השיחה
   const TEST_PAY_URL = 'https://mrng.to/IH06rfjCIg'; // בדיקה של שקל, רק עם ?paytest=1 בכתובת
   const PAY_URL = new URLSearchParams(location.search).has('paytest') ? TEST_PAY_URL : REAL_PAY_URL; // בדיקת ₪1 רק עם ?paytest
   const SEATS_TOTAL = 15;

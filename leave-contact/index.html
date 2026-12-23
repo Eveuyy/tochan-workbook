@@ -30,6 +30,16 @@ h1{font:900 clamp(44px,12vw,64px)/1.02 var(--f);margin:0 0 14px;letter-spacing:-
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px;margin:0 auto 16px}
 .facts div{padding:10px 6px;border-radius:14px;background:rgba(15,6,8,.7);border:1px solid var(--line);font:500 13.5px/1.3 var(--f);color:var(--soft)}
 .facts b{display:block;font:900 19px/1.2 var(--f);color:var(--ink)}
+.eyebrow{margin:0 0 12px;font:700 15px var(--f);letter-spacing:.5px;color:var(--amber);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.hero .sub{margin:0 0 22px;font:500 clamp(18px,4.8vw,21px)/1.45 var(--f);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .sub strong{color:var(--amber);font-weight:800}
+.when{margin:0 0 4px;font:700 20px var(--f);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.when b{font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+.facts-line{margin:0;font:500 15.5px var(--f);color:var(--soft);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.hero .cta{margin-top:24px}
+.seats-mini{margin:12px 0 0;font:700 15.5px var(--f);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.seats-mini::before{content:"";display:inline-block;width:9px;height:9px;margin-inline-end:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);vertical-align:1px}
+.seats-mini small{font-weight:500;color:var(--soft)}
 .cta{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:60px;margin:18px auto 0;border:0;border-radius:18px;font:800 21px var(--f);color:#fff;background:var(--grad);cursor:pointer;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 26px rgba(255,106,61,.55),0 16px 40px -14px rgba(255,46,136,.7)}
 .cta:focus-visible,.pill:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .seats{display:inline-flex;align-items:center;gap:14px;padding:10px 20px 10px 14px;border-radius:999px;background:rgba(15,6,8,.72);border:1px solid rgba(255,106,61,.45);box-shadow:0 0 22px -8px rgba(255,46,136,.6)}
@@ -103,18 +113,13 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b><a class="pill join" href="#">להצטרפות</a></nav>
 <main>
   <section class="hero">
-    <span class="tag">סדנה פרונטלית · מעשית · אינטימית</span>
+    <p class="eyebrow">סדנה פרונטלית · מעשית · אינטימית</p>
     <h1>בינה אנושית<br>בעולם טכנולוגי</h1>
-    <span class="strip">סדנה בלעדית לפיצוח קריאייטיבים ויצירת סרטונים ב-AI</span>
-    <p class="money">ואיך עושים מזה כסף</p>
-    <div class="date"><b>4.1</b><span><strong>יום שני</strong><bdi dir="ltr">9:30–15:00</bdi></span></div>
-    <div class="facts">
-      <div><b>6 שעות</b>של תוכן ותרגול</div>
-      <div><b>עד 15</b>משתתפים בלבד</div>
-      <div><b>💻 לפטופ</b>מגיעים לעבוד</div>
-    </div>
-    <div class="seats"></div>
+    <p class="sub">סדנה בלעדית לפיצוח קריאייטיבים ויצירת סרטונים ב-AI<br><strong>ואיך עושים מזה כסף</strong></p>
+    <p class="when">יום שני <b>4.1</b> · <bdi dir="ltr">9:30–15:00</bdi></p>
+    <p class="facts-line">6 שעות · עד 15 משתתפים · מגיעים עם לפטופ</p>
     <a class="cta join" href="#">אני רוצה להצטרף לסדנה</a>
+    <p class="seats-mini"></p>
   </section>
 
   <section class="panel">
@@ -215,6 +220,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     const title=left?(left===1?'נותר מקום אחד בלבד':`נותרו ${left} מקומות בלבד`):'הסדנה מלאה';
     const html=`<span class="ring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-left/SEATS_TOTAL)}"/></svg><b>${left}</b></span><p>${title}<small>${taken} מתוך ${SEATS_TOTAL} כבר נתפסו</small></p>`;
     document.querySelectorAll('.seats').forEach(el=>el.innerHTML=html);
+    document.querySelectorAll('.seats-mini').forEach(el=>el.innerHTML=`${title} <small>· ${taken} מתוך ${SEATS_TOTAL} כבר נתפסו</small>`);
   };
   drawSeats(SEATS_TAKEN);
 

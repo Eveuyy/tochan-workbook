@@ -46,6 +46,8 @@ h2 em{font-style:normal;color:var(--lime)}
 .dots svg{width:clamp(13px,3.6vw,17px);height:auto;aspect-ratio:20/26;flex:none}
 .seat-cap{margin:0;font:400 15.5px var(--f);color:var(--soft)}
 .r{color:var(--red)}
+/* 23.12: איב ביקשה להסתיר בינתיים את מספר המקומות (SHOW_SEATS). כשהסדנה מלאה ההודעה כן מוצגת */
+body.no-seats .dots,body.no-seats .seat-cap,body.no-seats .price-left{display:none}
 /* info grid */
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .info div{padding:14px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:1px solid rgba(200,255,62,.5)}
@@ -302,10 +304,12 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const SEATS_TOTAL = 15;
   const SEATS_TAKEN = 6;    // מספר גיבוי. המספר החי מגיע מ-SEATS_URL (השרת קורא אותו מהגיליון כל דקה)
   const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
+  const SHOW_SEATS = false; // 23.12: מוסתר בינתיים (כיסאות ו"נותרו X"). true מחזיר
   let FULL = false;
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
   // ==================
 
+  if(!SHOW_SEATS)document.body.classList.add('no-seats');
   const drawSeats=taken=>{
     const left=Math.max(0,SEATS_TOTAL-taken);
     const chair=t=>`<svg viewBox="0 0 20 26"><path d="M4 2h12v11H4z M2 13h16v4H2z M4 17v8 M16 17v8" fill="${t?'#FF3B4A':'none'}" stroke="${t?'#FF3B4A':'#C8FF3E'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
@@ -315,7 +319,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     if(!left)goFull();
   };
   const goFull=()=>{
-    if(FULL)return; FULL=true;
+    if(FULL)return; FULL=true; document.body.classList.remove('no-seats');
     document.querySelector('.seat-cap').innerHTML='<span class="r">הסדנה מלאה</span> · אפשר להצטרף לרשימת ההמתנה לתאריך הבא';
     document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'רשימת המתנה':'לרשימת ההמתנה לתאריך הבא');
     const pl=document.querySelector('.price-left'); if(pl)pl.innerHTML='<span class="r">כל 15 המקומות נתפסו</span>';

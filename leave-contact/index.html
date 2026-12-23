@@ -27,7 +27,13 @@ h1{font:900 clamp(38px,9.5vw,56px)/1.04 Rubik,sans-serif;margin:0 0 14px;letter-
 .about{padding:8px max(6vw,20px) 8px}
 .about p{margin:0 0 18px;font-size:17px;max-width:62ch}
 .lead{font:700 20px/1.45 Rubik,sans-serif}
-.parts{display:grid;gap:12px;margin:0 0 8px}
+.hosts-t{font:800 20px Rubik,sans-serif;margin:6px 0 12px}
+.hosts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 8px}
+.host{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:60px;padding:14px 18px;border-radius:18px;background:rgba(26,13,16,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,241,232,.12);color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.host b{font:800 18px/1.2 Rubik,sans-serif}
+.host .ig{display:flex;align-items:center;gap:6px;font:500 14px Rubik,sans-serif;color:var(--soft);white-space:nowrap}
+.host .ig svg{flex:none;width:18px;height:18px;color:var(--pink)}
+.host:hover,.host:focus-visible{border-color:var(--orange);box-shadow:0 0 18px rgba(255,46,136,.3);outline:none}
 .part{background:rgba(26,13,16,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:18px 20px}
 .part h3{margin:0 0 6px;font:800 18px Rubik,sans-serif;color:var(--amber)}
 .part:last-child h3{color:var(--pink)}
@@ -105,9 +111,10 @@ button:focus-visible,.cta:focus-visible{outline:3px solid var(--amber);outline-o
 
   <section class="about">
     <p class="lead">לכולנו יש היום את אותם כלים. השאלה היא מה מכניסים לתוכם.</p>
-    <div class="parts">
-      <div class="part"><h3>החלק של איב</h3><p>איך מוצאים את הרגע ואת המחשבה שהקהל שלכם חושב ולא אומר, ומפצחים רעיון שאף אחד אחר לא היה מגיע אליו.</p></div>
-      <div class="part"><h3>החלק של קסם</h3><p>איך לוקחים את הרעיון הזה ומקימים אותו לתחייה ב-AI, ברמה הכי גבוהה שיש.</p></div>
+    <h3 class="hosts-t">מנחי הסדנה</h3>
+    <div class="hosts">
+      <a class="host" href="https://www.instagram.com/eve.harosh/" target="_blank" rel="noopener"><b>איב הרוש</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><bdi dir="ltr">@eve.harosh</bdi></span></a>
+      <a class="host" href="https://www.instagram.com/kesem_maor_livshiz/" target="_blank" rel="noopener"><b>קסם מאור ליבשיץ</b><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><bdi dir="ltr">@kesem_maor_livshiz</bdi></span></a>
     </div>
   </section>
 

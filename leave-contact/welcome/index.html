@@ -100,6 +100,8 @@ input[type=text]:not(:placeholder-shown),input[type=tel]:not(:placeholder-shown)
 .consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--orange);flex:none}
 .err{color:#ff8a8a;font-size:14px;min-height:20px;margin:4px 0 0}
 .f.bad input{border-color:#ff6b6b}
+.f.bad input{border-color:#ff6b6b!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .chips.bad span{border-color:#ff6b6b}
 .consent.bad{color:#ff6b6b}
 button,.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;font:800 20px var(--f);color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange),var(--amber));cursor:pointer;text-decoration:none;box-shadow:0 10px 30px rgba(255,46,136,.25)}
@@ -155,6 +157,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     <div class="chips" id="w-role">
       <label class="chip"><input type="radio" name="role" id="role-0" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label><label class="chip"><input type="radio" name="role" id="role-1" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label><label class="chip"><input type="radio" name="role" id="role-2" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label><label class="chip"><input type="radio" name="role" id="role-3" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
     </div>
+    <div class="f other" id="w-role-other" hidden style="margin-top:-8px"><label for="role_other" class="sr">איזה תחום?</label><input type="text" id="role_other" name="role_other" placeholder="מאיזה תחום? כתבו כאן" autocomplete="off"></div>
 
     <span class="q"><span class="n">2</span>מה הניסיון שלכם כרגע ביצירת תוכן עם <bdi dir="ltr">AI</bdi>? <span class="req">*</span></span>
     <div class="chips" id="w-exp" role="radiogroup">
@@ -164,6 +167,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     <span class="q"><span class="n">3</span>מה הייתם רוצים לקבל מהסדנה?</span>
     <p class="hint" style="margin:-4px 0 12px">אפשר לבחור כמה</p>
     <div class="chips one" id="goals"></div>
+    <div class="f other" id="w-goal-other" hidden style="margin-top:-8px"><label for="goal_other" class="sr">מה עוד?</label><input type="text" id="goal_other" name="goal_other" placeholder="מה עוד הייתם רוצים לקבל? כתבו כאן" autocomplete="off"></div>
 
     <div class="f"><label for="stuck" class="q"><span class="n">4</span>במה אתם הכי תקועים כרגע?</label><textarea id="stuck" name="stuck" placeholder="למשל: יש לי רעיונות אבל לא יודעים איך להפוך אותם לסרטון"></textarea></div>
     <div class="f"><label for="ig">האינסטגרם שלכם (לא חובה)</label><input type="text" id="ig" name="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
@@ -185,14 +189,23 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 <script>
 {
   const CK=document.querySelector('.ck').outerHTML;
-  const GOALS=['שיטה לפצח רעיונות לסרטונים','סרטונים שנראים מקצועיים וריאליסטיים ב-AI','לדעת לכתוב פרומפטים לתמונה ולווידאו','יותר הכנסה מתוכן','להבין מה עוצר את הקהל שלי','לעבוד מהר יותר עם כלי AI'];
+  const GOALS=['שיטה לפצח רעיונות לסרטונים','סרטונים שנראים מקצועיים וריאליסטיים ב-AI','לדעת לכתוב פרומפטים לתמונה ולווידאו','יותר הכנסה מתוכן','להבין מה עוצר את הקהל שלי','לעבוד מהר יותר עם כלי AI','אחר'];
   document.getElementById('goals').innerHTML=GOALS.map((g,i)=>`<label class="chip"><input type="checkbox" name="goals" id="goal-${i}" value="${g}"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${g}</span></label>`).join('');
+  const roleOther=document.getElementById('w-role-other'),goalOther=document.getElementById('w-goal-other');
+  const syncOther=()=>{
+    const r=document.getElementById('role-3').checked, g=document.getElementById('goal-'+(GOALS.length-1)).checked;
+    if(r&&roleOther.hidden){roleOther.hidden=false;document.getElementById('role_other').focus({preventScroll:true})}
+    if(!r){roleOther.hidden=true;roleOther.classList.remove('bad')}
+    if(g&&goalOther.hidden){goalOther.hidden=false;document.getElementById('goal_other').focus({preventScroll:true})}
+    if(!g)goalOther.hidden=true;
+  };
 
   // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" דרך הוובהוק הקיים (כמו דפי ה-DM)
   const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
 
   const form=document.getElementById('lead'),err=document.getElementById('err');
   const val=id=>document.getElementById(id).value.trim();
+  form.addEventListener('change',syncOther);
   const mark=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
   let TERMS={v:'',t:'',where:''};
   try{const x=JSON.parse(localStorage.getItem('kesem_terms')||'null');if(x&&x.v){TERMS={v:x.v,t:x.t,where:'לפני התשלום'}}}catch(_){}
@@ -205,6 +218,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
       ['w-first',!val('first')],
       ['w-last',!val('last')],
       ['w-role',!form.querySelector('input[name=role]:checked')],
+      ['w-role-other',!roleOther.hidden&&!val('role_other')],
       ['w-exp',!form.querySelector('input[name=exp]:checked')],
       ['w-terms',!termsBox.hidden&&!document.getElementById('terms').checked]
     ];
@@ -216,8 +230,8 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     const data={
       first:val('first'),last:val('last'),
       exp:form.querySelector('input[name=exp]:checked').value,
-      role:form.querySelector('input[name=role]:checked').value,
-      goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value),
+      role:roleOther.hidden?form.querySelector('input[name=role]:checked').value:'אחר: '+val('role_other'),
+      goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value==='אחר'?('אחר'+(val('goal_other')?': '+val('goal_other'):'')):x.value),
       stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked,terms_version:TERMS.v,terms_accepted_at:TERMS.t,terms_where:TERMS.where
     };
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/welcome/',gender:'',answers:Object.assign({type:'שאלון אחרי תשלום'},data)})}).catch(()=>{})}

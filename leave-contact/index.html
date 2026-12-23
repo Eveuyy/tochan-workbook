@@ -102,6 +102,9 @@ h2 em{font-style:normal;color:var(--lime)}
 .sheet .later{display:block;margin:12px auto 0;padding:8px 14px;border:0;background:none;font:400 14px var(--f);color:var(--muted);cursor:pointer}
 @media(prefers-reduced-motion:reduce){.sheet .box,.agree.need{animation:none}}
 /* price */
+#price{scroll-margin-top:80px}
+#price.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 2px rgba(200,255,62,.7)}100%{box-shadow:0 0 0 0 rgba(200,255,62,0)}}
 .price{border:1px solid rgba(200,255,62,.4);background:linear-gradient(180deg,rgba(200,255,62,.06),rgba(10,13,18,.78) 55%)}
 .amount{margin:6px 0 2px;font:800 clamp(40px,11vw,52px)/1 var(--f);color:var(--ink);letter-spacing:-.5px}
 .amount small{font-size:.5em;font-weight:700;margin-inline-start:4px;color:var(--soft)}
@@ -319,7 +322,13 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const openSheet=btn=>{lastBtn=btn;sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
   const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow='';lastBtn&&lastBtn.focus({preventScroll:true})};
   terms.addEventListener('change',()=>{gopay.setAttribute('aria-disabled',terms.checked?'false':'true');agree.classList.remove('need')});
-  document.querySelectorAll('.join').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openSheet(a)}));
+  const priceBox=document.getElementById('price');
+  document.querySelectorAll('.join').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(a.closest('#price')){openSheet(a);return}
+    priceBox.scrollIntoView({behavior:'smooth',block:'start'});
+    priceBox.classList.remove('flash');void priceBox.offsetWidth;priceBox.classList.add('flash');
+  }));
   document.getElementById('later').addEventListener('click',closeSheet);
   sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});

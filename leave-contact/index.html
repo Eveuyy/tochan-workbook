@@ -101,6 +101,12 @@ input:not(:placeholder-shown){border-color:rgba(200,255,62,.5)}
 input:focus-visible{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,255,62,.18)}
 input[type=tel],input[type=email]{direction:ltr;text-align:right}
 .f.bad input{border-color:var(--red)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:10px 0 0;font:500 14.5px/1.5 var(--f);color:var(--soft);cursor:pointer}
+.consent input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--lime)}
+.consent a{color:var(--lime)}
+.consent.bad span{color:#ff8a8a}
+.foot{padding:10px 16px 40px;font:500 13.5px/1.8 var(--f);color:var(--muted)}
+.foot a{color:var(--soft)}
 .err{color:#ff8a8a;font-size:14px;min-height:20px;margin:4px 0 0;text-align:center}
 .small{font-size:13px;color:var(--muted);margin:14px auto 0;text-align:center}
 .thanks .big{font-size:60px;line-height:1}
@@ -201,9 +207,11 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       <div class="f full" id="w-phone"><label for="phone">טלפון <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" required></div>
       <div class="f full" id="w-email"><label for="email">אימייל <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required></div>
     </div>
+    <label class="consent" id="w-privacy"><input type="checkbox" id="privacy" name="privacy"><span>קראתי את <a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>, ואפשר לחזור אליי בנוגע לסדנה <span class="req">*</span></span></label>
+    <label class="consent"><input type="checkbox" id="marketing" name="marketing"><span>אפשר לשלוח לי גם עדכונים ותוכן שיווקי בוואטסאפ ובמייל (לא חובה, אפשר להסיר בכל רגע)</span></label>
     <p class="err" id="err" role="alert"></p>
     <button type="submit" class="cta" id="send">חזרו אליי לשיחה</button>
-    <p class="small">הפרטים נשארים אצלנו ומשמשים רק כדי לחזור אליכם על הסדנה.</p>
+    <p class="small">הפרטים ישמשו את איב הרוש וקסם מאור ליבשיץ רק כדי לחזור אליכם בנוגע לסדנה, ונשמרים בגיליון מאובטח. מסירתם אינה חובה, אבל בלעדיהם לא נוכל לחזור אליכם. אפשר לבקש לעיין בפרטים, לתקן או למחוק אותם בכל עת, במייל שבמדיניות הפרטיות.</p>
   </form>
 
   <section class="panel thanks" id="thanks" hidden>
@@ -211,6 +219,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <h2>קיבלנו!</h2>
     <p>נחזור אליכם לשיחה ממש בקרוב.</p>
   </section>
+  <footer class="foot">סדנה משותפת של איב הרוש וקסם מאור ליבשיץ<br><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></footer>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -244,16 +253,16 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   form.addEventListener('submit',e=>{
     e.preventDefault();
     const phone=val('phone').replace(/[^\d+]/g,'');
-    const checks=[['w-first',!val('first')],['w-last',!val('last')],['w-phone',phone.replace(/\D/g,'').length<9],['w-email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))]];
+    const checks=[['w-privacy',!document.getElementById('privacy').checked],['w-first',!val('first')],['w-last',!val('last')],['w-phone',phone.replace(/\D/g,'').length<9],['w-email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))]];
     checks.forEach(([id,bad])=>document.getElementById(id).classList.toggle('bad',bad));
     if(checks.some(c=>c[1])){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';return}
     err.textContent='';
-    const data={type:'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email')};
+    const data={type:'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString()};
     if(SEND_URL.startsWith('https://'))fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/',gender:'',answers:data})}).catch(()=>{});
     form.reset();form.hidden=true;
     const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});
   });
-  form.addEventListener('input',e=>{const w=e.target.closest('.f');if(w)w.classList.remove('bad')});
+  form.addEventListener('input',e=>{const w=e.target.closest('.f,.consent');if(w)w.classList.remove('bad')});
 }
 </script>
 </body>

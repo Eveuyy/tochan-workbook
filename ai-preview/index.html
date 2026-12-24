@@ -499,6 +499,8 @@ body.rv-on{overflow:hidden}
 .st-m img{transform-origin:50% 50%;will-change:transform}
 .st-m img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))}
 .st-m.on img{filter:drop-shadow(0 22px 40px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(255,106,61,.35))}
+/* 24.12: a whole phone screenshot (Lidar) is a flat picture, it gets the same round corners as the message bubbles */
+.st-shot img{border-radius:22px}
 .st-msgs:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
 .st-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
 .st-nav .opt{min-height:44px;padding:0 18px;font-size:15px}
@@ -777,6 +779,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="st-car">
       <div class="st-msgs" id="stMsgs" tabindex="0" role="region" aria-label="הודעות מתלמידות, אפשר לגלול לצדדים">
         <i class="st-sp" aria-hidden="true"></i>
+        <!-- 24.12 Lidar Cohen: her real WhatsApp screen, name and photo shown with her permission (Eve 24.12: "as is, not censored"). Only the phone status bar and the half-cut reply at the bottom are cropped -->
+        <figure class="st-m st-shot"><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt="צילום מסך של הודעות וואטסאפ מלידר כהן, תלמידה בקורס ה-AI: תקשיבי אהובה. זה קרה. יש סרטון ראשון. את אלופה ופתחת לי דלת לעולם. תודה ענקית!!!! זה היה שווה כל שקל. כל טיפת מאמץ בדרך ובעשייה ובשבירת השיניים בפעם הראשונה. למדתי המון וזהו פרצתי מחסום. לא רק בסרטונים גם ב-AI בכללי. ועוד ב״חופשת לידה״. תודה תודה תודה!!!"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-1.webp" width="800" height="308" loading="lazy" decoding="async" alt="הודעה מתלמידה: איבבב אני חייבת לשתף אותך 🥹 העליתי את הסרטון הראשון שלי היום. ישבתי עליו מלא ויש דברים שעוד הייתי מתקנת אבל לפני שבועיים לא הייתי יודעת בכלל מאיפה להתחיל. איזה סיפוק"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-2.webp" width="800" height="362" loading="lazy" decoding="async" alt="הודעה מתלמידה: תקשיבי, באתי ללמוד איך עושים לעשות פרסומות ובסוף אני מוצאת את עצמי חושבת על עומק המסר באמצע הסופר 😂 תקשיבי את משוגעת איזה מוח יש לךך יש לי כבר רעיון לסרטון מטורף זה פתח לי את הראש ברמות"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-3.webp" width="800" height="360" loading="lazy" decoding="async" alt="הודעה מתלמידה: הייתי חייבת לכתוב לך. אני מלא זמן מנסה להגיע לתוצאה של דמות דומה לי ולא מצליחה, ואחרי השיעור גיליון זה סוף סוף קרההה. תודה לך על זה 🙏🏻🙏🏻 והצפייה כיפית והקורס מושקע ברמות, רכישה מהטובות שלי תודה תודה!"></figure>

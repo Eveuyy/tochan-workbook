@@ -499,8 +499,15 @@ body.rv-on{overflow:hidden}
 .st-m img{transform-origin:50% 50%;will-change:transform}
 .st-m img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))}
 .st-m.on img{filter:drop-shadow(0 22px 40px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(255,106,61,.35))}
-/* 24.12: a whole phone screenshot (Lidar) is a flat picture, it gets the same round corners as the message bubbles */
-.st-shot img{border-radius:22px}
+/* 24.12 Lidar: her WhatsApp screenshot sits in the videos row at the same size (Eve 24.12); a tap opens it big so the text can be read on a phone */
+.st-shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.st-shot img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:50% 0;border-radius:22px;background:#f3efe9;box-shadow:var(--shadow)}
+.st-shot:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.st-zoom{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 12px max(16px,env(safe-area-inset-bottom,0px));background:rgba(8,4,6,.92);cursor:zoom-out}
+.st-zoom[hidden]{display:none}
+.st-zoom img{display:block;max-width:min(100%,520px);max-height:100%;width:auto;height:auto;border-radius:18px}
+.st-zoom button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+@media (max-width:560px){.st-shot,.st-shot img{border-radius:16px}.st-vs{gap:10px}}
 .st-msgs:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
 .st-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
 .st-nav .opt{min-height:44px;padding:0 18px;font-size:15px}
@@ -775,12 +782,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <video src="../ai-preview/clips/renana-testimonial.mp4" poster="../ai-preview/clips/renana-testimonial.jpg" controls playsinline preload="none" data-tap></video>
         <figcaption>רננה מספרת</figcaption>
       </figure>
+      <!-- 24.12 Lidar Cohen: her real WhatsApp screen, name and photo shown with her permission (Eve 24.12: "as is, not censored"). Only the phone status bar and the half-cut reply at the bottom are cropped. Same row and size as the videos (Eve 24.12) -->
+      <figure class="st-v">
+        <button type="button" class="st-shot" id="stShot" aria-label="להגדיל את ההודעות של לידר"><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt="צילום מסך של הודעות וואטסאפ מלידר כהן, תלמידה בקורס ה-AI: תקשיבי אהובה. זה קרה. יש סרטון ראשון. את אלופה ופתחת לי דלת לעולם. תודה ענקית!!!! זה היה שווה כל שקל. כל טיפת מאמץ בדרך ובעשייה ובשבירת השיניים בפעם הראשונה. למדתי המון וזהו פרצתי מחסום. לא רק בסרטונים גם ב-AI בכללי. ועוד ב״חופשת לידה״. תודה תודה תודה!!!"></button>
+        <figcaption>לידר מספרת</figcaption>
+      </figure>
     </div>
     <div class="st-car">
       <div class="st-msgs" id="stMsgs" tabindex="0" role="region" aria-label="הודעות מתלמידות, אפשר לגלול לצדדים">
         <i class="st-sp" aria-hidden="true"></i>
-        <!-- 24.12 Lidar Cohen: her real WhatsApp screen, name and photo shown with her permission (Eve 24.12: "as is, not censored"). Only the phone status bar and the half-cut reply at the bottom are cropped -->
-        <figure class="st-m st-shot"><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt="צילום מסך של הודעות וואטסאפ מלידר כהן, תלמידה בקורס ה-AI: תקשיבי אהובה. זה קרה. יש סרטון ראשון. את אלופה ופתחת לי דלת לעולם. תודה ענקית!!!! זה היה שווה כל שקל. כל טיפת מאמץ בדרך ובעשייה ובשבירת השיניים בפעם הראשונה. למדתי המון וזהו פרצתי מחסום. לא רק בסרטונים גם ב-AI בכללי. ועוד ב״חופשת לידה״. תודה תודה תודה!!!"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-1.webp" width="800" height="308" loading="lazy" decoding="async" alt="הודעה מתלמידה: איבבב אני חייבת לשתף אותך 🥹 העליתי את הסרטון הראשון שלי היום. ישבתי עליו מלא ויש דברים שעוד הייתי מתקנת אבל לפני שבועיים לא הייתי יודעת בכלל מאיפה להתחיל. איזה סיפוק"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-2.webp" width="800" height="362" loading="lazy" decoding="async" alt="הודעה מתלמידה: תקשיבי, באתי ללמוד איך עושים לעשות פרסומות ובסוף אני מוצאת את עצמי חושבת על עומק המסר באמצע הסופר 😂 תקשיבי את משוגעת איזה מוח יש לךך יש לי כבר רעיון לסרטון מטורף זה פתח לי את הראש ברמות"></figure>
         <figure class="st-m"><img src="../ai-preview/clips/student-msg-3.webp" width="800" height="360" loading="lazy" decoding="async" alt="הודעה מתלמידה: הייתי חייבת לכתוב לך. אני מלא זמן מנסה להגיע לתוצאה של דמות דומה לי ולא מצליחה, ואחרי השיעור גיליון זה סוף סוף קרההה. תודה לך על זה 🙏🏻🙏🏻 והצפייה כיפית והקורס מושקע ברמות, רכישה מהטובות שלי תודה תודה!"></figure>
@@ -791,6 +801,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
   </div>
 </section>
+<div class="st-zoom" id="stZoom" role="dialog" aria-modal="true" aria-label="ההודעות של לידר בגדול" hidden><button type="button" aria-label="סגירה">×</button><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt=""></div>
+<script>
+/* 24.12 Lidar's screenshot: tap to see it big, tap anywhere or Escape to close */
+(function(){
+  var b=document.getElementById('stShot'), z=document.getElementById('stZoom'); if(!b||!z) return;
+  function shut(){ if(z.hidden) return; z.hidden=true; document.documentElement.style.overflow=''; b.focus({preventScroll:true}); }
+  b.addEventListener('click',function(){ z.hidden=false; document.documentElement.style.overflow='hidden'; z.querySelector('button').focus({preventScroll:true}); });
+  z.addEventListener('click',shut);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') shut(); });
+})();
+</script>
 <script>
 /* 8.12 students carousel: right-to-left, the message in the middle stands out, the others turn away in 3D */
 (function(){

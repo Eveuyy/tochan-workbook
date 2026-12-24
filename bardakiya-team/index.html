@@ -39,7 +39,7 @@ h2 { font-family: var(--display); font-weight: normal; font-size: 24px; margin: 
 .hello button { border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-soft); padding: 4px; font-size: 14px; }
 .refresh { border: 2px solid var(--orange); background: var(--paper); border-radius: 999px; width: 44px; height: 44px; font-size: 20px; flex: none; }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 16px 0 14px; padding-bottom: 2px; } /* 24.12.2026: נשבר לשורה שנייה כשאין מקום, כדי שאף לשונית לא תיחתך (לו״ז לשבועיים) */
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 16px 0 14px; padding-bottom: 2px; } /* 24.12.2026: נשבר לשורה שנייה כשאין מקום, כדי שאף לשונית לא תיחתך */
 .tabs::-webkit-scrollbar { display: none; }
 .tab { flex: none; border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px 9px; font-weight: 700; font-size: 15px; }
 .tab { border-color: var(--c); }
@@ -162,36 +162,53 @@ a.link { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .msg.wait { opacity: .7; font-style: italic; }
 .chat textarea { min-height: 64px; background: var(--paper); }
 .toast { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream); padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 20; max-width: calc(100% - 32px); text-align: center; }
-/* לו״ז לשבועיים (24.12.2026): דור ואיב מעדכנות פעילויות, הערות לורדה ושינויים של הרגע האחרון */
-.tab[data-tab="sched"] { --c: var(--lilac); }
+/* לוח התוכן לשבועיים (24.12.2026): יום אחרי יום, מה עולה ומתי. פעילויות מהלו״ז של דור מופיעות כסטורי ביום שלהן */
 :root { --lilac: #DCD0F0; --lilac-t: #f1ecf9; }
-.sched-intro { font-size: 14px; color: var(--ink-soft); margin: -4px 0 12px; }
-.ld { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 12px 8px; margin-bottom: 10px; }
-.ld.today { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange) inset; }
-.ld h3 { font-size: 16px; font-weight: 900; margin: 2px 0 8px; display: flex; align-items: center; gap: 8px; }
-.ld h3 .badge { background: var(--orange); border-radius: 999px; padding: 0 10px 2px; font-size: 13px; }
-.ld .none { font-size: 14px; color: var(--ink-soft); padding: 4px 0 8px; }
-.act { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1.5px dashed var(--line); }
-.act:first-of-type { border-top: 0; }
-.act.off .an, .act.off .as { text-decoration: line-through; opacity: .6; }
-.vt { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--green); background: var(--green); font-size: 22px; font-weight: 900; line-height: 1; color: var(--ink); }
-.vt[aria-pressed="false"] { background: var(--paper); border-color: var(--peach); color: var(--ink-soft); }
-.ab { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.an { font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
-.an .tm { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; margin-left: 8px; /* הכיוון של התגית הוא ltr, אז הרווח לשם (משמאל) נקבע במפורש */ }
-.as { font-size: 13px; color: var(--ink-soft); }
-.act .offtxt { font-size: 13px; font-weight: 800; color: var(--ink); background: var(--peach-t); border-radius: 8px; padding: 0 8px 2px; align-self: flex-start; }
-.act .nodetail { font-size: 13px; font-weight: 800; color: var(--ink); background: var(--orange-t, #fde7c4); border: 1.5px dashed var(--orange); border-radius: 8px; padding: 0 8px 2px; align-self: flex-start; }
+.sched-intro { font-size: 14px; color: var(--ink-soft); margin: -2px 0 12px; }
+.sched-note { font-size: 14px; font-weight: 700; background: var(--lilac-t); border: 1.5px dashed var(--lilac); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
+.cal-day { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 10px 8px; margin-bottom: 12px; }
+.cal-day.today { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange) inset; }
+.cal-day.past { background: var(--peach-t); border-color: var(--peach); }
+.cal-day h3 { font-size: 16px; font-weight: 900; margin: 0 4px 8px; display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.cal-day h3 .badge { background: var(--orange); border-radius: 999px; padding: 0 10px 2px; font-size: 13px; }
+.cal-day .none { font-size: 14px; color: var(--ink-soft); padding: 2px 4px 8px; }
+.ci { background: var(--cream); border: 1.5px solid var(--line); border-inline-start: 6px solid var(--tc, var(--line)); border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
+.ci.story { --tc: var(--peach); } .ci.post { --tc: var(--blue); }
+.ci.done { opacity: .72; }
+.ci.ph { background: var(--lilac-t); border-style: dashed; border-color: var(--lilac); border-inline-start: 6px solid var(--lilac); }
+.ci.ph.off .ttl { text-decoration: line-through; opacity: .65; }
+.cih { width: 100%; text-align: right; border: 0; background: transparent; padding: 10px; display: flex; gap: 10px; align-items: flex-start; min-height: 48px; }
+.ci .ct { flex: none; width: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 1px; }
+.ci .ct .tm { font-weight: 900; font-size: 16px; }
+.ci .ct .tm.none { color: var(--ink-soft); font-weight: 700; }
+.ci .ct .cd { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+.tm { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.ci .th { flex: none; width: 46px; height: 82px; border-radius: 9px; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--ink-soft); }
+.ci.post .th { height: 46px; }
+.ci .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ci.ph .th { border-style: dashed; border-color: var(--lilac); height: 46px; }
+.ci .cb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ci .ttl { font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
+.ci .aline { font-size: 13px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.ci .aline b { color: var(--ink); }
+.chip.fmt { background: var(--paper); border: 1px solid var(--line); }
+.chip.plan { background: var(--lilac); }
+.ci .phd { padding: 0 10px 10px; }
+.nodetail { font-size: 13px; font-weight: 800; color: var(--ink); background: var(--orange-t); border: 1.5px dashed var(--orange); border-radius: 8px; padding: 0 8px 2px; align-self: flex-start; }
 .dfield { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .dfield label { font-size: 13px; font-weight: 700; width: 100%; }
-.dfield input { flex: 1; min-width: 0; }
+.dfield input { flex: 1; min-width: 0; background: var(--paper); }
 /* שעה ותאריך: הכיוון של הערך משמאל לימין (אחרת ב-WebKit 14:30 מוצג 30:14), מיושר לימין כמו שאר הטופס */
 input.ltr { direction: ltr; text-align: right; }
 input.ltr::-webkit-date-and-time-value { text-align: right; }
 input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); padding: 10px 12px; font-size: 16px; min-height: 44px; }
 .btn.sm { padding: 6px 14px 8px; font-size: 14px; min-height: 40px; flex: none; }
-.addv { width: 100%; border: 2px dashed var(--lilac); background: var(--lilac-t); border-radius: 14px; padding: 9px 12px 11px; font-weight: 800; font-size: 15px; min-height: 44px; margin-top: 4px; }
-.subtabs.lz button { border-color: var(--lilac); } .subtabs.lz button[aria-pressed="true"] { background: var(--lilac); }
+.addv { margin-inline-start: auto; flex: none; border: 2px dashed var(--lilac); background: var(--lilac-t); border-radius: 999px; padding: 6px 12px 8px; font-weight: 800; font-size: 14px; min-height: 40px; }
+.cal-day.empty-day { padding-bottom: 4px; }
+.cal-day.empty-day .none { padding-bottom: 6px; }
+#cSub button { flex: 1 1 auto; white-space: nowrap; padding-inline: 8px; font-size: 15px; }
+.ci .cbody .row { gap: 6px; }
+.ci .cbody .btn { padding: 7px 14px 9px; font-size: 15px; }
 .note-box { background: var(--lilac-t); border: 2px solid var(--lilac); border-radius: 18px; padding: 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
 .note-box textarea { background: var(--paper); }
 .nt { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
@@ -199,12 +216,6 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 .nt .tx { white-space: pre-wrap; overflow-wrap: anywhere; margin: 2px 0 6px; }
 .nt .rep { background: var(--green-t); border: 1.5px solid var(--green); border-radius: 12px; padding: 6px 10px 8px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .nt .rep.wait { background: var(--cream); border-style: dashed; border-color: var(--line); color: var(--ink-soft); }
-.up { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start; }
-.up img, .up .noimg { width: 56px; height: 100px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--line); flex: none; background: var(--cream); }
-.up.post img, .up.post .noimg { height: 56px; }
-.up .ub { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.up .ut { font-weight: 800; overflow-wrap: anywhere; }
-.up .uc { font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .chip.stale { background: var(--peach); } .chip.manual { background: var(--line); }
 .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; background: var(--orange-t); border-radius: 12px; padding: 10px 12px; }
 .chk input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--ink); }
@@ -244,7 +255,6 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
       <button class="tab" role="tab" data-tab="week" aria-selected="false">השבוע</button>
       <button class="tab" role="tab" data-tab="content" aria-selected="false">תוכן</button>
       <button class="tab" role="tab" data-tab="shifts" aria-selected="false">משמרות</button>
-      <button class="tab" role="tab" data-tab="sched" aria-selected="false" hidden>לו״ז לשבועיים</button>
     </nav>
 
     <section id="tab-track">
@@ -255,7 +265,6 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
     <section id="tab-week" hidden></section>
     <section id="tab-content" hidden></section>
     <section id="tab-shifts" hidden></section>
-    <section id="tab-sched" hidden></section>
   </main>
 </div>
 
@@ -409,7 +418,6 @@ async function boot() {
   $("gate").hidden = true; $("app").hidden = false;
   $("meName").textContent = ME;
   await checkAppr();
-  document.querySelector('.tab[data-tab="sched"]').hidden = !APPROVERS.includes(ME);
   render();
   selectTab(store.get("bt-tab") || "track");
 }
@@ -421,14 +429,15 @@ async function load(first) {
 // ---- טאבים ----
 document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => selectTab(t.dataset.tab)));
 function selectTab(name) {
-  if (name === "sched" && !APPROVERS.includes(ME)) name = "track";
+  if (name === "sched") name = "content"; // הלשונית "לו״ז לשבועיים" אוחדה עם לוח התוכן (24.12.2026)
+  if (!["track", "week", "content", "shifts"].includes(name)) name = "track";
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"));
-  ["track", "week", "content", "shifts", "sched"].forEach((n) => ($("tab-" + n).hidden = n !== name));
-  if (name === "sched" && SCHED === null) loadSched();
+  ["track", "week", "content", "shifts"].forEach((n) => ($("tab-" + n).hidden = n !== name));
+  if (name === "content" && SCHED === null && isAppr()) loadSched();
   $("fab").hidden = name !== "track";
   store.set("bt-tab", name);
 }
-$("refresh").onclick = async () => { $("refresh").disabled = true; try { await load(); if (SCHED) await loadSched(); toast("עודכן"); } catch (e) { toast("לא הצלחתי לרענן"); } $("refresh").disabled = false; };
+$("refresh").onclick = async () => { $("refresh").disabled = true; try { await reloadAll(); toast("עודכן"); } catch (e) { toast("לא הצלחתי לרענן"); } $("refresh").disabled = false; };
 
 // ---- מעקב ----
 const isOpen = (it) => it.status !== "טופל";
@@ -457,8 +466,7 @@ function render() {
   if (FILTER === "done") shown = shown.slice(0, 60);
   $("list").innerHTML = shown.length ? shown.map(cardHTML).join("") : `<div class="empty">${FILTER === "mine" ? "אין כרגע משהו פתוח עלייך/עליך 🎉" : "אין כאן כלום כרגע."}</div>`;
   $("list").querySelectorAll(".card").forEach(bindCard);
-  renderForms(); renderWeek(); renderContent(); renderShifts();
-  if (!$("tab-sched").innerHTML || $("tab-sched").hidden) renderSched(); // לא מוחקים מה שמקלידים בלו״ז כשהלוח מתרענן
+  renderForms(); renderWeek(); renderContent(); renderShifts(); // renderContent שומר מה שהתחילו להקליד בלוח
 }
 function cardHTML(it) {
   const open = OPEN.has(it.id);
@@ -653,76 +661,202 @@ function renderWeek() {
   el.innerHTML = h;
 }
 
-// ---- תוכן: סטוריז / פוסטים. איב ודור (עם קוד אישי) מאשרות ומדברות עם ורדה ----
+// ---- תוכן: לוח אחד לשבועיים (24.12.2026, בקשה של איב): מה עולה ומתי, יום אחרי יום, סטוריז ופוסטים יחד ----
+// הלו״ז של דור לא מוצג כרשימת פעילויות: פעילות קבועה או משתנה מופיעה כסטורי ביום שלה. אם ורדה כבר הכינה לה סטורי, רואים
+// את הסטורי עצמו (עם הפרט, למשל שם ההצגה). אם עוד לא, רואים כרטיס "סטורי מתוכנן". איב ודור (עם קוד אישי) מאשרות, מבטלות ומוסיפות.
+// שאר הצוות רואה את אותו לוח לקריאה בלבד (מהתוכן בלבד, בלי הלו״ז), ויכול לכתוב לוורדה.
 const APPROVERS = ["איב", "דור"];
-let CTAB = store.get("bt-ctab") || "story", APPR_OK = null, CHAT_OPEN = false, CHAT_LOG = null, chatBusy = false;
+let CTAB = store.get("bt-ctab") || "cal", APPR_OK = null, CHAT_OPEN = false, CHAT_LOG = null, chatBusy = false;
+if (!["cal", "notes", "hist"].includes(CTAB)) CTAB = "cal"; // "סטוריז" / "פוסטים" מהגרסה הקודמת
 const COPEN = new Set();
 const isAppr = () => APPROVERS.includes(ME) && APPR_OK === true;
 const isStory = (p) => p.format === "סטורי";
 const isClosed = (p) => ["פורסם", "נדחה"].includes(p.status); // עובר להיסטוריה
+const CAL_DAYS = 14;
+const addD = (iso, n) => { const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return isoDate(d); };
+const tKey = (t) => { const m = /(\d{1,2}):(\d{2})/.exec(t || ""); return m ? String(m[1]).padStart(2, "0") + ":" + m[2] : "99:99"; };
+const startTime = (t) => { const m = /(\d{1,2}):(\d{2})/.exec(t || ""); return m ? `${+m[1]}:${m[2]}` : ""; };
+const tmHTML = (t) => `<span class="tm" dir="ltr">${esc(t)}</span>`; // שעה תמיד משמאל לימין (אחרת 14:30 מוצג 30:14)
+const needsDetail = (a) => !!String(a.detailLabel || "").trim() && !String(a.detail || "").trim();
+const actSub = (a) => [a.ages && "גילאי " + a.ages, a.guide && "עם " + a.guide].filter(Boolean).join(" · ");
+
+// הלוח: 14 ימים מהיום. כל יום = התוכן שלו לפי שעה, ועוד כרטיסי "סטורי מתוכנן" לפעילויות שעוד אין להן סטורי
+function buildCal() {
+  const today = (SCHED && SCHED.today) || isoDate(new Date()), last = addD(today, CAL_DAYS - 1);
+  const content = DATA.content || [], acts = SCHED && SCHED.days ? SCHED.days.flatMap((d) => d.items) : [];
+  const actOf = {}, hide = new Set();
+  for (const a of acts) for (const s of a.stories || []) { if (a.status === "בוטל") hide.add(s.id); else actOf[s.id] = a; }
+  const days = Array.from({ length: CAL_DAYS }, (_, k) => ({ date: addD(today, k), items: [] }));
+  const byDate = Object.fromEntries(days.map((d) => [d.date, d.items]));
+  const past = [], later = [], nodate = [];
+  for (const p of content) {
+    if (p.status === "נדחה" || hide.has(p.id)) continue; // נדחה = בהיסטוריה. סטורי של פעילות שבוטלה מוצג ככרטיס "בוטל" של הפעילות
+    const e = { kind: "c", p, a: actOf[p.id] || null, t: tKey(p.time) };
+    if (!p.date) nodate.push(e);
+    else if (p.date < today) { if (p.status !== "פורסם") past.push(e); }
+    else if (p.date > last) later.push(e);
+    else byDate[p.date].push(e);
+  }
+  for (const a of acts) {
+    if (!byDate[a.date]) continue;
+    const alive = (a.stories || []).filter((s) => s.status !== "נדחה");
+    if (a.status === "בוטל") byDate[a.date].push({ kind: "ph", a, off: true, t: tKey(a.time) });
+    else if (!alive.length) byDate[a.date].push({ kind: "ph", a, rejected: (a.stories || []).length > 0, t: tKey(a.time) });
+  }
+  const sort = (l) => l.sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
+  days.forEach((d) => sort(d.items)); sort(past); sort(later); sort(nodate);
+  later.sort((x, y) => (x.p.date < y.p.date ? -1 : x.p.date > y.p.date ? 1 : 0));
+  return { today, days, past, later, nodate };
+}
 
 function renderContent() {
   const el = $("tab-content");
   if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>
     <div class="row" style="margin-top:6px"><a class="link" href="${BOARD_URL}">ללוח התוכן המלא ←</a></div>`;
   renderApprBox(); renderChat();
-  const c = DATA.content;
-  if (!c) { $("cSub").innerHTML = ""; $("cList").innerHTML = `<div class="empty">לא הצלחתי לקרוא כרגע את לוח התוכן.</div>`; return; }
-  const live = c.filter((p) => !isClosed(p)), hist = c.filter(isClosed).reverse();
-  const stories = live.filter(isStory), posts = live.filter((p) => !isStory(p));
-  $("cSub").innerHTML = [["story", "סטוריז", stories.length], ["post", "פוסטים", posts.length], ["hist", "היסטוריה", hist.length]]
-    .map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${CTAB === k}">${l}<span class="n">${n}</span></button>`).join("");
+  const c = DATA.content, withSched = isAppr();
+  if (CTAB === "notes" && !withSched) CTAB = "cal";
+  const hist = (c || []).filter(isClosed).reverse();
+  const openNotes = withSched && SCHED && SCHED.notes ? SCHED.notes.filter((n) => !n.reply).length : 0;
+  $("cSub").innerHTML = [["cal", "הלוח", ""], ...(withSched ? [["notes", "הערות לורדה", openNotes ? String(openNotes) : ""]] : []), ["hist", "היסטוריה", String(hist.length)]]
+    .map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${CTAB === k}">${l}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("");
   $("cSub").querySelectorAll("button").forEach((b) => (b.onclick = () => { CTAB = b.dataset.k; store.set("bt-ctab", CTAB); renderContent(); }));
-  const list = CTAB === "story" ? stories : CTAB === "post" ? posts : hist;
-  const by = {}; list.forEach((p) => (by[p.date || ""] = by[p.date || ""] || []).push(p));
-  const keys = Object.keys(by).sort((a, b) => (!a ? 1 : !b ? -1 : a < b ? -1 : 1));
-  if (CTAB === "hist") keys.reverse();
-  $("cList").innerHTML = keys.length ? keys.map((d) => {
-    const head = d ? `יום ${DAYS[new Date(d + "T12:00").getDay()]} ${fmtDate(d)}` : "עוד בלי תאריך";
-    return `<div class="day"><h3>${head}</h3>${by[d].map(contentCard).join("")}</div>`;
-  }).join("") : `<div class="empty">${CTAB === "hist" ? "עוד אין כאן כלום. מה שפורסם או נדחה יעבור לכאן." : `${CTAB === "story" ? "אין סטוריז" : "אין פוסטים"} בשלושת השבועות הקרובים.`}</div>`;
-  $("cList").querySelectorAll(".card.cp").forEach(bindContentCard);
+  // מה שהתחילו להקליד (שם ההצגה, הערה לורדה) לא נמחק כשהלוח מתרענן לבד
+  const keep = {}, act = document.activeElement, focusKey = act && act.dataset ? act.dataset.keep : null;
+  $("cList").querySelectorAll("[data-keep]").forEach((x) => { if (x.value !== x.defaultValue) keep[x.dataset.keep] = x.value; });
+  if (CTAB === "notes") renderNotes();
+  else if (!c) $("cList").innerHTML = `<div class="empty">לא הצלחתי לקרוא כרגע את לוח התוכן.</div>`;
+  else if (CTAB === "hist") renderHist(hist);
+  else renderCal();
+  $("cList").querySelectorAll("[data-keep]").forEach((x) => {
+    if (x.dataset.keep in keep) { x.value = keep[x.dataset.keep]; x.dispatchEvent(new Event("input")); }
+    if (x.dataset.keep === focusKey) x.focus();
+  });
 }
 
-function contentCard(p) {
-  const open = COPEN.has(p.id), imgs = p.images || [];
+function renderCal() {
+  const cal = buildCal(), withSched = isAppr() && SCHED && SCHED.days;
+  let h = `<div class="sched-intro">מה עולה לאינסטגרם ומתי, יום אחרי יום.${isAppr() ? " שינוי בפעילות נשמר מיד. ורדה קוראת כל יום ב-19:00 ומכינה סטוריז לאישור. שינוי במשהו שעולה ב-24 השעות הקרובות מטופל תוך כחצי שעה." : ""}</div>`;
+  if (isAppr() && SCHED && SCHED.loading) h += `<div class="sched-note">טוען את הפעילויות מהלו״ז…</div>`;
+  if (isAppr() && SCHED && SCHED.error) h += `<div class="sched-note">${SCHED.error === "no_tabs" ? "הלו״ז עוד לא הוקם בגיליון, אז רואים כאן רק את התוכן." : "את הפעילויות מהלו״ז לא הצלחתי לקרוא כרגע. רואים רק את התוכן. כדאי לרענן בעוד רגע."}</div>`;
+  if (cal.past.length) h += `<section class="cal-day past"><h3>עבר ולא עלה</h3>${cal.past.map((e) => ciHTML(e, true)).join("")}</section>`;
+  h += cal.days.map((d) => `<section class="cal-day ${d.date === cal.today ? "today" : ""} ${d.items.length ? "" : "empty-day"}"><h3><span>${dayHead(d.date)}</span>${d.date === cal.today ? `<span class="badge">היום</span>` : ""}
+    ${withSched ? `<button type="button" class="addv" data-date="${d.date}" aria-label="סטורי חדש ל${dayHead(d.date)}">+ סטורי ליום הזה</button>` : ""}</h3>
+    ${d.items.length ? d.items.map((e) => ciHTML(e)).join("") : `<div class="none">עוד אין תוכן ביום הזה.</div>`}</section>`).join("");
+  if (cal.later.length) h += `<section class="cal-day"><h3>אחרי השבועיים</h3>${cal.later.map((e) => ciHTML(e, true)).join("")}</section>`;
+  if (cal.nodate.length) h += `<section class="cal-day"><h3>עוד בלי תאריך</h3>${cal.nodate.map((e) => ciHTML(e)).join("")}</section>`;
+  $("cList").innerHTML = h;
+  bindCal(cal);
+}
+function renderHist(hist) {
+  if (!hist.length) { $("cList").innerHTML = `<div class="empty">עוד אין כאן כלום. מה שפורסם או נדחה יעבור לכאן.</div>`; return; }
+  const by = {}; hist.forEach((p) => (by[p.date || ""] = by[p.date || ""] || []).push(p));
+  const keys = Object.keys(by).sort((a, b) => (!a ? 1 : !b ? -1 : a < b ? 1 : -1));
+  $("cList").innerHTML = keys.map((d) => `<section class="cal-day"><h3>${d ? dayHead(d) : "בלי תאריך"}</h3>${by[d].map((p) => ciHTML({ kind: "c", p, a: null })).join("")}</section>`).join("");
+  bindCal(null);
+}
+
+const upOf = (id) => (SCHED && SCHED.upcoming ? SCHED.upcoming.find((u) => u.id === id) : null);
+// פרט שבועי (למשל שם ההצגה): שדה + שמירה. נשמר בלו״ז, וורדה בונה ממנו את הסטורי
+const dfieldHTML = (a) => a.detailLabel ? `<div class="dfield"><label for="df-${esc(a.key)}">${esc(a.detailLabel)}?</label>
+  <input class="txtin" id="df-${esc(a.key)}" data-keep="df:${esc(a.key)}" value="${esc(a.detail)}" placeholder="למשל: הדובי שלא רצה לישון"><button type="button" class="btn sm primary dsave" hidden>שמירה</button></div>` : "";
+
+// כרטיס אחד בלוח: פריט תוכן (e.kind "c", אולי של פעילות e.a), או "סטורי מתוכנן" לפעילות שעוד אין לה סטורי (e.kind "ph")
+function ciHTML(e, withDate) {
+  if (e.kind === "ph") return phHTML(e);
+  const p = e.p, a = e.a, imgs = p.images || [], key = "c:" + p.id, open = COPEN.has(key), done = p.status === "פורסם", up = upOf(p.id);
   const thumbs = (n) => imgs.slice(0, n).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("");
-  const done = p.status === "פורסם";
   let actions = done ? "" : `<div class="row"><button class="btn" type="button" data-fix="1">💬 לכתוב לוורדה על זה</button></div>`;
   if (isAppr() && !done) {
     actions = `<div class="row">` +
       (p.status !== "מאושר" ? `<button class="btn ok" type="button" data-s="מאושר">✅ מאשרת</button>` : `<button class="btn" type="button" data-s="מחכה לאישור">↩️ להחזיר לבדיקה</button>`) +
-      (p.status !== "נדחה" ? `<button class="btn no" type="button" data-s="נדחה">לא לפרסם</button>` : "") +
-      `<button class="btn" type="button" data-fix="1">✏️ לתקן עם ורדה</button></div>`;
+      `<button class="btn no" type="button" ${a ? "data-off=\"1\"" : "data-s=\"נדחה\""}>לא לפרסם</button>` +
+      `<button class="btn" type="button" data-fix="1">✏️ לתקן עם ורדה</button>` +
+      (up && up.editable ? `<button class="btn" type="button" data-edit="1">⏱ שינוי של הרגע האחרון</button>` : "") +
+      (a ? `<button class="btn" type="button" data-act="1">🗓 עריכת הפעילות</button>` : "") + `</div>` +
+      (up && !up.editable ? `<div class="sub">עולה עוד רגע, כבר אי אפשר לשנות מכאן.</div>` : "") +
+      (a ? `<div class="sub">"לא לפרסם" מסמן ש${esc(a.name)} בוטל/ה ב-${fmtDate(a.date)}, והסטורי לא יעלה. אם רק הסטורי לא טוב: "לתקן עם ורדה".</div>` : "");
   }
-  return `<article class="card cp" data-id="${esc(p.id)}" style="--tc:${isStory(p) ? "var(--peach)" : "var(--blue)"}">
-    <button class="chead" aria-expanded="${open}">
-      <div class="meta"><span class="chip cs-${esc(p.status.split(" ")[0])}">${esc(p.status)}</span><span class="chip" style="--tint:var(--cream)">${esc(p.format)}</span>${p.time ? `<span class="sub">${esc(p.time)}</span>` : ""}</div>
-      <div class="ttl">${esc(p.title)}</div>
-      ${imgs.length ? `<div class="thumbs">${thumbs(3)}</div>` : ""}
+  const actLine = a ? `<div class="aline">🗓 ${esc(a.name)} · ${a.date !== p.date ? dayHead(a.date) + " " : ""}${tmHTML(a.time)}${a.detail ? ` · <b>${esc(a.detail)}</b>` : ""}</div>` : "";
+  const warn = a && needsDetail(a) ? `<span class="nodetail">⚠ חסר ${esc(a.detailLabel)}</span>` : "";
+  return `<article class="ci ${isStory(p) ? "story" : "post"} ${done ? "done" : ""}" data-key="${esc(key)}" data-id="${esc(p.id)}">
+    <button type="button" class="cih" aria-expanded="${open}">
+      <span class="ct">${p.time ? tmHTML(p.time) : `<span class="tm none">—</span>`}${withDate && p.date ? `<span class="cd">${fmtDate(p.date)}</span>` : ""}</span>
+      ${imgs.length ? `<span class="th"><img src="${esc(imgs[0])}" alt="" loading="lazy"></span>` : `<span class="th noimg" aria-hidden="true">${isStory(p) ? "▯" : "▢"}</span>`}
+      <span class="cb"><span class="meta"><span class="chip fmt">${esc(p.format || "פריט")}</span><span class="chip cs-${esc((p.status || "").split(" ")[0])}">${esc(p.status)}</span>${up && up.stale ? `<span class="chip stale">🔄 גרפיקה חדשה בהכנה</span>` : ""}${up && up.manual ? `<span class="chip manual">📌 Business Suite</span>` : ""}</span>
+        <span class="ttl">${esc(p.title)}</span>${actLine}${warn}</span>
     </button>
     <div class="cbody" ${open ? "" : "hidden"}>
       ${imgs.length ? `<div><span class="lbl">${imgs.length > 1 ? `${imgs.length} תמונות` : "התמונה"} (לחיצה פותחת בגודל מלא)</span><div class="thumbs">${thumbs(10)}</div></div>` : ""}
-      ${p.caption ? `<div><span class="lbl">הכיתוב</span><div class="cap">${esc(p.caption)}</div></div>` : isStory(p) ? "" : `<div class="sub">עוד אין כיתוב.</div>`}
+      ${p.caption ? `<div><span class="lbl">${isStory(p) ? "הטקסט של הסטורי" : "הכיתוב"}</span><div class="cap">${esc(p.caption)}</div></div>` : isStory(p) ? "" : `<div class="sub">עוד אין כיתוב.</div>`}
+      ${a && isAppr() && !done ? dfieldHTML(a) : ""}
       ${done ? `<div class="sub">כבר עלה לאינסטגרם.</div>` : ""}
       ${actions}
       ${APPROVERS.includes(ME) && APPR_OK !== true && !done ? `<div class="sub">לאישור צריך קוד אישי (למעלה בלשונית).</div>` : ""}
     </div>
   </article>`;
 }
-function bindContentCard(el) {
-  const id = el.dataset.id, p = DATA.content.find((x) => x.id === id);
-  const body = el.querySelector(".cbody"), head = el.querySelector(".chead");
-  head.onclick = () => { const o = body.hidden; body.hidden = !o; head.setAttribute("aria-expanded", o); o ? COPEN.add(id) : COPEN.delete(id); };
-  el.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => setContentStatus(p, b.dataset.s, b)));
-  const fix = el.querySelector("[data-fix]");
-  if (fix) fix.onclick = () => { CHAT_OPEN = true; FIX_FOR = p; renderChat(); const t = $("chatIn"); t.focus(); t.scrollIntoView({ block: "center", behavior: "smooth" }); };
+function phHTML(e) {
+  const a = e.a, key = "p:" + a.key, open = COPEN.has(key), missing = !e.off && needsDetail(a);
+  const chip = e.off ? `<span class="chip cs-נדחה">בוטל</span>` : e.rejected ? `<span class="chip cs-נדחה">הסטורי נדחה</span>` : `<span class="chip plan">מתוכנן</span>`;
+  const sub = actSub(a);
+  return `<article class="ci story ph ${e.off ? "off" : ""}" data-key="${esc(key)}" data-act="${esc(a.key)}">
+    <button type="button" class="cih" aria-expanded="${open}">
+      <span class="ct"><span class="tm none">—</span></span>
+      <span class="th noimg" aria-hidden="true">🗓</span>
+      <span class="cb"><span class="meta"><span class="chip fmt">סטורי</span>${chip}</span>
+        <span class="ttl">סטורי מתוכנן · ${esc(a.name)} ${tmHTML(startTime(a.time) || a.time)}</span>
+        ${a.detail ? `<span class="aline">${esc(a.detailLabel || "פרט")}: <b>${esc(a.detail)}</b></span>` : ""}
+        ${e.off ? `<span class="aline">בוטל ב-${fmtDate(a.date)} · לא יעלה סטורי</span>` : missing ? `<span class="nodetail">⚠ חסר ${esc(a.detailLabel)} · אין סטורי עד שימולא</span>` : ""}</span>
+    </button>
+    ${missing ? `<div class="phd">${dfieldHTML(a)}</div>` : ""}
+    <div class="cbody" ${open ? "" : "hidden"}>
+      <div class="sub">${esc(a.name)} · ${tmHTML(a.time)}${sub ? " · " + esc(sub) : ""}${a.kind === "משתנה" ? " · נוסף ללו״ז" : ""}</div>
+      ${a.notes ? `<div class="sub">📝 ${esc(a.notes)}</div>` : ""}
+      ${!e.off && !missing && a.detailLabel ? dfieldHTML(a) : ""}
+      <div class="sub">${e.off ? "אם זו טעות: \"להחזיר\", והסטורי יחזור לאישור." : e.rejected ? "הסטורי של הפעילות הזו נדחה, ולכן לא יעלה. אפשר לבקש מוורדה חדש בהערות." : missing ? "ורדה תכין את הסטורי ברגע שימולא." : "ורדה תכין סטורי לאישור. הוא יופיע כאן במקום הכרטיס הזה."}</div>
+      <div class="row">${e.off ? `<button class="btn ok" type="button" data-on="1">↩️ להחזיר</button>` : `<button class="btn no" type="button" data-off="1">לא לפרסם</button>`}<button class="btn" type="button" data-act="1">🗓 עריכה</button></div>
+    </div>
+  </article>`;
+}
+function bindCal(cal) {
+  const acts = SCHED && SCHED.days ? SCHED.days.flatMap((d) => d.items) : [];
+  const findAct = (k) => acts.find((i) => i.key === k);
+  $("cList").querySelectorAll(".ci").forEach((el) => {
+    const key = el.dataset.key, body = el.querySelector(".cbody"), head = el.querySelector(".cih");
+    head.onclick = () => { const o = body.hidden; body.hidden = !o; head.setAttribute("aria-expanded", o); o ? COPEN.add(key) : COPEN.delete(key); };
+    const p = el.dataset.id ? DATA.content.find((x) => x.id === el.dataset.id) : null;
+    let a = el.dataset.act ? findAct(el.dataset.act) : null;
+    if (p && !a && cal) a = (cal.days.flatMap((d) => d.items).concat(cal.past, cal.later, cal.nodate).find((x) => x.kind === "c" && x.p.id === p.id) || {}).a || null;
+    if (p) {
+      el.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => setContentStatus(p, b.dataset.s, b)));
+      const fix = el.querySelector("[data-fix]");
+      if (fix) fix.onclick = () => { CHAT_OPEN = true; FIX_FOR = p; renderChat(); const t = $("chatIn"); t.focus(); t.scrollIntoView({ block: "center", behavior: "smooth" }); };
+      const ed = el.querySelector("[data-edit]");
+      if (ed) ed.onclick = () => openItem(upOf(p.id));
+    }
+    if (a) {
+      const off = el.querySelector("[data-off]"), on = el.querySelector("[data-on]");
+      if (off) off.onclick = () => setAct(a, "בוטל", off);
+      if (on) on.onclick = () => setAct(a, "מתקיים", on);
+      const eb = el.querySelector("button[data-act]");
+      if (eb) eb.onclick = () => openAct(a);
+      el.querySelectorAll(".dfield").forEach((f) => {
+        const inp = f.querySelector("input"), sv = f.querySelector(".dsave");
+        inp.oninput = () => (sv.hidden = inp.value.trim() === (a.detail || "").trim());
+        inp.onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); sv.click(); } };
+        sv.onclick = () => lzSave(a.kind === "קבוע" ? "/api/appr/sched-set" : "/api/appr/sched-var",
+          a.kind === "קבוע" ? { templateId: a.templateId, date: a.date, detail: inp.value } : varBody(a, { detail: inp.value }), sv, "נשמר ✓ ורדה תכין את הסטורי");
+      });
+    }
+  });
+  $("cList").querySelectorAll(".addv").forEach((b) => (b.onclick = () => openAct(null, b.dataset.date)));
 }
 async function setContentStatus(p, status, btn) {
   if (busy) return; busy = true; btn.disabled = true;
   try {
     await call("/api/appr/status", { by: ME, id: p.id, status });
-    await load();
+    await reloadAll();
     toast(status === "מאושר" ? "אושר ✓ יעלה לבד בזמן שלו" : status === "נדחה" ? "סומן: לא לפרסם" : "חזר ל'מחכה לאישור'");
   } catch (e) {
     toast(e.code === "approver" ? "הקוד האישי לא תקין" : e.code === "published" ? "זה כבר פורסם" : "לא נשמר. כדאי לנסות שוב");
@@ -730,6 +864,12 @@ async function setContentStatus(p, status, btn) {
     if (e.code === "approver") { APPR_OK = false; renderContent(); }
   }
   busy = false;
+}
+// "לא לפרסם" על סטורי של פעילות (או על "סטורי מתוכנן") = הפעילות בוטלה בתאריך הזה. השרת דוחה מיד את הסטורי המקושר, ו"להחזיר" מחזיר אותו לאישור
+function setAct(a, status, btn) {
+  return lzSave(a.kind === "קבוע" ? "/api/appr/sched-set" : "/api/appr/sched-var",
+    a.kind === "קבוע" ? { templateId: a.templateId, date: a.date, status } : varBody(a, { status }), btn,
+    status === "בוטל" ? `סומן: ${a.name} בוטל/ה, הסטורי לא יעלה ✓` : `${a.name} חזר/ה ללו״ז ✓`);
 }
 
 // קוד אישי: נבדק פעם אחת בכל טעינה
@@ -741,7 +881,7 @@ function renderApprBox() {
   const box = $("cAppr");
   if (!APPROVERS.includes(ME) || APPR_OK === true) { box.innerHTML = ""; return; }
   if (box.querySelector("input")) return; // לא מוחקים מה שהתחילו להקליד
-  box.innerHTML = `<div class="appr-key"><b>${esc(ME)}, לאישור תוכן ולשיחה עם ורדה צריך את הקוד האישי שלך</b>
+  box.innerHTML = `<div class="appr-key"><b>${esc(ME)}, לאישור תוכן, לפעילויות ולשיחה עם ורדה צריך את הקוד האישי שלך</b>
     <div class="sub">הוא מגיע בקישור אישי מאיב. אפשר גם להדביק אותו כאן, פעם אחת בטלפון הזה.</div>
     <input id="apprIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="קוד אישי">
     <div class="row"><button class="btn primary" type="button" id="apprGo">שמירה</button></div><div class="err" id="apprErr" hidden>הקוד לא נכון.</div></div>`;
@@ -749,7 +889,7 @@ function renderApprBox() {
     const v = $("apprIn").value.trim(); if (!v) return;
     store.set("bt-appr", v); $("apprErr").hidden = true;
     await checkAppr();
-    if (APPR_OK) { box.innerHTML = ""; renderContent(); renderSched(); toast("הקוד נשמר ✓"); }
+    if (APPR_OK) { box.innerHTML = ""; renderContent(); loadSched(); toast("הקוד נשמר ✓"); }
     else { store.del("bt-appr"); $("apprErr").hidden = false; }
   };
 }
@@ -770,7 +910,7 @@ function renderChat() {
     $("chatSend").onclick = sendChat;
   }
   $("chatBody").hidden = !CHAT_OPEN; $("chatToggle").setAttribute("aria-expanded", CHAT_OPEN); $("chatArrow").textContent = CHAT_OPEN ? "▴" : "▾";
-  $("chatFor").hidden = !FIX_FOR; if (FIX_FOR) $("chatFor").innerHTML = `לגבי: <b>${esc(FIX_FOR.title)}</b> · <button type="button" class="link" id="chatForX" style="border:0;background:none;padding:4px">ביטול</button>`;
+  $("chatFor").hidden = !FIX_FOR; if (FIX_FOR) $("chatFor").innerHTML = `לגבי: <b>${esc(FIX_FOR.title)}</b> · <button type="button" class="link" id="chatForX" style="border:0;background:none;padding:8px 10px;min-height:40px">ביטול</button>`;
   if (FIX_FOR) $("chatForX").onclick = () => { FIX_FOR = null; renderChat(); };
   if (CHAT_OPEN && CHAT_LOG === null) { CHAT_LOG = []; call("/api/chat-log", { by: ME }).then((j) => { CHAT_LOG = j.log; drawMsgs(); }).catch(() => { CHAT_LOG = null; }); }
   drawMsgs();
@@ -798,97 +938,42 @@ async function sendChat() {
   chatBusy = false; $("chatSend").disabled = false;
 }
 
-// ---- לו״ז לשבועיים (24.12.2026, בקשה של איב): דור ואיב, עם הקוד האישי ----
+// ---- הלו״ז של דור, בתוך לוח התוכן (24.12.2026): רק איב ודור, עם הקוד האישי ----
 // כל שינוי נשמר מיד בגיליון. ורדה קוראת כל יום ב-19:00 ומכינה סטוריז לאישור; שינוי במשהו שעולה ב-24 השעות הקרובות מטופל תוך כחצי שעה.
-let SCHED = null, STAB = store.get("bt-stab") || "days", lzBusy = false, LZ_SUBMIT = null;
+let SCHED = null, lzBusy = false, LZ_SUBMIT = null;
 const LZ_ERR = { bad_date: "התאריך לא מתאים (צריך להיות בשבועיים הקרובים, וביום של הפעילות)", bad_time: "צריך שעה, למשל 16:30", empty: "חסר שם",
-  excluded: "גן הורות חדשה הוא רישום שנתי ולא פעילות, ולכן הוא לא נכנס ללו״ז", too_late: "זה עולה בעוד פחות מ-5 דקות, כבר מאוחר מדי לשנות מכאן",
+  excluded: "גן הורות חדשה הוא רישום שנתי ולא פעילות, ולכן הוא לא נכנס ללוח", too_late: "זה עולה בעוד פחות מ-5 דקות, כבר מאוחר מדי לשנות מכאן",
   published: "זה כבר עלה לאינסטגרם", nothing_to_change: "לא שונה כלום", approver: "הקוד האישי לא תקין", not_found_item: "לא מצאתי את זה בגיליון. כדאי לרענן" };
 const lzErr = (e) => LZ_ERR[e.code] || (e.code === "timeout" ? "השרת לא ענה. כדאי לנסות שוב" : "לא נשמר. כדאי לנסות שוב");
 const dayHead = (iso) => `יום ${DAYS[new Date(iso + "T12:00").getDay()]} ${fmtDate(iso)}`;
 const sameDayStale = (fmt, ch) => (fmt === "סטורי" ? !!(ch.title || ch.caption || ch.date) : !!ch.date); // כמו defaultStale בשרת
 
+async function fetchSched() {
+  try { return await call("/api/appr/sched", { by: ME }); } catch (e) { if (e.code === "approver") APPR_OK = false; return { error: e.code || "net" }; }
+}
 async function loadSched() {
-  if (!APPROVERS.includes(ME) || APPR_OK !== true) { renderSched(); return; }
-  if (SCHED === null) { SCHED = { loading: true }; renderSched(); }
-  try { SCHED = await call("/api/appr/sched", { by: ME }); } catch (e) { SCHED = { error: e.code || "net" }; }
-  renderSched();
+  if (!isAppr()) { SCHED = null; renderContent(); return; }
+  if (SCHED === null) { SCHED = { loading: true }; renderContent(); }
+  SCHED = await fetchSched();
+  renderContent();
 }
-function renderSched() {
-  const el = $("tab-sched");
-  if (!el || !APPROVERS.includes(ME)) { if (el) el.innerHTML = ""; return; }
-  if (APPR_OK !== true) {
-    el.innerHTML = `<div class="appr-key"><b>${esc(ME)}, הלו״ז פתוח רק עם הקוד האישי שלך</b><div class="sub">אפשר להזין אותו פעם אחת בלשונית "תוכן".</div>
-      <div class="row"><button class="btn primary" type="button" id="lzToContent">ללשונית תוכן</button></div></div>`;
-    $("lzToContent").onclick = () => selectTab("content");
-    return;
-  }
-  if (!SCHED || SCHED.loading) { el.innerHTML = `<div class="empty" style="background:var(--lilac-t);border-color:var(--lilac)">טוען את הלו״ז…</div>`; return; }
-  if (SCHED.error) {
-    el.innerHTML = `<div class="empty">${SCHED.error === "no_tabs" ? "הלו״ז עוד לא הוקם בגיליון. איב צריכה להפעיל את ההקמה." : "לא הצלחתי לקרוא כרגע את הלו״ז. כדאי לרענן בעוד רגע."}</div>`;
-    return;
-  }
-  const open = (SCHED.notes || []).filter((n) => !n.reply).length, up = SCHED.upcoming || [];
-  el.innerHTML = `<h2>לו״ז לשבועיים</h2><div class="sched-intro">מה שמשנים כאן נשמר מיד. ורדה קוראת כל יום ב-19:00 ומכינה סטוריז לאישור. שינוי במשהו שעולה ב-24 השעות הקרובות מטופל תוך כחצי שעה.</div>
-    <div class="subtabs lz" id="lzSub">${[["days", "ימים", ""], ["notes", "הערות לורדה", open ? String(open) : ""], ["up", "עולה בקרוב", String(up.length)]]
-      .map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${STAB === k}">${l}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</div><div id="lzBody"></div>`;
-  $("lzSub").querySelectorAll("button").forEach((b) => (b.onclick = () => { STAB = b.dataset.k; store.set("bt-stab", STAB); renderSched(); }));
-  if (STAB === "notes") return renderNotes();
-  if (STAB === "up") return renderUpcoming();
-  renderDays();
-}
-
-// ימים: לכל פעילות כפתור V (מתקיים / בוטל), הפרט שמשתנה (למשל איזו הצגה), ועריכה
-function renderDays() {
-  const body = $("lzBody");
-  body.innerHTML = SCHED.days.map((d) => `<div class="ld ${d.date === SCHED.today ? "today" : ""}"><h3>${dayHead(d.date)}${d.date === SCHED.today ? `<span class="badge">היום</span>` : ""}</h3>
-    ${d.items.length ? d.items.map(actHTML).join("") : `<div class="none">אין פעילויות קבועות ביום הזה.</div>`}
-    <button type="button" class="addv" data-date="${d.date}">+ פעילות משתנה ביום הזה</button></div>`).join("");
-  const find = (k) => SCHED.days.flatMap((d) => d.items).find((i) => i.key === k);
-  body.querySelectorAll(".act").forEach((el) => {
-    const it = find(el.dataset.key);
-    el.querySelector(".vt").onclick = (e) => toggleAct(it, e.currentTarget);
-    el.querySelector(".ed").onclick = () => openAct(it);
-    const inp = el.querySelector(".dfield input"), sv = el.querySelector(".dfield button");
-    if (inp) {
-      inp.oninput = () => (sv.hidden = inp.value.trim() === (it.detail || "").trim());
-      inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sv.click(); } };
-      sv.onclick = () => lzSave(it.kind === "קבוע" ? "/api/appr/sched-set" : "/api/appr/sched-var",
-        it.kind === "קבוע" ? { templateId: it.templateId, date: it.date, detail: inp.value } : varBody(it, { detail: inp.value }), sv, "נשמר ✓");
-    }
-  });
-  body.querySelectorAll(".addv").forEach((b) => (b.onclick = () => openAct(null, b.dataset.date)));
-}
-function actHTML(i) {
-  const on = i.status !== "בוטל";
-  const sub = [i.ages && "גילאי " + i.ages, i.guide && "עם " + i.guide, i.kind === "משתנה" && "פעילות משתנה"].filter(Boolean).join(" · ");
-  return `<div class="act ${on ? "" : "off"}" data-key="${esc(i.key)}">
-    <button type="button" class="vt" aria-pressed="${on}" aria-label="${on ? "מתקיים. לחיצה מסמנת שבוטל" : "בוטל. לחיצה מחזירה"}">${on ? "✓" : "✕"}</button>
-    <div class="ab"><div class="an"><span class="tm">${esc(i.time)}</span>${esc(i.name)}</div>${sub ? `<div class="as">${esc(sub)}</div>` : ""}
-      ${on ? "" : `<span class="offtxt">בוטל</span>`}
-      ${on && i.detailLabel && !String(i.detail || "").trim() ? `<span class="nodetail">חסר ${esc(i.detailLabel)} · אין סטורי עד שימולא</span>` : ""}
-      ${i.detailLabel ? `<div class="dfield"><label>${esc(i.detailLabel)}?</label><input class="txtin" value="${esc(i.detail)}" placeholder="למשל: הדובי שלא רצה לישון"><button type="button" class="btn sm primary" hidden>שמירה</button></div>`
-        : i.detail ? `<div class="as">${esc(i.detail)}</div>` : ""}
-      ${i.notes ? `<div class="as">📝 ${esc(i.notes)}</div>` : ""}</div>
-    <button type="button" class="btn sm ed">עריכה</button></div>`;
+// אחרי כל שינוי: התוכן והלו״ז יחד (ביטול פעילות משנה גם את הסטורי שלה)
+async function reloadAll() {
+  const [d, s] = await Promise.all([call("/api/list"), isAppr() ? fetchSched() : Promise.resolve(null)]);
+  DATA = d; if (s) SCHED = s;
+  render();
 }
 const varBody = (i, ch = {}) => ({ id: i.id, date: i.date, time: i.time, name: i.name, guide: i.guide, ages: i.ages, detail: i.detail, notes: i.notes, status: i.status, ...ch });
-async function toggleAct(i, btn) {
-  const status = i.status === "בוטל" ? "מתקיים" : "בוטל";
-  await lzSave(i.kind === "קבוע" ? "/api/appr/sched-set" : "/api/appr/sched-var",
-    i.kind === "קבוע" ? { templateId: i.templateId, date: i.date, status } : varBody(i, { status }), btn,
-    status === "בוטל" ? `סומן: ${i.name} בוטל ✓` : `${i.name} חזר ללו״ז ✓`);
-}
 async function lzSave(path, body, btn, ok) {
   if (lzBusy) return false; lzBusy = true; if (btn) btn.disabled = true;
   let done = false;
-  try { await call(path, { by: ME, ...body }); done = true; toast(ok); await loadSched(); }
-  catch (e) { toast(lzErr(e)); if (btn) btn.disabled = false; if (e.code === "approver") { APPR_OK = false; renderSched(); } }
+  try { await call(path, { by: ME, ...body }); done = true; toast(ok); await reloadAll().catch(() => {}); }
+  catch (e) { toast(lzErr(e)); if (btn) btn.disabled = false; if (e.code === "approver") { APPR_OK = false; renderContent(); } }
   lzBusy = false;
   return done;
 }
 
-// חלון עריכה אחד לכל הלשונית: פעילות קבועה בתאריך, פעילות משתנה (חדשה או קיימת), או פריט בלוח התוכן
+// חלון עריכה אחד: פעילות קבועה בתאריך, סטורי ליום (פעילות משתנה, חדשה או קיימת), או שינוי של הרגע האחרון בפריט
 function openSheet(title, inner, onSubmit) {
   $("lzForm").innerHTML = `<div class="top"><h2>${title}</h2><button type="button" class="x" id="lzClose" aria-label="לסגור">×</button></div>${inner}
     <div class="err" id="lzErr" hidden></div><button class="btn primary" id="lzSave" type="submit">לשמור</button>`;
@@ -905,7 +990,7 @@ $("lzForm").onsubmit = async (e) => {
   const r = LZ_SUBMIT();
   if (typeof r === "string") { $("lzErr").textContent = r; $("lzErr").hidden = false; return; }
   lzBusy = true; $("lzSave").disabled = true; $("lzErr").hidden = true;
-  try { await call(r.path, { by: ME, ...r.body }); closeSheet(); toast(r.ok); lzBusy = false; await loadSched(); }
+  try { await call(r.path, { by: ME, ...r.body }); closeSheet(); toast(r.ok); lzBusy = false; await reloadAll().catch(() => {}); }
   catch (err) { $("lzErr").textContent = lzErr(err); $("lzErr").hidden = false; $("lzSave").disabled = false; lzBusy = false; }
 };
 const segHTML = (id, val) => `<div class="seg" id="${id}">${["מתקיים", "בוטל"].map((s) => `<button type="button" data-v="${s}" aria-pressed="${s === val}">${s}</button>`).join("")}</div>`;
@@ -913,9 +998,9 @@ function bindSeg(id) { $(id).querySelectorAll("button").forEach((b) => (b.onclic
 const segVal = (id) => $(id).querySelector('[aria-pressed="true"]').dataset.v;
 function openAct(i, date) {
   if (i && i.kind === "קבוע") {
-    openSheet(`${esc(i.name)} · ${dayHead(i.date)}`, `<div class="sub">פעילות קבועה. השינוי כאן רק לתאריך הזה.</div>
+    openSheet(`${esc(i.name)} · ${dayHead(i.date)}`, `<div class="sub">פעילות קבועה. השינוי כאן רק לתאריך הזה, וורדה מעדכנת את הסטורי שלה.</div>
       <div><span class="lbl">מתקיים?</span>${segHTML("lzSt", i.status)}</div>
-      <div><label class="lbl" for="lzTime">שעה (אם השתנתה רק הפעם)</label><input dir="ltr" class="ltr" type="time" id="lzTime" value="${esc(/^\d{2}:\d{2}$/.test(i.time) ? i.time : "")}"></div>
+      <div><label class="lbl" for="lzTime">שעת הפעילות (אם השתנתה רק הפעם)</label><input dir="ltr" class="ltr" type="time" id="lzTime" value="${esc(/^\d{2}:\d{2}$/.test(i.time) ? i.time : "")}"></div>
       <div><label class="lbl" for="lzDet">${esc(i.detailLabel ? i.detailLabel + "?" : "פרט לשבוע הזה (לא חובה)")}</label><input class="txtin" id="lzDet" value="${esc(i.detail)}"></div>`,
     () => {
       const body = { templateId: i.templateId, date: i.date, status: segVal("lzSt"), detail: $("lzDet").value };
@@ -925,20 +1010,22 @@ function openAct(i, date) {
     bindSeg("lzSt");
     return;
   }
+  // סטורי ליום הזה: מספרים לוורדה מה קורה, והיא מכינה סטורי לאישור (נשמר כפעילות משתנה בלו״ז)
   const v = i || { date, time: "", name: "", guide: "", ages: "", detail: "", notes: "", status: "מתקיים" };
-  openSheet(i ? "עריכת פעילות משתנה" : "פעילות משתנה חדשה", `
-    <div><label class="lbl" for="lzName">מה יש?</label><input class="txtin" id="lzName" value="${esc(v.name)}" placeholder="למשל: סדנת עוגיות"></div>
-    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="lbl" for="lzDate">תאריך</label><input dir="ltr" class="ltr" type="date" id="lzDate" value="${esc(v.date)}" min="${SCHED.today}"></div>
-      <div style="flex:1"><label class="lbl" for="lzTime">שעה</label><input dir="ltr" class="ltr" type="time" id="lzTime" value="${esc(v.time)}"></div></div>
-    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="lbl" for="lzGuide">מפעיל/ה</label><input class="txtin" id="lzGuide" value="${esc(v.guide)}"></div>
-      <div style="flex:1"><label class="lbl" for="lzAges">גילאים</label><input class="txtin" id="lzAges" value="${esc(v.ages)}" placeholder="1-3"></div></div>
-    <div><label class="lbl" for="lzDet">פרטים (לא חובה)</label><input class="txtin" id="lzDet" value="${esc(v.detail)}"></div>
-    <div><label class="lbl" for="lzNotes">הערה לורדה על הפעילות (לא חובה)</label><textarea id="lzNotes" rows="2">${esc(v.notes)}</textarea></div>
+  openSheet(i ? "עריכת הסטורי של היום" : `סטורי חדש · ${dayHead(date)}`, `
+    <div class="sub">כותבים מה קורה, וורדה מכינה סטורי לאישור${i ? "" : " ומוסיפה אותו ללוח ביום הזה"}.</div>
+    <div><label class="lbl" for="lzName">מה קורה?</label><input class="txtin" id="lzName" value="${esc(v.name)}" placeholder="למשל: סדנת עוגיות"></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><label class="lbl" for="lzDate">תאריך</label><input dir="ltr" class="ltr" type="date" id="lzDate" value="${esc(v.date)}" min="${SCHED && SCHED.today ? SCHED.today : ""}"></div>
+      <div style="flex:1;min-width:0"><label class="lbl" for="lzTime">באיזו שעה?</label><input dir="ltr" class="ltr" type="time" id="lzTime" value="${esc(/^\d{2}:\d{2}$/.test(v.time) ? v.time : "")}"></div></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><label class="lbl" for="lzGuide">מי מפעיל/ה?</label><input class="txtin" id="lzGuide" value="${esc(v.guide)}"></div>
+      <div style="flex:1;min-width:0"><label class="lbl" for="lzAges">לאילו גילאים?</label><input class="txtin" id="lzAges" value="${esc(v.ages)}" placeholder="1-3"></div></div>
+    <div><label class="lbl" for="lzDet">פרטים לסטורי (לא חובה)</label><input class="txtin" id="lzDet" value="${esc(v.detail)}"></div>
+    <div><label class="lbl" for="lzNotes">הערה לורדה על הסטורי (לא חובה)</label><textarea id="lzNotes" rows="2" placeholder="למשל: להדגיש שצריך להירשם מראש">${esc(v.notes)}</textarea></div>
     ${i ? `<div><span class="lbl">מתקיים?</span>${segHTML("lzSt", v.status)}</div>` : ""}`,
   () => {
-    if (!$("lzName").value.trim()) return "צריך לכתוב מה יש.";
+    if (!$("lzName").value.trim()) return "צריך לכתוב מה קורה.";
     if (!$("lzDate").value || !$("lzTime").value) return "צריך תאריך ושעה.";
-    return { path: "/api/appr/sched-var", ok: i ? "נשמר ✓" : "נוסף ללו״ז ✓", body: { id: i ? i.id : undefined, date: $("lzDate").value, time: $("lzTime").value,
+    return { path: "/api/appr/sched-var", ok: i ? "נשמר ✓" : "נוסף ללוח ✓ ורדה תכין סטורי לאישור", body: { id: i ? i.id : undefined, date: $("lzDate").value, time: $("lzTime").value,
       name: $("lzName").value, guide: $("lzGuide").value, ages: $("lzAges").value, detail: $("lzDet").value, notes: $("lzNotes").value, status: i ? segVal("lzSt") : "מתקיים" } };
   });
   if (i) bindSeg("lzSt");
@@ -947,9 +1034,12 @@ function openAct(i, date) {
 
 // הערות לורדה: חופשי, על השבועיים הקרובים. ורדה עונה עד הקריאה הבאה (19:00)
 function renderNotes() {
-  const body = $("lzBody"), notes = SCHED.notes || [];
-  body.innerHTML = `<div class="note-box"><label class="lbl" for="lzNote" style="font-size:15px">מה ורדה צריכה לדעת?</label>
-    <textarea id="lzNote" placeholder="למשל: בחמישי סטורי על ההצגה ב-9:00 ולא ב-8:30. ביום ראשון לא להעלות סטורי."></textarea>
+  const body = $("cList");
+  if (!SCHED || SCHED.loading) { body.innerHTML = `<div class="sched-note">טוען…</div>`; return; }
+  if (SCHED.error) { body.innerHTML = `<div class="empty">לא הצלחתי לקרוא כרגע את ההערות. כדאי לרענן בעוד רגע.</div>`; return; }
+  const notes = SCHED.notes || [];
+  body.innerHTML = `<div class="note-box"><label class="lbl" for="lzNote" style="font-size:15px">מה ורדה צריכה לדעת על השבועיים הקרובים?</label>
+    <textarea id="lzNote" data-keep="note" placeholder="למשל: בחמישי סטורי על ההצגה ב-9:00 ולא ב-8:30. ביום ראשון לא להעלות סטורי."></textarea>
     <div class="row"><button class="btn primary" type="button" id="lzNoteGo">לשלוח לורדה</button><span class="sub">ורדה עונה עד 19:00.</span></div></div>` +
     (notes.length ? notes.map((n) => `<div class="nt"><div class="who">${esc(n.by)} · ${esc(n.created)}</div><div class="tx">${esc(n.text)}</div>
       ${n.reply ? `<div class="rep"><b>ורדה:</b> ${esc(n.reply)}</div>` : `<div class="rep wait">ורדה תענה עד 19:00</div>`}</div>`).join("")
@@ -960,26 +1050,14 @@ function renderNotes() {
   };
 }
 
-// עולה בקרוב: מה שאושר או מחכה לאישור. שינוי של הרגע האחרון עד 5 דקות לפני הפרסום
-function renderUpcoming() {
-  const body = $("lzBody"), list = SCHED.upcoming;
-  if (!list) { body.innerHTML = `<div class="empty">לא הצלחתי לקרוא כרגע את לוח התוכן.</div>`; return; }
-  if (!list.length) { body.innerHTML = `<div class="empty">אין כרגע פריטים מאושרים או מחכים לאישור בשבועיים הקרובים.</div>`; return; }
-  const by = {}; list.forEach((p) => (by[p.date] = by[p.date] || []).push(p));
-  body.innerHTML = Object.keys(by).sort().map((d) => `<div class="day"><h3>${dayHead(d)}</h3>${by[d].map((p) => `
-    <div class="up ${p.format === "סטורי" ? "" : "post"}" data-id="${esc(p.id)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
-      <div class="ub"><div class="meta"><span class="chip cs-${esc(p.status.split(" ")[0])}">${esc(p.status)}</span><span class="chip" style="--tint:var(--cream)">${esc(p.format)}</span>
-        <span class="sub">${esc(p.time)}</span>${p.stale ? `<span class="chip stale">🔄 גרפיקה חדשה בהכנה</span>` : ""}${p.manual ? `<span class="chip manual">📌 Business Suite</span>` : ""}</div>
-        <div class="ut">${esc(p.title)}</div>${p.caption ? `<div class="uc">${esc(p.caption)}</div>` : ""}
-        ${p.editable ? `<div class="row"><button type="button" class="btn sm ued">✏️ שינוי של הרגע האחרון</button></div>` : `<div class="sub">עולה עוד רגע, כבר אי אפשר לשנות מכאן.</div>`}</div></div>`).join("")}</div>`).join("");
-  body.querySelectorAll(".ued").forEach((b) => (b.onclick = () => openItem(list.find((x) => x.id === b.closest(".up").dataset.id))));
-}
+// שינוי של הרגע האחרון בפריט שאושר או מחכה לאישור. עד 5 דקות לפני הפרסום (השרת בודק שוב)
 function openItem(p) {
+  if (!p) return;
   const story = p.format === "סטורי";
-  openSheet("שינוי של הרגע האחרון", `<div class="sub">${esc(p.format)} · ${dayHead(p.date)} · ${esc(p.time)}. ${p.status === "מאושר" ? "הפריט נשאר מאושר." : "הפריט עדיין מחכה לאישור."}</div>
+  openSheet("שינוי של הרגע האחרון", `<div class="sub">${esc(p.format)} · ${dayHead(p.date)} · ${tmHTML(p.time)}. ${p.status === "מאושר" ? "הפריט נשאר מאושר." : "הפריט עדיין מחכה לאישור."}</div>
     ${p.manual ? `<div class="warn">📌 הפריט הזה מתוזמן ידנית ב-Business Suite. שינוי כאן לא משנה את מה שמתוזמן שם, ואיב תקבל הודעה.</div>` : ""}
-    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="lbl" for="ieDate">תאריך</label><input dir="ltr" class="ltr" type="date" id="ieDate" value="${esc(p.date)}" min="${SCHED.today}"></div>
-      <div style="flex:1"><label class="lbl" for="ieTime">שעת פרסום</label><input dir="ltr" class="ltr" type="time" id="ieTime" value="${esc(p.time)}"></div></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><label class="lbl" for="ieDate">תאריך</label><input dir="ltr" class="ltr" type="date" id="ieDate" value="${esc(p.date)}" min="${SCHED.today}"></div>
+      <div style="flex:1;min-width:0"><label class="lbl" for="ieTime">שעת פרסום</label><input dir="ltr" class="ltr" type="time" id="ieTime" value="${esc(p.time)}"></div></div>
     <div><label class="lbl" for="ieTitle">כותרת</label><input class="txtin" id="ieTitle" value="${esc(p.title)}"></div>
     <div><label class="lbl" for="ieCap">${story ? "הטקסט של הסטורי" : "הכיתוב"}</label><textarea id="ieCap" rows="5">${esc(p.caption)}</textarea></div>
     <label class="chk"><input type="checkbox" id="ieStale" ${p.stale ? "checked" : ""}><span>הגרפיקה צריכה להשתנות<br><span class="sub" style="font-weight:500">${story ? "ורדה תכין גרפיקה חדשה לפי הטקסט, והישנה לא תעלה." : "פוסט: איב תכין גרפיקה חדשה, והישנה לא תעלה."}</span></span></label>`,
@@ -1006,8 +1084,8 @@ function openItem(p) {
 // מרעננים לבד כשחוזרים ללשונית
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !DATA || !ME || !$("addBg").hidden) return;
-  load().catch(() => {});
-  if (SCHED && $("lzBg").hidden && !$("tab-sched").hidden) loadSched();
+  if (!$("lzBg").hidden) return; // לא מרעננים מתחת לחלון עריכה פתוח
+  reloadAll().catch(() => {});
 });
 
 // Never a blank screen: if something breaks, say so and offer a one-tap reset of what this phone remembered.

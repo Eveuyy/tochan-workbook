@@ -174,7 +174,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <span class="kicker">סדנה אינטימית</span>
     <h2>15 מקומות בלבד</h2>
     <div class="dots" aria-hidden="true"></div>
-    <p class="seat-cap"><span class="r"><span class="taken-n">6</span> כבר נתפסו</span> · נותרו <span class="left-n">9</span></p>
+    <p class="seat-cap"><span class="r"><span class="taken-n">7</span> כבר נתפסו</span> · נותרו <span class="left-n">8</span></p>
     <a class="cta ghost join" href="#">אני רוצה לשריין מקום</a>
   </section>
 
@@ -252,7 +252,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       <li>קייטרינג לאורך כל היום</li>
     </ul>
     <a class="cta join" href="#">לרכישת מקום בסדנה</a>
-    <p class="price-left"><span class="r">נותרו <span class="left-n">9</span> מקומות</span> מתוך 15</p>
+    <p class="price-left"><span class="r">נותרו <span class="left-n">8</span> מקומות</span> מתוך 15</p>
   </section>
 
   <form class="panel" id="lead" novalidate>
@@ -302,9 +302,9 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const TEST_PAY_URL = 'https://mrng.to/IH06rfjCIg'; // בדיקה של שקל, רק עם ?paytest=1 בכתובת
   const PAY_URL = new URLSearchParams(location.search).has('paytest') ? TEST_PAY_URL : REAL_PAY_URL; // בדיקת ₪1 רק עם ?paytest
   const SEATS_TOTAL = 15;
-  const SEATS_TAKEN = 6;    // מספר גיבוי. המספר החי מגיע מ-SEATS_URL (השרת קורא אותו מהגיליון כל דקה)
+  const SEATS_TAKEN = 7;    // מספר גיבוי. המספר החי מגיע מ-SEATS_URL (השרת קורא אותו מהגיליון כל דקה)
   const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
-  const SHOW_SEATS = false; // 23.12: מוסתר בינתיים (כיסאות ו"נותרו X"). true מחזיר
+  const SHOW_SEATS = true; // 23.12: מוסתר בינתיים (כיסאות ו"נותרו X"). true מחזיר
   let FULL = false;
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
   // ==================

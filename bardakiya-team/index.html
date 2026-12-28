@@ -237,14 +237,14 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 .bigimgs button { flex: none; width: min(62vw, 250px); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); padding: 0; scroll-snap-align: start; }
 .ci.story .bigimgs button { aspect-ratio: 9 / 16; }
 .bigimgs img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lb { position: fixed; inset: 0; background: rgba(40, 30, 45, .97); z-index: 30; display: flex; flex-direction: column; }
-.lb .lbtop { display: flex; gap: 10px; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px; color: var(--cream); font-weight: 800; }
-.lb .lbt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb .lbn { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-.lb .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); font-size: 26px; line-height: 1; padding: 0 0 4px; }
-.lb .lbs { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
-.lb .lbs > div { flex: none; width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 0 10px calc(14px + env(safe-area-inset-bottom, 0px)); }
-.lb .lbs img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; display: block; }
+.lbox { position: fixed; inset: 0; background: rgba(40, 30, 45, .97); z-index: 30; display: flex; flex-direction: column; }
+.lbox .lbtop { display: flex; gap: 10px; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px; color: var(--cream); font-weight: 800; }
+.lbox .lbt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbox .lbn { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.lbox .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); font-size: 26px; line-height: 1; padding: 0 0 4px; }
+.lbox .lbs { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.lbox .lbs > div { flex: none; width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 0 10px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.lbox .lbs img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; display: block; }
 .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; background: var(--orange-t); border-radius: 12px; padding: 10px 12px; }
 .chk input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--ink); }
 .warn { background: var(--peach-t); border: 1.5px solid var(--peach); border-radius: 12px; padding: 8px 10px; font-size: 14px; font-weight: 700; }
@@ -800,7 +800,7 @@ function bgHTML(e, today) {
 // מסך מלא: כל התמונות של הפריט, מחליקים ביניהן
 function openLB(imgs, i, title) {
   closeLB();
-  const d = document.createElement("div"); d.className = "lb"; d.id = "lb";
+  const d = document.createElement("div"); d.className = "lbox"; d.id = "lbox";
   d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", title || "תמונה");
   d.innerHTML = `<div class="lbtop"><button type="button" class="x" aria-label="לסגור">×</button><span class="lbt">${esc(title || "")}</span>${imgs.length > 1 ? `<span class="lbn">${i + 1} / ${imgs.length}</span>` : ""}</div><div class="lbs">${imgs.map((u) => `<div><img src="${esc(u)}" alt=""></div>`).join("")}</div>`;
   document.body.appendChild(d); document.body.style.overflow = "hidden";
@@ -809,7 +809,7 @@ function openLB(imgs, i, title) {
   if (n) s.onscroll = () => { n.textContent = `${Math.min(imgs.length, Math.round(Math.abs(s.scrollLeft) / s.clientWidth) + 1)} / ${imgs.length}`; };
   d.querySelector(".x").onclick = closeLB; d.querySelector(".x").focus();
 }
-function closeLB() { const d = $("lb"); if (d) { d.remove(); document.body.style.overflow = ""; } }
+function closeLB() { const d = $("lbox"); if (d) { d.remove(); document.body.style.overflow = ""; } }
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeLB(); });
 function renderHist(hist) {
   if (!hist.length) { $("cList").innerHTML = `<div class="empty">עוד אין כאן כלום. מה שפורסם או נדחה יעבור לכאן.</div>`; return; }

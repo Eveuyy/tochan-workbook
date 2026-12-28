@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>שאלון הכנה לסדנה · איב × קסם</title>
+<meta name="claude:search" content="Preview of the pre-workshop questionnaire for the 4.1 frontal workshop by Eve and Kesem: name, phone, field, AI level, what they market, the message or story they want to tell, where they are stuck, and optional questions. Same dark design with lime accents as the workshop landing page, Hebrew right-to-left. Answers go to the workshop sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--f:Heebo,system-ui,sans-serif;--line:rgba(255,226,210,.13);--surface:rgba(255,214,196,.07);--grad:linear-gradient(100deg,#FF2E88 0%,#FF6A3D 45%,#FFC23D 90%);--bg:#0F0608;--card:#1A0D10;--line:#3A2228;--ink:#FFF1E8;--soft:#D2A797;--pink:#FF2E88;--orange:#FF6A3D;--amber:#FFC23D}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}body{margin:0;background:transparent;color:var(--ink)}
+body{font:17px/1.6 var(--f);overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 60% at 50% 0%,rgba(200,255,62,.07),transparent 60%),radial-gradient(90% 50% at 50% 100%,rgba(255,59,74,.06),transparent 60%),#0A0D12}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,6,8,.35) 0%,rgba(15,6,8,.5) 40%,rgba(15,6,8,.8) 100%)}
+.bar-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);background:rgba(15,6,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-top b{font:800 17px var(--f)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FF2E88;color:#fff;font:700 16px var(--f);text-decoration:none;box-shadow:0 0 18px rgba(255,46,136,.45)}
+.intro{position:relative;min-height:80svh;display:flex;align-items:flex-end;padding:40px max(6vw,20px) 30px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+h1{font:900 clamp(44px,11vw,64px)/1.04 var(--f);margin:0 0 14px;letter-spacing:-.5px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.sub{font:500 clamp(18px,4.6vw,21px)/1.4 var(--f);margin:0 0 6px}
+.money{font:700 clamp(18px,4.6vw,21px)/1.4 var(--f);color:var(--amber);margin:0 0 20px}
+.date{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.date b{font:900 clamp(56px,15vw,76px)/1 var(--f);background:linear-gradient(90deg,var(--pink),var(--orange),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.date span{font:500 17px/1.35 var(--f);color:var(--soft)}
+.date span strong{display:block;color:var(--ink);font-weight:700;font-size:19px}
+.about{padding:8px max(6vw,20px) 8px}
+.about p{margin:0 0 18px;font-size:17px;max-width:62ch}
+.lead{font:700 20px/1.45 var(--f)}
+.hosts-t{font:800 20px var(--f);margin:6px 0 12px}
+.hosts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 8px}
+.host{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:60px;padding:14px 18px;border-radius:18px;background:rgba(26,13,16,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,241,232,.12);color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.host b{font:800 18px/1.2 var(--f)}
+.host .ig{display:flex;align-items:center;gap:6px;font:500 14px var(--f);color:var(--soft);white-space:nowrap}
+.host .ig svg{flex:none;width:18px;height:18px;color:var(--pink)}
+.host:hover,.host:focus-visible{border-color:var(--orange);box-shadow:0 0 18px rgba(255,46,136,.3);outline:none}
+.part{background:rgba(26,13,16,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:18px 20px}
+.part h3{margin:0 0 6px;font:800 18px var(--f);color:var(--amber)}
+.part:last-child h3{color:var(--pink)}
+.part p{margin:0;font-size:16px;color:var(--ink)}
+.syl,.pay{margin:8px max(4vw,12px) 24px;padding:24px max(4vw,16px);border-radius:24px;background:rgba(15,6,8,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,241,232,.1)}
+.syl-t,.pay h2{margin:0 0 6px}
+.ls-d{margin-top:14px;padding:18px 16px;border-radius:22px;background:var(--surface);border:1px solid rgba(255,106,61,.4);box-shadow:0 0 26px -14px rgba(255,106,61,.6)}
+.ls-d>summary{list-style:none;cursor:pointer}
+.ls-d>summary::-webkit-details-marker{display:none}
+.ls-part{margin:0;font:900 clamp(20px,5vw,24px)/1.3 var(--f)}
+.ls-open{display:block;text-align:center;margin-top:14px;font-style:normal;font:800 16.5px var(--f);color:#fff;padding:13px 18px;border-radius:999px;background:var(--grad);box-shadow:0 0 16px rgba(255,90,120,.35)}
+.ls-open::after{content:" ▾"}
+.ls-d[open] .ls-open::after{content:" ▴"}
+.ls-grid{display:grid;gap:10px;margin-top:16px}
+.li{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#1C0D11;border:1px solid var(--line)}
+.li .n{flex:none;min-width:44px;height:44px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font:700 14px var(--f);color:var(--amber);border:1px solid rgba(255,194,61,.45);background:rgba(255,194,61,.08)}
+.li h4{margin:0;font:700 17px/1.35 var(--f)}
+.pay{text-align:center}
+.price{font:900 clamp(44px,12vw,60px)/1 var(--f);margin:10px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pay .small a{color:var(--ink)}
+form,.thanks{margin:8px max(4vw,12px) 40px;padding:24px max(4vw,16px) 32px;background:rgba(15,6,8,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:24px;border:1px solid rgba(255,241,232,.1)}
+h2:first-child{margin-top:0}
+h2{font:900 clamp(28px,7vw,38px)/1.1 var(--f);margin:18px 0 6px}
+.hint{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f.full{grid-column:1/-1}
+label,.q{font:500 15px var(--f);color:var(--ink)}
+.q{display:block;margin:6px 0 10px;font-size:16px;font-weight:700}
+.req{color:var(--orange)}
+input[type=text],input[type=tel],input[type=email],textarea{font:16px var(--f);color:var(--ink);background:rgba(26,13,16,.72);border:1.5px solid rgba(255,241,232,.16);border-radius:14px;padding:13px 14px;min-height:50px;width:100%}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8f6f66}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,61,.22),0 0 20px rgba(255,46,136,.3)}
+input[type=tel],input[type=email]{direction:ltr;text-align:right}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.chips.one{grid-template-columns:minmax(0,1fr)}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.chip span{display:flex;align-items:center;gap:12px;min-height:56px;height:100%;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(255,241,232,.16);background:rgba(26,13,16,.62);font:500 15px/1.3 var(--f);transition:border-color .2s,box-shadow .2s,background .2s}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,241,232,.4);display:grid;place-items:center;transition:all .2s}
+.chip input[type=checkbox]+span .ck{border-radius:7px}
+.ck svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:all .2s}
+.chip input:checked+span{border-color:var(--orange);background:linear-gradient(135deg,rgba(255,46,136,.22),rgba(255,106,61,.16));box-shadow:0 0 0 1px rgba(255,106,61,.5),0 0 22px rgba(255,46,136,.35),inset 0 0 18px rgba(255,106,61,.12)}
+.chip input:checked+span .ck{border-color:transparent;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 0 12px rgba(255,46,136,.7)}
+.chip input:checked+span .ck svg{opacity:1;transform:scale(1)}
+.chip input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.qc{position:relative;margin:0 0 6px}
+.q{display:flex;align-items:center;gap:10px}
+.q .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 14px var(--f);color:var(--amber);border:1px solid rgba(255,194,61,.45);background:rgba(255,194,61,.08);box-shadow:0 0 10px rgba(255,194,61,.2)}
+.prog{position:sticky;top:0;z-index:3;margin:-24px calc(-1 * max(4vw,16px)) 20px;padding:14px max(4vw,16px) 12px;border-radius:24px 24px 0 0;background:#140A0D;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.prog .row{display:flex;justify-content:space-between;font:500 13px var(--f);color:var(--soft);margin-bottom:8px}
+.prog .row b{color:var(--ink);font-weight:700}
+.bar{height:6px;border-radius:99px;background:rgba(255,241,232,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--amber));box-shadow:0 0 12px rgba(255,106,61,.8);transition:width .35s ease}
+form{background-image:linear-gradient(rgba(255,241,232,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,241,232,.035) 1px,transparent 1px);background-size:24px 24px}
+input[type=text]:not(:placeholder-shown),input[type=tel]:not(:placeholder-shown),input[type=email]:not(:placeholder-shown),textarea:not(:placeholder-shown){border-color:rgba(255,106,61,.55)}
+.opt{margin:26px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,241,232,.14)}
+.opt h3{font:800 20px var(--f);margin:0 0 4px}
+.opt .hint{margin-bottom:18px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:22px 0 6px;font-size:15px;color:var(--soft)}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--orange);flex:none}
+.err{color:#ff8a8a;font-size:14px;min-height:20px;margin:4px 0 0}
+.f.bad input{border-color:#ff6b6b}
+.f.bad input{border-color:#ff6b6b!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chips.bad span{border-color:#ff6b6b}
+.consent.bad{color:#ff6b6b}
+button,.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;font:800 20px var(--f);color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange),var(--amber));cursor:pointer;text-decoration:none;box-shadow:0 10px 30px rgba(255,46,136,.25)}
+button:focus-visible,.cta:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.small{font-size:13px;color:#c9a99f;margin:14px 0 0;text-align:center}
+.thanks{text-align:center;padding-top:60px;padding-bottom:80px}
+.thanks .big{font-size:64px;line-height:1}
+.thanks h2{margin-top:14px}
+.thanks p{font-size:18px;max-width:34ch;margin:8px auto 22px}
+.thanks .cta{max-width:360px;margin-inline:auto}
+[hidden]{display:none!important}
+@media(min-width:900px){main{max-width:640px;margin:0 auto}.intro{min-height:80svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.chips.bad .chip span{border-color:#ff6b6b}
+.welcome{padding:44px max(6vw,20px) 18px;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.welcome h1{font-size:clamp(40px,10.5vw,58px)}
+.welcome p{margin:0 auto 10px;max-width:30em;font-size:18px}
+form h2,form>.hint{text-align:center}
+.thanks p{max-width:30em}
+:root{--bg:#0A0D12;--ink:#E9EDF2;--soft:#C5CCD5;--pink:#C8FF3E;--orange:#C8FF3E;--amber:#C8FF3E;--line:#222A35;--surface:#10151C;--grad:linear-gradient(#C8FF3E,#C8FF3E)}
+body::after{display:none!important}
+form,.thanks{background-color:rgba(10,13,18,.8)!important;border-color:#222A35!important}
+button,.cta{color:#0A0D12!important;background:#C8FF3E!important;box-shadow:0 0 30px -6px rgba(200,255,62,.55)!important}
+.prog{background:#10151C!important}
+.chip input:checked+span{background:rgba(200,255,62,.1)!important;box-shadow:0 0 0 1px rgba(200,255,62,.6)!important}
+.chip input:checked+span .ck{background:#C8FF3E!important;box-shadow:none!important}
+.chip input:checked+span .ck svg{stroke:#0A0D12}
+.ck svg{stroke:#0A0D12}
+input[type=text],input[type=tel],input[type=email],textarea,.chip span{background:#10151C!important;border-color:#222A35!important}
+.bar-top{background:rgba(10,13,18,.85)!important}
+.q .n{color:#C8FF3E!important;border-color:rgba(200,255,62,.45)!important;background:rgba(200,255,62,.08)!important;box-shadow:none!important}
+.practice{padding:16px;border-radius:16px;background:rgba(200,255,62,.07);border:1px solid rgba(200,255,62,.35)}.practice b{display:block;font:800 17px var(--f);color:#C8FF3E;margin-bottom:4px}.practice span{font:500 15.5px/1.6 var(--f);color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
+  <section class="welcome">
+    <h1>מתכוננים ל-4.1 🧠</h1>
+    <p>לפני שנפגשים, נשמח שתקדישו כמה דקות לשאלון הזה. הוא לא מבחן, ואין בו תשובות נכונות.</p>
+    <p>המטרה שלו היא שתגיעו כבר עם מחשבה על מה הייתם רוצים להעביר בתוכן שלכם, כדי שכשנתחיל לפתח יחד רעיונות, לא תצטרכו להתחיל מאפס. את עבודת העומק נעשה ביחד בסדנה. וכדי שנוכל להכיר אתכם קצת טוב יותר לפני שניפגש.</p>
+  </section>
+  <form id="lead" novalidate>
+    <div class="prog" aria-live="polite"><div class="row"><span>שאלות חובה</span><b id="pc">0 מתוך 9</b></div><div class="bar"><i id="pb"></i></div></div>
+    <h2>קצת עליכם</h2>
+    <p class="hint">זה לוקח בערך 5 דקות.</p>
+    <div class="grid">
+      <div class="f" id="w-first"><label for="first">שם פרטי <span class="req">*</span></label><input type="text" id="first" placeholder=" " autocomplete="given-name"></div>
+      <div class="f" id="w-last"><label for="last">שם משפחה <span class="req">*</span></label><input type="text" id="last" placeholder=" " autocomplete="family-name"></div>
+    </div>
+    <div class="f" id="w-phone"><label for="phone">טלפון <span class="req">*</span></label><input type="tel" id="phone" placeholder="05X-XXXXXXX" autocomplete="tel"></div>
+    <div class="f"><label for="ig">האינסטגרם שלכם (אם יש)</label><input type="text" id="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
+    <div class="f" id="w-field"><label for="field" class="q"><span class="n">1</span>במה אתם עוסקים? <span class="req">*</span></label><input type="text" id="field" placeholder="למשל: קוסמטיקאית, מעצב גרפי, חנות בגדים"></div>
+    <span class="q"><span class="n">2</span><span>כמה אתם מכירים כלים של <bdi dir="ltr">AI</bdi>? <span class="req">*</span></span></span>
+    <div class="chips" id="w-ai"><label class="chip"><input type="radio" name="ai" value="לא השתמשתי בכלל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>לא השתמשתי בכלל</span></label><label class="chip"><input type="radio" name="ai" value="ניסיתי קצת את הצ'אט"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>ניסיתי קצת את הצ'אט</span></label><label class="chip"><input type="radio" name="ai" value="משתמשים בו באופן קבוע"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משתמשים בו באופן קבוע</span></label><label class="chip"><input type="radio" name="ai" value="כבר יוצרים איתו תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>כבר יוצרים איתו תוכן</span></label></div>
+    <span class="q"><span class="n">3</span>אתם כבר מעלים תוכן? <span class="req">*</span></span>
+    <div class="chips one" id="w-posting"><label class="chip"><input type="radio" name="posting" value="עוד לא"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא</span></label><label class="chip"><input type="radio" name="posting" value="מדי פעם"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מדי פעם</span></label><label class="chip"><input type="radio" name="posting" value="באופן קבוע"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>באופן קבוע</span></label></div>
+
+    <h2>מה הייתם רוצים להעביר</h2>
+    <p class="hint">אפשר לכתוב במילים פשוטות, גם אם זה עוד לא מגובש.</p>
+    <span class="q"><span class="n">4</span>מה אתם משווקים? <span class="req">*</span></span>
+    <div class="chips one" id="w-market"><label class="chip"><input type="radio" name="market" value="שירות"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>שירות</span></label><label class="chip"><input type="radio" name="market" value="מוצר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מוצר</span></label><label class="chip"><input type="radio" name="market" value="את עצמי (כמותג, כיוצר/ת תוכן)"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>את עצמי (כמותג, כיוצר/ת תוכן)</span></label><label class="chip"><input type="radio" name="market" value="עסק של מישהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עסק של מישהו אחר</span></label><label class="chip"><input type="radio" name="market" value="עוד לא בטוח/ה"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא בטוח/ה</span></label></div>
+    <div class="f" id="w-message"><label for="message" class="q"><span class="n">5</span>איזה מסר הייתם רוצים להעביר בתוכן שלכם? או סיפור שהייתם רוצים לתת לו מקום? <span class="req">*</span></label><textarea id="message" placeholder="כתבו כאן, אפילו בכמה מילים"></textarea></div>
+    <div class="f" id="w-who"><label for="who" class="q"><span class="n">6</span>במה אתם הכי מתקשים ביצירת תוכן? <span class="req">*</span></label><textarea id="who" placeholder="למשל: יש לי רעיונות, אבל לא יודעים איך להפוך אותם לסרטון"></textarea></div>
+    <div class="f" id="w-stuck"><label for="stuck" class="q"><span class="n">7</span>במה אתם מרגישים שאתם הכי טובים? <span class="req">*</span></label><textarea id="stuck" placeholder="למשל: לדבר מול מצלמה, לכתוב, לצלם, להבין את הקהל שלכם"></textarea></div>
+
+    <div class="practice" style="margin:8px 0 14px;text-align:center"><b>📱 בקשה קטנה לסדנה</b><span>שמרו בטלפון סרטון אחד ששמרתם או ששלחתם למישהו לאחרונה. נשתמש בו בסדנה, בתרגיל.</span></div>
+    <div class="f"><label for="o1">אם בא לכם, הדביקו כאן קישור ומשפט על למה</label><textarea id="o1" placeholder="קישור, ולמה שמרתם או שלחתם"></textarea></div>
+    <div class="opt">
+      <h3>למי שרוצה להגיע מוכן עוד יותר</h3>
+      <p class="hint">זה יעזור לנו מאוד.</p>
+      <div class="f"><label for="o2">סרטון של מישהו אחר שגרם לכם לחשוב "הלוואי שאני הייתי עושה את זה"</label><textarea id="o2" placeholder="קישור, ומה תפס אתכם"></textarea></div>
+      <div class="f"><label for="o3">מה צריך לקרות כדי שתצאו מהסדנה ותגידו "זה היה שווה את זה"?</label><textarea id="o3" placeholder=" "></textarea></div>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit" id="send">שליחה</button>
+    <p class="small">התשובות ישמשו את איב הרוש וקסם מאור ליבשיץ רק כדי להכין את הסדנה. אפשר לבקש לעיין בהן, לתקן או למחוק אותן בכל עת. <a href="/privacy/" target="_blank" rel="noopener" style="color:#C8FF3E">מדיניות הפרטיות</a></p>
+  </form>
+  <section class="thanks" id="thanks" hidden>
+    <div class="big">🧠</div>
+    <h2>תודה, קיבלנו!</h2>
+    <p>נתראה ב-4.1.</p>
+    <div class="practice" style="text-align:right;max-width:30em;margin:18px auto 0"><b>מה להביא</b><span>💻 מחשב נייד<br>📱 הסרטון ששמרתם בטלפון<br>מומלץ: מנוי ל-Claude או ל-ChatGPT, ולאתר מנועים כמו כולבו AI או Higgsfield</span></div>
+  </section>
+</main>
+<script>
+{
+  // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" (לשונית "אחר", page=/leave-contact/prep/) דרך הוובהוק הקיים
+  const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
+  const form=document.getElementById('lead'),err=document.getElementById('err');
+  const val=id=>document.getElementById(id).value.trim();
+  const picked=n=>form.querySelector('input[name='+n+']:checked');
+  const mark=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
+  const req=()=>[
+    ['w-first',!val('first')||!val('last')],['w-phone',val('phone').replace(/\D/g,'').length<9],['w-field',!val('field')],
+    ['w-ai',!picked('ai')],['w-posting',!picked('posting')],['w-market',!picked('market')],['w-message',!val('message')],['w-who',!val('who')],['w-stuck',!val('stuck')]];
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const c=req();c.forEach(([id,b])=>mark(id,b));
+    if(!val('last'))mark('w-last',true);
+    const bad=c.filter(x=>x[1]);
+    if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+    err.textContent='';
+    const data={first:val('first'),last:val('last'),phone:val('phone'),ig:val('ig'),field:val('field'),ai:picked('ai').value,posting:picked('posting').value,market:picked('market').value,message:val('message'),hard:val('who'),best:val('stuck'),saved_video:val('o1'),wish_video:val('o2'),worth_it:val('o3')};
+    if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/prep/',gender:'',answers:Object.assign({type:'שאלון הכנה'},data)})}).catch(()=>{})}
+    form.reset();
+    form.hidden=true;const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  const prog=()=>{const d=req().filter(x=>!x[1]).length;document.getElementById('pc').textContent=d===9?'מוכן לשליחה ✓':d+' מתוך 9';document.getElementById('pb').style.width=(d/9*100)+'%';if(d===9)err.textContent=''};
+  form.addEventListener('input',e=>{const w=e.target.closest('.f,.chips');if(w)w.classList.remove('bad');prog()});
+  form.addEventListener('change',e=>{const w=e.target.closest('.chips');if(w)w.classList.remove('bad');prog()});prog();
+}
+</script>
+</body>
+</html>

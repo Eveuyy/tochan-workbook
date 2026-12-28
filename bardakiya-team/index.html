@@ -315,7 +315,6 @@ const APIS = ["https://bardakiya-api.evecontent.co.il", "https://bardakiya-team-
 let API = (() => { try { return sessionStorage.getItem("bt-api") || APIS[0]; } catch (e) { return APIS[0]; } })();
 const WEEK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSelJsQR_M-rPe_sldeabjdJk6BUbwL-lzPV6CgfIHXlpMWnVg/viewform";
 const FIXED_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdqSh2tnZlYHXYVfNKiwjYDWL9BaBSWXLb1bKavqXFUhlr4LQ/viewform";
-const BOARD_URL = "https://www.evecontent.co.il/bardakiya-board/";
 const STALE_DAYS = 3;
 const TYPE_COLOR = { "תקלה": "var(--peach)", "צריך טיפול": "var(--orange)", "משימה": "var(--blue)", "לידיעה": "var(--green)", "רעיון": "var(--green)" };
 const TYPE_TINT = { "תקלה": "var(--peach-t)", "צריך טיפול": "var(--orange-t)", "משימה": "var(--blue-t)", "לידיעה": "var(--green-t)", "רעיון": "var(--green-t)" };
@@ -711,8 +710,7 @@ function buildCal() {
 
 function renderContent() {
   const el = $("tab-content");
-  if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>
-    <div class="row" style="margin-top:6px"><a class="link" href="${BOARD_URL}">ללוח התוכן המלא ←</a></div>`;
+  if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>`; // הלוח הישן ירד: הכול כאן (28.12.2026)
   renderApprBox(); renderChat();
   const c = DATA.content, withSched = isAppr();
   if (CTAB === "notes" && !withSched) CTAB = "cal";

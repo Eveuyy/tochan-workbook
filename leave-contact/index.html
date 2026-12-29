@@ -32,9 +32,12 @@ h1 .big{display:block;font-size:clamp(40px,11.4vw,58px);line-height:1.05;color:v
 /* 29.12: שלוש תגיות בראש הדף, כמו בדף הנחיתה הרגיל */
 .htags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px auto 22px;max-width:560px}
 .htag{padding:9px 18px;border-radius:100px;border:2px solid var(--lime);background:rgba(16,21,28,.88);color:var(--ink);font:600 clamp(13.5px,3.85vw,16px)/1.4 var(--f);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.htag span{display:inline-block}
+.htag.t3{max-width:290px}
 .htag.t1{transform:rotate(-3deg)}
 .htag.t2{transform:rotate(2deg);border-color:var(--soft)}
 .htag.t3{transform:rotate(-1.5deg);border-color:var(--red)}
+.half{margin:0 0 8px;font:700 18px/1.4 var(--f);color:var(--ink)}
 .hours{margin:0 0 10px;font:500 17px var(--f)}
 .hours b{color:var(--lime);font-weight:800}
 .when{margin:0 0 2px;font:500 16px var(--f);color:var(--soft)}
@@ -105,6 +108,7 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .fit .yes b{color:var(--lime)}.fit .no b{color:var(--red)}
 .fit ul{margin:0;padding:0;list-style:none;color:var(--soft);font-size:15.5px;line-height:1.55}
 .fit li{margin:0 0 8px}
+.fit .also{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--ink);font:600 15.5px/1.55 var(--f)}
 .fit .yes li::before{content:"✓ ";color:var(--lime);font-weight:800}
 .fit .no li::before{content:"✕ ";color:var(--red);font-weight:800}
 .day{display:grid;gap:0;margin-top:16px;border-inline-start:2px solid rgba(200,255,62,.35);padding-inline-start:16px}
@@ -165,6 +169,17 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .vids figcaption{padding:12px 14px 14px;font-size:15px;line-height:1.5;color:var(--soft);text-align:right}
 .vids figcaption b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
 .syl-more{margin-top:18px}
+/* 29.12: שאלות נפוצות */
+.faq{display:grid;gap:10px;margin-top:16px;text-align:right}
+.faq details{border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.faq details[open]{border-color:rgba(200,255,62,.45)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:13px 16px;font:700 16.5px/1.4 var(--f);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--lime);font:500 26px/1 var(--f);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:16px}
+.faq p{margin:0;padding:0 16px 16px;color:var(--soft);font-size:15.5px;line-height:1.6}
+.faq a{color:var(--lime)}
 /* 29.12: כפתור הסילבוס גדול ולכל הרוחב */
 .syl-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:84px;padding:16px 18px;border-radius:18px;border:2px solid var(--lime);background:rgba(200,255,62,.12);box-shadow:0 0 26px rgba(200,255,62,.18);color:var(--ink);text-align:right}
 .syl-more summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -242,8 +257,9 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <div class="htags">
       <span class="htag t1">פיצוח קריאייטיב מודרך בלייב</span>
       <span class="htag t2">כלים לפיתוח תסריטים שאי אפשר להתעלם מהם</span>
-      <span class="htag t3">עבודה עם כלי ה-<bdi>AI</bdi> המובילים בשוק</span>
+      <span class="htag t3"><span>לומדים לעבוד עם כלי ה-<bdi>AI</bdi></span> <span>המובילים בשוק ללא ניסיון קודם</span></span>
     </div>
+    <p class="half">חצי יום קריאייטיב, חצי יום <bdi>AI</bdi> על הלפטופ.</p>
     <p class="hours"><b>יום אחד</b> של תוכן פרונטלי מקצועי</p>
     <p class="when">יום שני <b id="date-main">4.1</b> · <bdi dir="ltr">9:30–15:00</bdi></p>
     <p class="facts-line">פתח תקווה, ממש מעל תחנת רכבת קלה<br>קבוצה אינטימית ויחס אישי</p>
@@ -292,7 +308,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <p>אם כל מה שאתם מחפשים זה על איזה כפתור לוחצים בכלי AI, באמת שיוטיוב מלא בזה. ובחינם.</p>
     <p>הסדנה הזאת היא לא בשביל לצבור עוד רשימת כלים וללכת הביתה. היא בשביל לפתוח את הראש, להבין איך מפצחים רעיון, ולייצר ב-AI תוכן שלא דומה לשום דבר אחר בפיד, עם קריאייטיב חריף ומיוחד.</p>
     <div class="fit">
-      <div class="yes"><b>מתאים לכם אם</b><ul><li>יש לכם עסק, מוצר או מסר, ונמאס לכם מתוכן שנראה כמו של כולם</li><li>אתם רוצים שיטה לפצח רעיונות, ולא עוד כלי לשמור במועדפים</li><li>אתם באים לעבוד, לחשוב ולצאת עם תוצר</li></ul></div>
+      <div class="yes"><b>מתאים לכם אם</b><ul><li>יש לכם עסק, מוצר או מסר, ונמאס לכם מתוכן שנראה כמו של כולם</li><li>אתם רוצים שיטה לפצח רעיונות, ולא עוד כלי לשמור במועדפים</li><li>אתם באים לעבוד, לחשוב ולצאת עם תוצר</li></ul><p class="also">מתאים לכם גם אם עוד לא יצרתם כלום ב-<bdi>AI</bdi>, ואתם רוצים ללמוד מההתחלה.</p></div>
       <div class="no"><b>פחות מתאים לכם אם</b><ul><li>אתם מחפשים סקירה של כלים</li><li>אתם רוצים לשבת ולהקשיב בלי לפתוח לפטופ</li></ul></div>
     </div>
   </section>
@@ -394,6 +410,24 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <a class="cta join" href="#">לרכישת מקום בסדנה</a>
     <p class="price-note">מספר המקומות מוגבל, כדי לאפשר עבודה אישית בחדר. אפשר לבטל עד 14 יום מהרכישה ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪ (הנמוך מביניהם), או להעביר את המקום למישהו אחר.</p>
     <p class="price-left"><span class="r">נותרו <span class="left-n">12</span> מקומות</span> מתוך 20</p>
+  </section>
+
+  <section class="panel" id="faq">
+    <span class="kicker">לפני שנרשמים</span>
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary><span>זו סדנת קריאייטיב או סדנת <bdi>AI</bdi>?</span></summary><p>שתיהן. עד הצהריים מפצחים רעיון ובונים ממנו סיפור. אחרי ההפסקה לומדים לכתוב פרומפטים לתמונה ולווידאו, ויוצרים סרטון ב-<bdi>AI</bdi> על הלפטופ שלכם.</p></details>
+      <details><summary><span>מעולם לא נגעתי ב-<bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. לא צריך ניסיון קודם או ידע טכני. מתחילים מההתחלה, ומתקדמים יחד עד הסרטון הראשון שלכם.</p></details>
+      <details><summary><span>ומה אם לא אבין את החומר?</span></summary><p>בשביל זה הקבוצה קטנה. עובדים שלב אחרי שלב, מתרגלים תוך כדי, ואנחנו עוברים ביניכם ועוזרים. אחרי הסדנה תקבלו גם גישה לחומר המצולם, לחזור עליו בקצב שלכם.</p></details>
+      <details><summary><span>ומה אם אני לא מספיק יצירתי/ת?</span></summary><p>יצירתיות היא לא רק כישרון, יש לה שיטה. בחלק הראשון תלמדו אילו שאלות לשאול ואיך להגיע מהן לרעיון. לא צריך להגיע עם רעיון מוכן.</p></details>
+      <details><summary><span>אני כבר עובד/ת עם <bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. תקבלו שיטה לפצח רעיונות ולכתוב פרומפטים מדויקים, כדי שהתוצאה תיראה מקצועית ולא כמו של כולם.</p></details>
+      <details><summary><span>אפשר ללמוד הכול ביוטיוב, לא?</span></summary><p>על איזה כפתור ללחוץ, בטח. כאן עובדים על הרעיון שלכם, עם ליווי בזמן אמת, ויוצאים עם סרטון ביד.</p></details>
+      <details><summary><span>הכלים משתנים כל הזמן. זה יישאר רלוונטי?</span></summary><p>כן. לומדים שיטה שתקפה לכל המנועים, אז גם כשיוצא כלי חדש תדעו איך לעבוד איתו.</p></details>
+      <details><summary><span>למה 1,888 ₪ ליום אחד?</span></summary><p>כי זה יום עבודה בקבוצה קטנה. יוצאים עם סרטון ראשון מוכן, שיטה לסרטונים הבאים וגישה לחומר המצולם.</p></details>
+      <details><summary><span>אפשר לשלם בתשלומים?</span></summary><p>כן, אפשר לפרוס באשראי למספר התשלומים שנוח לכם. הפירוט והסכום הסופי מופיעים בעמוד התשלום, לפני שמאשרים.</p></details>
+      <details><summary><span>מה מביאים, ויש עלויות נוספות?</span></summary><p>לפטופ, מנוי ל-<bdi>Claude</bdi> או ל-<bdi>ChatGPT</bdi> ומנוי לאתר מנועים כמו קולבו או <bdi>Higgsfield</bdi>. המנויים לא כלולים במחיר, ותקבלו קודי הנחה לקולבו.</p></details>
+      <details><summary><span>ומה אם אצטרך לבטל?</span></summary><p>אפשר לבטל עד 14 יום מהרכישה, ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪, הנמוך מביניהם. אפשר גם להעביר את המקום למישהו אחר.</p></details>
+    </div>
   </section>
 
   <form class="panel" id="lead" novalidate>

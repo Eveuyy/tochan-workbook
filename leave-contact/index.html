@@ -60,10 +60,10 @@ h2 em{font-style:normal;color:var(--lime)}
 .seat-cap{margin:0;font:400 15.5px var(--f);color:var(--soft)}
 .r{color:var(--red)}
 /* 23.12: איב ביקשה להסתיר בינתיים את מספר המקומות (SHOW_SEATS). כשהסדנה מלאה ההודעה כן מוצגת */
-body.no-seats .dots,body.no-seats .seat-cap,body.no-seats .price-left{display:none}
+body.no-seats .dots,body.no-seats .seat-cap{display:none}
 /* 28.12: איב, בלי כיסאות ובלי מספר מקומות, גם כשהסדנה מלאה. ב-SOLD OUT מוצגים רק הטקסטים */
 body:not(.full) #seats{display:none}
-body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
+body.no-seats.full .seat-cap{display:block}
 /* 29.12: "מכירים את הרגע הזה?", פיד של פוסטים זהים מאחורי הכותרת */
 .moment{position:relative;overflow:hidden;padding-top:170px}
 .feed{position:absolute;top:0;left:0;right:0;height:236px;overflow:hidden}
@@ -160,29 +160,9 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .slot .seg .do b{color:var(--lime)}
 .seg .do::before{content:"✓";background:var(--lime);color:var(--bg)}
 .panel.open{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:14px;padding-bottom:14px}
-/* pay sheet */
-.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,7,10,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.sheet[hidden]{display:none}
-.sheet .box{width:100%;max-width:520px;max-height:92svh;overflow:auto;padding:12px 22px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#10151C;border:1px solid var(--line);border-bottom:0;animation:up .28s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet .grip{width:44px;height:4px;margin:0 auto 14px;border-radius:4px;background:#2c3441}
-.sheet h3{margin:0 0 4px;font:800 22px var(--f);color:var(--ink)}
-.sheet .s-sub{margin:0 0 14px;font-size:15px;color:var(--muted)}
-.sheet ul{list-style:none;margin:0 0 16px;padding:0;text-align:right}
-.sheet li{position:relative;padding:10px 18px 10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-.sheet li::before{content:"";position:absolute;right:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
-.sheet li b{color:var(--ink);font-weight:700}
-.agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);text-align:right;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.agree input{width:22px;height:22px;min-height:0;padding:0;border-radius:5px;margin:1px 0 0;flex:none;accent-color:#C8FF3E}
-.agree a{color:var(--lime)}
-.agree.need{border-color:var(--red);animation:nudge .35s}
-@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.sheet .cta[aria-disabled=true]{opacity:.45}
-.sheet .later{display:block;margin:12px auto 0;padding:8px 14px;border:0;background:none;font:400 14px var(--f);color:var(--muted);cursor:pointer}
-@media(prefers-reduced-motion:reduce){.sheet .box,.agree.need{animation:none}}
 /* price */
-#price{scroll-margin-top:80px}
-#price.flash{animation:flash 1.4s ease-out}
+#lead,#thanks{scroll-margin-top:80px}
+.panel.flash{animation:flash 1.4s ease-out}
 @keyframes flash{0%,40%{box-shadow:0 0 0 2px rgba(200,255,62,.7)}100%{box-shadow:0 0 0 0 rgba(200,255,62,0)}}
 .price{border:1px solid rgba(200,255,62,.4);background:linear-gradient(180deg,rgba(200,255,62,.06),rgba(10,13,18,.78) 55%)}
 .vids{display:flex;gap:12px;margin:16px calc(-1*max(5vw,18px)) 0;padding:0 max(5vw,18px) 6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -258,14 +238,9 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .host .role{font-size:13.5px;color:var(--soft);line-height:1.35}
 /*GRID*/.panel:not(.open){background-image:linear-gradient(rgba(233,237,242,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(233,237,242,.035) 1px,transparent 1px);background-size:24px 24px}
 .price{background:linear-gradient(rgba(233,237,242,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(233,237,242,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,rgba(200,255,62,.06),rgba(10,13,18,.78) 55%)}/*/GRID*/
-.amount{margin:6px 0 2px;font:800 clamp(40px,11vw,52px)/1 var(--f);color:var(--ink);letter-spacing:-.5px}
-.amount small{font-size:.5em;font-weight:700;margin-inline-start:4px;color:var(--soft)}
-.amount-note{margin:6px 0 18px;font-size:14px;color:var(--muted)}
 .incl{list-style:none;margin:0 auto;padding:0;max-width:360px;text-align:right}
 .incl li{position:relative;padding:9px 26px 9px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--soft)}
 .incl li::before{content:"✓";position:absolute;right:2px;top:9px;font-weight:700;color:var(--lime)}
-.price-left{margin:14px 0 0;font-size:14px;color:var(--muted)}
-.price-left .r{font-weight:700}
 .soldout{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:6px;background:var(--red);color:#fff;font:800 13px var(--f);letter-spacing:1px;direction:ltr;vertical-align:middle}
 .when s{color:var(--muted);text-decoration-thickness:2px}
 .next-date{margin:6px 0 2px;font:600 17px var(--f);color:var(--lime)}
@@ -303,7 +278,6 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 .err{color:#ff8a8a;font-size:14px;min-height:20px;margin:4px 0 0;text-align:center}
 .small{font-size:13px;color:var(--muted);margin:14px auto 0;text-align:center}
 .thanks .big{font-size:60px;line-height:1}
-.toast{position:fixed;inset-inline:16px;bottom:18px;z-index:9;max-width:460px;margin:0 auto;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--lime);box-shadow:0 10px 40px rgba(0,0,0,.6);font:500 16px var(--f)}
 [hidden]{display:none!important}
 @media(max-width:360px){.ig{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -355,7 +329,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <h2>סדנה אינטימית ופרקטית.</h2>
     <div class="dots" aria-hidden="true"></div>
     <p class="seat-cap"><span class="r"><span class="taken-n">8</span> כבר נתפסו</span> · נותרו <span class="left-n">12</span></p>
-    <a class="cta ghost join" href="#">אני רוצה לשריין מקום</a>
+    <a class="cta ghost join" href="#">אני רוצה להצטרף לסדנה</a>
   </section>
 
   <section class="panel">
@@ -383,7 +357,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       <figure><button type="button" class="reel" data-id="Dfc1m14ow_B" aria-label="לצפייה ברילס של קסם: הלם הלם הלם"><img src="media/reel-6.jpg" alt="" loading="lazy"><span class="who-b">קסם</span><span class="play" aria-hidden="true"></span></button><figcaption><b>הלם הלם הלם</b><span class="nums"><bdi>7,730</bdi> לייקים · <bdi>573</bdi> תגובות</span></figcaption></figure>
       <figure><button type="button" class="reel" data-id="Df8CUV8NioA" aria-label="לצפייה ברילס של איב: חרדת נטישה וזה"><img src="media/reel-7.jpg" alt="" loading="lazy"><span class="who-b">איב</span><span class="play" aria-hidden="true"></span></button><figcaption><b>חרדת נטישה וזה</b><span class="nums"><bdi>2,809</bdi> לייקים · <bdi>104</bdi> תגובות</span></figcaption></figure>
     </div>
-    <a class="cta ghost join" href="#">אני רוצה לשריין מקום</a>
+    <a class="cta ghost join" href="#">אני רוצה להצטרף לסדנה</a>
   </section>
 
   <section class="panel" id="fit">
@@ -490,11 +464,9 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     </div>
   </section>
 
-  <section class="panel price" id="price">
-    <span class="kicker">ההשקעה</span>
+  <section class="panel" id="included">
+    <span class="kicker">מה כלול</span>
     <h2>יום אחד, שיטה לכל החיים</h2>
-    <p class="amount">1,888<small>₪</small></p>
-    <p class="amount-note">כולל מע״מ · מקום אחד בסדנה</p>
     <ul class="incl">
       <li>יום סדנה פרונטלי, בקבוצה אינטימית</li>
       <li>פיצוח קריאייטיב, ויצירת הסרטון <span style="white-space:nowrap">ב-<bdi>AI</bdi></span></li>
@@ -504,34 +476,11 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       <li>קבוצת קהילה לשאלות ולתמיכה אחרי הסדנה</li>
       <li>קייטרינג לאורך כל היום</li>
     </ul>
-    <a class="cta join" href="#">לרכישת מקום בסדנה</a>
-    <p class="price-note">מספר המקומות מוגבל, כדי לאפשר עבודה אישית בחדר. אפשר לבטל עד 14 יום מהרכישה ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪ (הנמוך מביניהם), או להעביר את המקום למישהו אחר.</p>
-    <p class="price-left"><span class="r">נותרו <span class="left-n">12</span> מקומות</span> מתוך 20</p>
   </section>
 
-  <section class="panel" id="faq">
-    <span class="kicker">לפני שנרשמים</span>
-    <h2>שאלות נפוצות</h2>
-    <div class="faq">
-      <details><summary><span>זו סדנת קריאייטיב או סדנת <bdi>AI</bdi>?</span></summary><p>שתיהן. עד הצהריים מפצחים רעיון ובונים ממנו סיפור. אחרי ההפסקה לומדים לכתוב פרומפטים לתמונה ולווידאו, ויוצרים סרטון ב-<bdi>AI</bdi> על הלפטופ שלכם.</p></details>
-      <details><summary><span>מעולם לא נגעתי ב-<bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. לא צריך ניסיון קודם או ידע טכני. מתחילים מההתחלה, ומתקדמים יחד עד הסרטון הראשון שלכם.</p></details>
-      <details><summary><span>ומה אם לא אבין את החומר?</span></summary><p>בשביל זה הקבוצה קטנה. עובדים שלב אחרי שלב, מתרגלים תוך כדי, ואנחנו עוברים ביניכם ועוזרים. אחרי הסדנה תקבלו גם סיכום כתוב של כל מה שלמדנו, לחזור עליו בקצב שלכם.</p></details>
-      <details><summary><span>ומה אם אני לא מספיק יצירתי/ת?</span></summary><p>יצירתיות היא לא רק כישרון, יש לה שיטה. בחלק הראשון תלמדו אילו שאלות לשאול ואיך להגיע מהן לרעיון. לא צריך להגיע עם רעיון מוכן.</p></details>
-      <details><summary><span>אני כבר עובד/ת עם <bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. תקבלו שיטה לפצח רעיונות ולכתוב פרומפטים מדויקים, כדי שהתוצאה תיראה מקצועית ולא כמו של כולם.</p></details>
-      <details><summary><span>אפשר ללמוד הכול ביוטיוב, לא?</span></summary><p>על איזה כפתור ללחוץ, בטח. כאן עובדים על הרעיון שלכם, עם ליווי בזמן אמת, ויוצאים עם סרטון ביד.</p></details>
-      <details><summary><span>הכלים משתנים כל הזמן. זה יישאר רלוונטי?</span></summary><p>כן. לומדים שיטה שתקפה לכל המנועים, אז גם כשיוצא כלי חדש תדעו איך לעבוד איתו.</p></details>
-      <details><summary><span>למה 1,888 ₪ ליום אחד?</span></summary><p>כי זה יום עבודה עם ליווי, בקבוצה קטנה. המחיר כולל סרטון ראשון שתיצרו בעצמכם, שיטה לסרטונים הבאים, חוברת סיכום, קבוצת קהילה לשאלות אחרי הסדנה וארוחת צהריים.</p></details>
-      <details><summary><span>אפשר לשלם בתשלומים?</span></summary><p>כן, אפשר לפרוס באשראי למספר התשלומים שנוח לכם. הפירוט והסכום הסופי מופיעים בעמוד התשלום, לפני שמאשרים.</p></details>
-      <details><summary><span>מה מקבלים בסוף הסדנה?</span></summary><p>יוצאים עם סרטון ראשון שיצרתם בעצמכם, עם ידע איך לעבוד עם הכלים הכי חזקים בשוק ועם שיטה לסרטונים הבאים. אחרי הסדנה תקבלו גם סיכום כתוב של כל מה שלמדנו, ומקום בקבוצת קהילה של משתתפי הסדנה, לשאלות ולתמיכה.</p></details>
-      <details><summary><span>מה מביאים, ויש עלויות נוספות?</span></summary><p>לפטופ, מנוי ל-<bdi>Claude</bdi> או ל-<bdi>ChatGPT</bdi> ומנוי לאתר מנועים כמו קולבו או <bdi>Higgsfield</bdi>. המנויים לא כלולים במחיר, ותקבלו קודי הנחה לקולבו.</p></details>
-      <details><summary><span>אין לי מנוי לאף אתר. מה עושים?</span></summary><p>אל דאגה. לפני הסדנה נשלח לכם הסבר מסודר, מה לפתוח ואיך, צעד אחרי צעד. ומי שיצטרך עזרה, נעזור לו גם בכיתה.</p></details>
-      <details><summary><span>ומה אם אצטרך לבטל?</span></summary><p>אפשר לבטל עד 14 יום מהרכישה, ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪, הנמוך מביניהם. אפשר גם להעביר את המקום למישהו אחר.</p></details>
-    </div>
-  </section>
-
-  <form class="panel" id="lead" novalidate data-clarity-mask="true">
-    <h2>מתלבטים? בואו נדבר</h2>
-    <p class="hint">יש שאלה לגבי התאמה, כלים או רמת ניסיון? השאירו פרטים ונחזור אליכם לשיחה קצרה.</p>
+  <form class="panel price" id="lead" novalidate data-clarity-mask="true">
+    <h2>רוצים להצטרף? בואו נדבר</h2>
+    <p class="hint">השאירו פרטים ונחזור אליכם לשיחה קצרה, לבדוק יחד שהסדנה מתאימה לכם. בשיחה תקבלו גם את המחיר ואת פרטי ההרשמה.</p>
     <div class="grid">
       <div class="f" id="w-first"><label for="first">שם פרטי <span class="req">*</span></label><input type="text" id="first" name="first" autocomplete="given-name" placeholder=" " required></div>
       <div class="f" id="w-last"><label for="last">שם משפחה <span class="req">*</span></label><input type="text" id="last" name="last" autocomplete="family-name" placeholder=" " required></div>
@@ -550,6 +499,27 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <h2>קיבלנו!</h2>
     <p>נחזור אליכם לשיחה ממש בקרוב.</p>
   </section>
+
+  <section class="panel" id="faq">
+    <span class="kicker">לפני שנרשמים</span>
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary><span>זו סדנת קריאייטיב או סדנת <bdi>AI</bdi>?</span></summary><p>שתיהן. עד הצהריים מפצחים רעיון ובונים ממנו סיפור. אחרי ההפסקה לומדים לכתוב פרומפטים לתמונה ולווידאו, ויוצרים סרטון ב-<bdi>AI</bdi> על הלפטופ שלכם.</p></details>
+      <details><summary><span>מעולם לא נגעתי ב-<bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. לא צריך ניסיון קודם או ידע טכני. מתחילים מההתחלה, ומתקדמים יחד עד הסרטון הראשון שלכם.</p></details>
+      <details><summary><span>ומה אם לא אבין את החומר?</span></summary><p>בשביל זה הקבוצה קטנה. עובדים שלב אחרי שלב, מתרגלים תוך כדי, ואנחנו עוברים ביניכם ועוזרים. אחרי הסדנה תקבלו גם סיכום כתוב של כל מה שלמדנו, לחזור עליו בקצב שלכם.</p></details>
+      <details><summary><span>ומה אם אני לא מספיק יצירתי/ת?</span></summary><p>יצירתיות היא לא רק כישרון, יש לה שיטה. בחלק הראשון תלמדו אילו שאלות לשאול ואיך להגיע מהן לרעיון. לא צריך להגיע עם רעיון מוכן.</p></details>
+      <details><summary><span>אני כבר עובד/ת עם <bdi>AI</bdi>. זה בשבילי?</span></summary><p>כן. תקבלו שיטה לפצח רעיונות ולכתוב פרומפטים מדויקים, כדי שהתוצאה תיראה מקצועית ולא כמו של כולם.</p></details>
+      <details><summary><span>אפשר ללמוד הכול ביוטיוב, לא?</span></summary><p>על איזה כפתור ללחוץ, בטח. כאן עובדים על הרעיון שלכם, עם ליווי בזמן אמת, ויוצאים עם סרטון ביד.</p></details>
+      <details><summary><span>הכלים משתנים כל הזמן. זה יישאר רלוונטי?</span></summary><p>כן. לומדים שיטה שתקפה לכל המנועים, אז גם כשיוצא כלי חדש תדעו איך לעבוד איתו.</p></details>
+      <details><summary><span>כמה עולה הסדנה?</span></summary><p>את המחיר תקבלו בשיחה איתנו, אחרי שנבדוק יחד שהסדנה מתאימה לכם. הוא כולל סרטון ראשון שתיצרו בעצמכם, שיטה לסרטונים הבאים, חוברת סיכום, קבוצת קהילה לשאלות אחרי הסדנה וארוחת צהריים.</p></details>
+      <details><summary><span>אפשר לשלם בתשלומים?</span></summary><p>כן, אפשר לפרוס באשראי למספר התשלומים שנוח לכם. את כל הפירוט תקבלו לפני שמאשרים את התשלום.</p></details>
+      <details><summary><span>מה מקבלים בסוף הסדנה?</span></summary><p>יוצאים עם סרטון ראשון שיצרתם בעצמכם, עם ידע איך לעבוד עם הכלים הכי חזקים בשוק ועם שיטה לסרטונים הבאים. אחרי הסדנה תקבלו גם סיכום כתוב של כל מה שלמדנו, ומקום בקבוצת קהילה של משתתפי הסדנה, לשאלות ולתמיכה.</p></details>
+      <details><summary><span>מה מביאים, ויש עלויות נוספות?</span></summary><p>לפטופ, מנוי ל-<bdi>Claude</bdi> או ל-<bdi>ChatGPT</bdi> ומנוי לאתר מנועים כמו קולבו או <bdi>Higgsfield</bdi>. המנויים לא כלולים במחיר, ותקבלו קודי הנחה לקולבו.</p></details>
+      <details><summary><span>אין לי מנוי לאף אתר. מה עושים?</span></summary><p>אל דאגה. לפני הסדנה נשלח לכם הסבר מסודר, מה לפתוח ואיך, צעד אחרי צעד. ומי שיצטרך עזרה, נעזור לו גם בכיתה.</p></details>
+      <details><summary><span>ומה אם אצטרך לבטל?</span></summary><p>אפשר לבטל עד 14 יום מהרכישה, ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪, הנמוך מביניהם. אפשר גם להעביר את המקום למישהו אחר.</p></details>
+    </div>
+  </section>
+
   <section class="panel" id="way">
     <span class="kicker">איך מגיעים</span>
     <h2>השחם 3, פתח תקווה</h2>
@@ -563,29 +533,11 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   </section>
   <footer class="foot">סדנה משותפת של איב הרוש וקסם מאור ליבשיץ<br><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></footer>
 </main>
-<div class="sheet" id="paysheet" hidden role="dialog" aria-modal="true" aria-labelledby="ps-t">
-  <div class="box">
-    <div class="grip"></div>
-    <h3 id="ps-t">כמעט שם 🎉</h3>
-    <p class="s-sub">רגע לפני התשלום (1,888 ₪, כולל מע״מ), מה שחשוב לדעת:</p>
-    <ul>
-      <li><b id="sheet-date">יום שני 4.1 · 9:30–15:00</b>, השחם 3, בניין&nbsp;<bdi>Y</bdi>, פתח תקווה (מתחם <bdi>Rooms</bdi>, בסר סיטי).</li>
-      <li><b>מגיעים עם לפטופ</b>, הקייטרינג עלינו.</li>
-      <li><b>אפשר לבטל עד 14 יום מהרכישה</b>, ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪ (הנמוך מביניהם). אפשר גם להעביר את המקום למישהו אחר.</li>
-    </ul>
-    <label class="agree" id="agree"><input type="checkbox" id="terms"><span>קראתי ואני מאשר/ת את <a href="/leave-contact/terms/" target="_blank" rel="noopener">תנאי ההשתתפות והביטול</a></span></label>
-    <a class="cta" id="gopay" href="#" aria-disabled="true">למעבר לתשלום</a>
-    <button type="button" class="later" id="later">לא עכשיו</button>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 {
   // ===== הגדרות =====
-  const REAL_PAY_URL = 'https://app.upay.co.il/API6/clientsecure/redirectpage.php?msg=VktsRi9TdlR6MjhTbUNCMXVBVnpuNTlkdTR4RnJXUS81SnpGaHBCem12MG9yOG9uUm1namVmZnJDMmN0VWs5MTJtbm9ZSndYd01hRElzS2lQRW5ZcE5nQnFSeEdvN0JDOWQxTDVkaUI5T3BzdmJocHpqcXIrM2xUTmkycEwxSDI0bG9wOGE5MzNjNk1rc3FLU2krYUFMekc4Q2NyL3picE9RYzRQM3FIblA1RU1kNzkvQWVueWV3a3VsL0VCNEZsdFl6dUl1a3VhanAxazIxTkZGNkFlSjUvKzQwQk9qcHFZdnFQc2pjK0YzQ3lRUkhQL1hUU3N0YkxTaE5weUhaOG04d04zTTc2WkxLV25aMzRLaitrOE5yZzJIcTZuTytDQWZPenlrWVAvVWY2dmd0Z2xSanp4S2EvdjgyZEtWWjQ0ZktZVjExNFRaKzRJcHoxeGNaVWNRPT0equal'; // הלינק של קסם (Upay, 1,888 ₪), 23.12  // לינק התשלום האמיתי (של קסם). ריק = הכפתור מוביל לטופס השיחה
-  const TEST_PAY_URL = 'https://mrng.to/IH06rfjCIg'; // בדיקה של שקל, רק עם ?paytest=1 בכתובת
-  const PAY_URL = new URLSearchParams(location.search).has('paytest') ? TEST_PAY_URL : REAL_PAY_URL; // בדיקת ₪1 רק עם ?paytest
+  // 29.12: איב, הדף הזה בלי מחיר ובלי תשלום. משאירים פרטים וחוזרים אליהם. ההרשמה והתשלום בדף נפרד: /leave-contact/join/
   const SEATS_TOTAL = 20;  // 28.12: איב, עד 20 משתתפים
   const SEATS_TAKEN = 8;    // מספר גיבוי. המספר החי מגיע מ-SEATS_URL (השרת קורא אותו מהגיליון כל דקה)
   const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
@@ -593,7 +545,6 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   // 28.12: כשכל 20 המקומות נתפסו: SOLD OUT על 4.1 ואפשרות לתאריך הבא.
   let NEXT_DATE = 'יום חמישי 14.1';     // 29.12: איב. ריק = עדיין לא נקבע, ואז מוצגת רשימת המתנה
   const NEXT_HOURS = '9:30–15:00';
-  const NEXT_PAY_URL = PAY_URL;  // 29.12: איב, אותו לינק תשלום. השיוך ל-14.1 נעשה ברשימות שלנו
   const FORCE_FULL = new URLSearchParams(location.search).has('soldout'); // תצוגה בלבד: ?soldout=1
   let FULL = false, NEXT_OPEN = false;
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
@@ -620,24 +571,19 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   };
   const goFull=()=>{
     if(FULL)return; FULL=true; document.body.classList.add('full');
-    NEXT_OPEN=!!(NEXT_DATE&&NEXT_PAY_URL);
+    NEXT_OPEN=!!NEXT_DATE;
     const dm=document.getElementById('date-main');
     dm.outerHTML='<s>4.1</s> <span class="soldout">SOLD OUT</span>';
-    if(NEXT_DATE){const n=document.createElement('p');n.className='next-date';if(NEXT_OPEN)document.getElementById('hours-main').hidden=true;n.innerHTML=(NEXT_OPEN?'אפשר כבר להירשם לתאריך הבא:<br>':'התאריך הבא: ')+NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';document.querySelector('.when').after(n)}
+    if(NEXT_DATE){const n=document.createElement('p');n.className='next-date';if(NEXT_OPEN)document.getElementById('hours-main').hidden=true;n.innerHTML='התאריך הבא: '+NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';document.querySelector('.when').after(n)}
     document.querySelector('#seats h2').textContent='4.1 · SOLD OUT';
     const nd=NEXT_DATE?' ('+NEXT_DATE+')':'';
     document.querySelector('.seat-cap').innerHTML=NEXT_OPEN
-      ?'<span class="r">כל המקומות ל-4.1 נתפסו</span> · ההרשמה פתוחה לתאריך הבא'+nd
+      ?'<span class="r">כל המקומות ל-4.1 נתפסו</span> · אפשר להשאיר פרטים לתאריך הבא'+nd
       :'<span class="r">כל המקומות ל-4.1 נתפסו</span> · אפשר להצטרף לרשימה לתאריך הבא'+nd;
-    const pl=document.querySelector('.price-left'); if(pl)pl.innerHTML='<span class="r">4.1 SOLD OUT</span>'+(NEXT_OPEN?' · ההרשמה עכשיו ל'+NEXT_DATE:'');
     if(NEXT_OPEN){
       const nn=NEXT_DATE.split(' ').pop();
       document.getElementById('date-tile').textContent=NEXT_DATE.replace(' '+nn,', '+nn)+'.27';
-      document.querySelectorAll('a[href="/leave-contact/terms/"]').forEach(a=>a.href='/leave-contact/terms/14-1/'); // תקנון נפרד ל-14.1
-      const tb=document.getElementById('terms'); if(tb.checked){tb.checked=false;tb.dispatchEvent(new Event('change'))}
-      if(!document.getElementById('paysheet').hidden)document.querySelector('#paysheet .s-sub').textContent='המקומות ל-4.1 נתפסו ממש עכשיו. ההרשמה היא ל'+NEXT_DATE+', ומאשרים שוב את התנאים:'; // התאריך התחלף: מאשרים מחדש
-      document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'לתאריך הבא':'לרכישת מקום ב'+NEXT_DATE);
-      const sd=document.getElementById('sheet-date'); if(sd)sd.innerHTML=NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';
+      document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'לתאריך הבא':'אני רוצה להצטרף ב-'+NEXT_DATE.split(' ').pop());
       return;
     }
     document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'לתאריך הבא':'לרשימה לתאריך הבא');
@@ -649,43 +595,20 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   };
   drawSeats(SEATS_TAKEN); if(FORCE_FULL)goFull();
   const loadSeats=()=>fetch(SEATS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-    if(!FULL&&d&&d.next&&+d.next.total>0&&+d.next.taken>=+d.next.total)NEXT_DATE=''; // גם 14.1 מלאה: לא מוכרים יותר
+    if(!FULL&&d&&d.next&&+d.next.total>0&&+d.next.taken>=+d.next.total)NEXT_DATE=''; // גם 14.1 מלאה: רשימת המתנה
     if(d&&Number.isFinite(+d.taken))drawSeats(Math.max(0,Math.min(SEATS_TOTAL,Math.round(+d.taken))));
   }).catch(()=>{});
   loadSeats();
 
   document.querySelectorAll('.reel').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.instagram.com/reel/'+b.dataset.id+'/embed/';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='רילס מאינסטגרם';b.replaceWith(f)}));
 
-  const toast=document.getElementById('toast');let tt;
-  const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,4500)};
-  const TERMS_VERSION='1.3';
-  const sheet=document.getElementById('paysheet'),terms=document.getElementById('terms'),agree=document.getElementById('agree'),gopay=document.getElementById('gopay');
-  let lastBtn=null;
-  const openSheet=btn=>{track('workshop_checkout_open');lastBtn=btn;if(!FULL)loadSeats();sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
-  const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow='';lastBtn&&lastBtn.focus({preventScroll:true})};
-  terms.addEventListener('change',()=>{gopay.setAttribute('aria-disabled',terms.checked?'false':'true');agree.classList.remove('need')});
-  const priceBox=document.getElementById('price');
+  // כל כפתורי ההצטרפות מובילים לטופס
   document.querySelectorAll('.join').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();track('workshop_join','',{place:spot(a)});
-    if(FULL&&!NEXT_OPEN){const f=document.getElementById('lead');f.scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(a.closest('#price')){openSheet(a);return}
-    priceBox.scrollIntoView({behavior:'smooth',block:'start'});
-    priceBox.classList.remove('flash');void priceBox.offsetWidth;priceBox.classList.add('flash');
+    const f=document.getElementById('lead'),t=f.hidden?document.getElementById('thanks'):f;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
   }));
-  document.getElementById('later').addEventListener('click',closeSheet);
-  sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
-  let checking=false;
-  gopay.addEventListener('click',async e=>{
-    e.preventDefault();if(checking)return;
-    if(!terms.checked){agree.classList.remove('need');void agree.offsetWidth;agree.classList.add('need');return}
-    if(!FULL){checking=true;await Promise.race([loadSeats(),new Promise(r=>setTimeout(r,2500))]);checking=false;if(FULL){if(!NEXT_OPEN){closeSheet();document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'})}return}} // המקום האחרון נתפס בזמן שהחלון היה פתוח
-    try{localStorage.setItem('kesem_terms',JSON.stringify({v:TERMS_VERSION+(NEXT_OPEN?' (תקנון 14.1)':''),t:new Date().toISOString(),d:NEXT_OPEN?'14.1':'4.1'}))}catch(_){}
-    if(NEXT_OPEN||PAY_URL){track('workshop_to_payment','InitiateCheckout',{date:NEXT_OPEN?'14.1':'4.1'});checking=true;await new Promise(r=>setTimeout(r,250));checking=false} // רבע שנייה כדי שהמדידה תישלח
-    if(NEXT_OPEN){location.href=NEXT_PAY_URL;return}
-    if(PAY_URL){location.href=PAY_URL;return}
-    closeSheet();say('ההרשמה נפתחת ממש בקרוב. בינתיים השאירו פרטים ונחזור אליכם.');document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'});
-  });
 
   const form=document.getElementById('lead'),err=document.getElementById('err');
   const val=id=>document.getElementById(id).value.trim();

@@ -493,7 +493,8 @@ body.rv-on{overflow:hidden}
 .st-v figcaption{margin-top:14px;font-weight:700;font-size:20px;color:var(--ink)}
 .st-car{position:relative;min-width:0}
 /* 16.12: two student videos (Adi + Renana) side by side above the messages */
-.st{max-width:860px;grid-template-columns:minmax(0,1fr)}
+.st{max-width:1100px;grid-template-columns:minmax(0,1fr)}
+.st-car{width:100%;max-width:860px;margin-inline:auto}
 .st-vs{display:flex;justify-content:center;gap:clamp(14px,3vw,36px)}
 .st-vs .st-v{flex:0 1 300px;min-width:0;max-width:300px;margin:0}
 @media (max-width:560px){.st-vs .st-v figcaption{font-size:16px;margin-top:10px}.st-v video{border-radius:16px}}
@@ -514,6 +515,9 @@ body.rv-on{overflow:hidden}
 .st-zoom img{display:block;max-width:min(100%,520px);max-height:100%;width:auto;height:auto;border-radius:18px}
 .st-zoom button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media (max-width:560px){.st-shot,.st-shot img{border-radius:16px}.st-vs{gap:10px}}
+/* 29.12 Sapir: four cards in ONE row, videos and screenshots at the same size (Eve 29.12). On a computer all four fit; on a phone the row scrolls sideways and the next card peeks in */
+@media (max-width:760px){.st-vs{justify-content:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;margin-inline:-16px;padding:4px 16px 8px}.st-vs::-webkit-scrollbar{display:none}.st-vs .st-v{flex:0 0 40vw;max-width:none;scroll-snap-align:start}.st-vs:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}}
+@media (min-width:561px) and (max-width:760px){.st-vs .st-v{flex-basis:28vw}}
 .st-msgs:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
 .st-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
 .st-nav .opt{min-height:44px;padding:0 18px;font-size:15px}
@@ -778,7 +782,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <h2 class="h2-s">מה התלמידים <span class="lit">מספרים?</span></h2>
   </div>
   <div class="st">
-    <div class="st-vs">
+    <div class="st-vs" tabindex="0" role="region" aria-label="המלצות של תלמידות, אפשר לגלול לצדדים">
       <figure class="st-v">
         <video src="../ai-preview/clips/adi-testimonial.mp4" poster="../ai-preview/clips/adi-testimonial.jpg" controls playsinline preload="none" data-tap></video>
         <figcaption>עדי מספרת</figcaption>
@@ -792,6 +796,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <figure class="st-v">
         <button type="button" class="st-shot" id="stShot" aria-label="להגדיל את ההודעות של לידר"><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt="צילום מסך של הודעות וואטסאפ מלידר כהן, תלמידה בקורס ה-AI: תקשיבי אהובה. זה קרה. יש סרטון ראשון. את אלופה ופתחת לי דלת לעולם. תודה ענקית!!!! זה היה שווה כל שקל. כל טיפת מאמץ בדרך ובעשייה ובשבירת השיניים בפעם הראשונה. למדתי המון וזהו פרצתי מחסום. לא רק בסרטונים גם ב-AI בכללי. ועוד ב״חופשת לידה״. תודה תודה תודה!!!"></button>
         <figcaption>לידר מספרת</figcaption>
+      </figure>
+      <!-- 29.12 Sapir: her real WhatsApp screen, exactly as it is, with her name, published with her permission (Eve 29.12). Only the phone status bar, Eve's two replies and the typing bar are cropped -->
+      <figure class="st-v">
+        <button type="button" class="st-shot" aria-label="להגדיל את ההודעה של ספיר"><img src="../ai-preview/clips/student-msg-6.webp" width="800" height="1329" loading="lazy" decoding="async" alt="צילום מסך של הודעת וואטסאפ מספיר, תלמידה בקורס ה-AI: היי! רציתי לשתף אותך שהעלתי אתמול ריל והוא התפוצץ ברמות שלא תיארתי לעצמי. בזמנו כמה חברים שאלו אותי למה רכשתי את הקורס שלך ולמה זה קשור לעסק שלי? וזאת אחת ההחלטות הטובות!!!! אני גם ממש נהנת מהמשחק עם הAI והתוצאות. וגם מגיעות אליי עוד לקוחות לעסק (מלווה התפתחותית). אז ממש ממש תודה לך. זה הסרטון"></button>
+        <figcaption>ספיר מספרת</figcaption>
       </figure>
     </div>
     <div class="st-car">
@@ -807,13 +816,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
   </div>
 </section>
-<div class="st-zoom" id="stZoom" role="dialog" aria-modal="true" aria-label="ההודעות של לידר בגדול" hidden><button type="button" aria-label="סגירה">×</button><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt=""></div>
+<div class="st-zoom" id="stZoom" role="dialog" aria-modal="true" aria-label="צילום המסך בגדול" hidden><button type="button" aria-label="סגירה">×</button><img src="../ai-preview/clips/student-msg-5.webp" width="800" height="1342" loading="lazy" decoding="async" alt=""></div>
 <script>
-/* 24.12 Lidar's screenshot: tap to see it big, tap anywhere or Escape to close */
+/* 24.12 Lidar's screenshot (29.12: and Sapir's): tap to see it big, tap anywhere or Escape to close */
 (function(){
-  var b=document.getElementById('stShot'), z=document.getElementById('stZoom'); if(!b||!z) return;
-  function shut(){ if(z.hidden) return; z.hidden=true; document.documentElement.style.overflow=''; b.focus({preventScroll:true}); }
-  b.addEventListener('click',function(){ z.hidden=false; document.documentElement.style.overflow='hidden'; z.querySelector('button').focus({preventScroll:true}); });
+  var bs=[].slice.call(document.querySelectorAll('.st-shot')), z=document.getElementById('stZoom'), b=null; if(!bs.length||!z) return;
+  var big=z.querySelector('img');
+  function shut(){ if(z.hidden) return; z.hidden=true; document.documentElement.style.overflow=''; if(b) b.focus({preventScroll:true}); }
+  bs.forEach(function(s){ s.addEventListener('click',function(){ b=s; var im=s.querySelector('img'); big.src=im.src; big.width=im.getAttribute('width'); big.height=im.getAttribute('height'); big.alt=im.alt; z.hidden=false; document.documentElement.style.overflow='hidden'; z.querySelector('button').focus({preventScroll:true}); }); });
   z.addEventListener('click',shut);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') shut(); });
 })();

@@ -64,6 +64,24 @@ body.no-seats .dots,body.no-seats .seat-cap,body.no-seats .price-left{display:no
 /* 28.12: איב, בלי כיסאות ובלי מספר מקומות, גם כשהסדנה מלאה. ב-SOLD OUT מוצגים רק הטקסטים */
 body:not(.full) #seats{display:none}
 body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
+/* 29.12: "מכירים את הרגע הזה?", פיד של פוסטים זהים מאחורי הכותרת */
+.moment{position:relative;overflow:hidden;padding-top:170px}
+.feed{position:absolute;top:0;left:0;right:0;height:236px;overflow:hidden}
+.feed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,0),rgba(10,13,18,.25) 45%,#0A0D12 86%)}
+.feed div{height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='168'%3E%3Crect x='4.5' y='4.5' width='135' height='159' rx='11' fill='%23151C26' stroke='%23313C4B'/%3E%3Ccircle cx='124' cy='20' r='8' fill='%2346546A'/%3E%3Crect x='72' y='17' width='40' height='6' rx='3' fill='%2346546A'/%3E%3Crect x='5' y='34' width='134' height='84' fill='%23253041'/%3E%3Crect x='30' y='56' width='84' height='10' rx='5' fill='%238493A8'/%3E%3Crect x='42' y='72' width='60' height='10' rx='5' fill='%238493A8'/%3E%3Crect x='54' y='92' width='36' height='8' rx='4' fill='%235B6A80'/%3E%3Cpath d='M124 136c-7-5-8-8-8-10a4 4 0 0 1 8-1a4 4 0 0 1 8 1c0 2-1 5-8 10z' fill='none' stroke='%235B6A80' stroke-width='1.6'/%3E%3Ccircle cx='104' cy='129' r='5.5' fill='none' stroke='%235B6A80' stroke-width='1.6'/%3E%3Crect x='34' y='143' width='98' height='5' rx='2.5' fill='%233D4A5D'/%3E%3Crect x='62' y='152' width='70' height='5' rx='2.5' fill='%233D4A5D'/%3E%3C/svg%3E") 50% 0/144px 168px repeat;animation:feed 14s linear infinite}
+@keyframes feed{to{transform:translateY(-168px)}}
+@media(prefers-reduced-motion:reduce){.feed div{animation:none}}
+.moment>*:not(.feed){position:relative}
+.moment h2{font-size:clamp(28px,8vw,38px);line-height:1.1;margin-bottom:16px}
+.moment .say{color:var(--ink);font:500 17.5px/1.55 var(--f);margin-bottom:10px}
+.moment .say b{font-weight:800;color:var(--lime)}
+.moment .mean{margin:22px 0 8px;font:800 19px var(--f);color:var(--ink)}
+.moment ul{list-style:none;margin:0;padding:2px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:1px solid rgba(255,59,74,.6);text-align:right}
+.moment li{position:relative;padding:12px 20px 12px 0;font:500 16px/1.5 var(--f);color:var(--soft)}
+.moment li+li{border-top:1px solid var(--line)}
+.moment li::before{content:"";position:absolute;right:0;top:20px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.moment .turn{margin:20px 0 0;padding:16px 14px;border-radius:16px;background:rgba(200,255,62,.08);border:1px solid rgba(200,255,62,.35);font:700 18px/1.45 var(--f);color:var(--ink)}
+.moment .turn b{display:block;margin-top:4px;color:var(--lime);font-weight:800}
 /* info grid */
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .info div{padding:14px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:1px solid rgba(200,255,62,.5)}
@@ -308,6 +326,23 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <p class="when">יום שני <b id="date-main">4.1</b><span id="hours-main"> · <bdi dir="ltr">9:30–15:00</bdi></span></p>
     <p class="facts-line">פתח תקווה, כמה דקות הליכה מתחנת רכבת קלה<br>קבוצה אינטימית ויחס אישי</p>
     <p class="promise">מפסיקים להישמע כמו כולם,<br>עד סוף היום יוצאים עם <b>רעיון מטורף וסרטון ראשון מוכן</b>.<br>ועם שיטה לפצח גם את הרעיונות הבאים.</p>
+    <a class="cta join" href="#">אני רוצה להצטרף לסדנה</a>
+  </section>
+
+  <section class="panel moment" id="moment">
+    <div class="feed" aria-hidden="true"><div></div></div>
+    <h2>מכירים את הרגע הזה?</h2>
+    <p class="say">אתם יושבים לפצח קריאייטיב, ואין לכם מושג מאיפה להתחיל.</p>
+    <p class="say">פותחים את הפיד בשביל השראה, גוללים, וכל התוכן נראה לכם <b>בדיוק אותו דבר</b>.</p>
+    <p class="say">ככה זה כשכולם כותבים עם אותם כלים.</p>
+    <p class="mean">ובינתיים:</p>
+    <ul>
+      <li>התוכן שהשקעתם בו שעות לא מתרומם.</li>
+      <li>הקמפיין תקוע. שלכם, או של לקוח שמחכה לרעיון.</li>
+      <li>אתם רוצים להרוויח מזה כסף, וזה עוד לא קורה.</li>
+      <li>אתם מנסים להתקדם בתחום ה-<bdi>AI</bdi>, ולא מצליחים לבלוט.</li>
+    </ul>
+    <p class="turn">הכלים כבר אצל כולם.<br>מה שיבדיל אתכם זה הרעיון.<b>בואו נלמד לפצח קריאייטיב <span style="white-space:nowrap">כמו שצריך.</span></b></p>
     <a class="cta join" href="#">אני רוצה להצטרף לסדנה</a>
   </section>
 

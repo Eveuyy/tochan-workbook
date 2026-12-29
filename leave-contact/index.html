@@ -74,6 +74,17 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .how div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .how b{font:800 18px/1.3 var(--f)}
 .how span{font-size:15.5px;color:var(--soft)}
+/* directions */
+.way-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin:18px auto 0}
+.way-btns .cta{margin:0;min-height:52px;font-size:16.5px;padding:0 8px}
+.way-btns .cta::after{content:none}
+.ways{display:grid;gap:10px;margin-top:14px}
+.ways>div{padding:16px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.ways b{display:block;font:800 18px/1.3 var(--f)}
+.ways p{margin:4px auto 0;max-width:32em;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.ways small{display:block;margin-top:8px;font:500 13.5px/1.5 var(--f);color:var(--muted)}
+.lines{margin:7px 0 0;padding:0;list-style:none;text-align:center}
+.lines li{display:inline-block;box-sizing:border-box;width:48px;margin:3px;padding:3px 0;border-radius:9px;border:1px solid rgba(200,255,62,.45);font:700 15px/1.5 var(--f);color:var(--ink);text-align:center}
 /* syllabus */
 .meta{color:var(--muted);margin:-4px 0 6px}
 .part{margin-top:22px;padding:22px 14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
@@ -295,7 +306,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <p class="half">חצי יום קריאייטיב, חצי יום <bdi>AI</bdi> על הלפטופ.</p>
     <p class="hours"><b>יום אחד</b> של תוכן פרונטלי מקצועי</p>
     <p class="when">יום שני <b id="date-main">4.1</b><span id="hours-main"> · <bdi dir="ltr">9:30–15:00</bdi></span></p>
-    <p class="facts-line">פתח תקווה, ממש מעל תחנת רכבת קלה<br>קבוצה אינטימית ויחס אישי</p>
+    <p class="facts-line">פתח תקווה, כמה דקות הליכה מתחנת רכבת קלה<br>קבוצה אינטימית ויחס אישי</p>
     <p class="promise">מפסיקים להישמע כמו כולם,<br>עד סוף היום יוצאים עם <b>רעיון מטורף וסרטון ראשון מוכן</b>.<br>ועם היכולת לפצח כל קריאייטיב עתידי.</p>
     <a class="cta join" href="#">אני רוצה להצטרף לסדנה</a>
   </section>
@@ -314,7 +325,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <div class="info">
       <div><small>מתי</small><b id="date-tile">יום שני, 4.1.27</b></div>
       <div><small>שעות</small><b><bdi dir="ltr">9:30–15:00</bdi></b><span>ייתכן שהיום יתארך עד 16:00, לפי קצב הלימוד.</span></div>
-      <div><small>איפה</small><b>פתח תקווה</b><span><a href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A9%D7%97%D7%9D%203%2C%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener" style="color:var(--lime)">השחם 3, בניין&nbsp;<bdi>Y</bdi></a><br>מתחם <bdi>Rooms</bdi>, בסר סיטי, עם תחנת רכבת קלה ממש מתחת למקום.</span></div>
+      <div><small>איפה</small><b>פתח תקווה</b><span><a href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A9%D7%97%D7%9D%203%2C%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener" style="color:var(--lime)">השחם 3, בניין&nbsp;<bdi>Y</bdi></a><br>מתחם <bdi>Rooms</bdi>, בסר סיטי, כמה דקות הליכה מתחנת רכבת קלה.</span></div>
       <div><small>אוכל</small><b>ארוחת צהריים</b><span>קייטרינג חלבי ומושקע, עלינו.</span></div>
     </div>
   </section>
@@ -498,6 +509,17 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <div class="big">🧠</div>
     <h2>קיבלנו!</h2>
     <p>נחזור אליכם לשיחה ממש בקרוב.</p>
+  </section>
+  <section class="panel" id="way">
+    <span class="kicker">איך מגיעים</span>
+    <h2>השחם 3, פתח תקווה</h2>
+    <p>בניין&nbsp;<bdi>Y</bdi>, מתחם <bdi>Rooms</bdi>, בסר סיטי<br>הכניסה לבניין מקומת המסחר, ליד מקדונלד׳ס</p>
+    <div class="way-btns"><a class="cta" href="https://waze.com/ul?ll=32.09065%2C34.86012&amp;navigate=yes" target="_blank" rel="noopener"><span>ניווט ב-<bdi>Waze</bdi></span></a><a class="cta ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%A8%D7%95%D7%9E%D7%A1%20%D7%91%D7%A1%D7%A8%20%D7%A1%D7%99%D7%98%D7%99%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener"><bdi>Google Maps</bdi></a></div>
+    <div class="ways">
+      <div><b>🚈 ברכבת הקלה</b><p>הקו האדום (<bdi>R1</bdi>), תחנת <b style="display:inline;font-size:inherit;color:var(--ink)">שחם</b>. משם כ-4&nbsp;דקות&nbsp;הליכה.</p><small>קו <bdi>R3</bdi> לא עוצר בתחנה הזאת.</small></div>
+      <div><b>🚌 באוטובוס</b><p>תחנת "ת. רק״ל שחם" בדרך ז׳בוטינסקי, ליד המתחם.</p><ul class="lines" aria-label="קווי אוטובוס"><li>1</li><li>5</li><li>20</li><li>37</li><li>47</li><li>48</li><li>49</li><li>50</li><li>51</li><li>66</li><li>82</li><li>92</li><li>164</li></ul><small>כדאי לבדוק את השעות באפליקציה לפני שיוצאים.</small></div>
+      <div><b>🚗 ברכב</b><p>חניון בסר סיטי, חניון ציבורי בתשלום. מכל כניסה לחניון עולים לקומת המסחר והולכים לבניין&nbsp;<bdi>Y</bdi>, ליד מקדונלד׳ס.</p><small>יש באזור עוד חניונים ציבוריים בתשלום.</small></div>
+    </div>
   </section>
   <footer class="foot">סדנה משותפת של איב הרוש וקסם מאור ליבשיץ<br><a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></footer>
 </main>

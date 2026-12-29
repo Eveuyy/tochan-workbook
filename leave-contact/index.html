@@ -308,20 +308,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 @media(max-width:360px){.ig{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<!-- 29.12: מדידה. אותו פיקסל ואותו Clarity כמו בשאר הדפים. בלי שם, טלפון או מייל, ובלי Purchase -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('set','autoConfig','false','2014675365814954'); // בלי איסוף אוטומטי מהדף
-fbq('init','2014675365814954');
-fbq('track','PageView');
-</script>
+<!-- 29.12: מדידה. אותו פיקסל ואותו Clarity כמו בשאר הדפים. הפיקסל נשלח כתמונה בלי הספרייה של מטא, כי יש בדף טופס: כך יוצא רק מה שכתוב ב-track, בלי שם, טלפון או מייל, ובלי Purchase -->
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2014675365814954&ev=PageView&noscript=1"></noscript>
 <script>
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9b8e3iupu");
@@ -613,7 +600,13 @@ fbq('track','PageView');
   // ==================
 
   // מדידה: רק שם הפעולה והמקום בדף. אם כלי המדידה חסומים, הדף עובד כרגיל
-  const track=(name,fb,data)=>{try{window.fbq&&fbq(fb?'track':'trackCustom',fb||name,{content_name:'workshop',...data})}catch(_){} try{window.clarity&&clarity('event',data&&data.place?name+'_'+data.place:name)}catch(_){}};
+  const pixel=(ev,data)=>{const u=new URL('https://www.facebook.com/tr/'),p=u.searchParams,ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1],fc=new URLSearchParams(location.search).get('fbclid');
+    p.set('id','2014675365814954');p.set('ev',ev);p.set('dl',location.href);p.set('rl',document.referrer);p.set('ts',Date.now());p.set('noscript','1');
+    for(const k in data||{})p.set('cd['+k+']',data[k]);
+    if(ck('_fbp'))p.set('fbp',ck('_fbp'));if(fc||ck('_fbc'))p.set('fbc',fc?'fb.1.'+Date.now()+'.'+fc:ck('_fbc'));
+    fetch(u,{mode:'no-cors',credentials:'include',keepalive:true}).catch(()=>{})};
+  const track=(name,fb,data)=>{try{pixel(fb||name,{content_name:'workshop',...data})}catch(_){} try{window.clarity&&clarity('event',data&&data.place?name+'_'+data.place:name)}catch(_){}};
+  try{pixel('PageView')}catch(_){}
   const spot=a=>a.closest('.bar-top')?'topbar':a.closest('.hero')?'hero':(a.closest('section')||{}).id||(a.closest('section')?.querySelector('.reel,iframe')?'reels':'other');
 
   if(!SHOW_SEATS)document.body.classList.add('no-seats');
@@ -711,7 +704,7 @@ fbq('track','PageView');
   });
   if(new URLSearchParams(location.search).has('mtest')){ // בדיקה: ?mtest מציג בתחתית הדף מה נשלח לכלי המדידה
     const p=document.createElement('pre');p.id='mtest';p.dir='ltr';p.style='white-space:pre-wrap;word-break:break-all;text-align:left;font:12px/1.5 monospace;padding:16px';document.body.append(p);
-    setInterval(()=>{p.textContent=['fb '+!!(window.fbq&&fbq.callMethod),'clarity '+!!(window.clarity&&clarity.v)].concat(performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/facebook|clarity/.test(n)).map(n=>{const u=new URL(n);return u.host+u.pathname+' '+[...u.searchParams].filter(([k])=>/^(ev|cd\[|ud|dl)/.test(k)).map(x=>x.join('=')).join(' ')})).join('\n')},1000);
+    setInterval(()=>{p.textContent=['clarity '+!!(window.clarity&&clarity.v)].concat(performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/facebook|clarity/.test(n)).map(n=>{const u=new URL(n);return u.host+u.pathname+' '+[...u.searchParams].filter(([k])=>/^(ev|cd\[|ud|dl)/.test(k)).map(x=>x.join('=')).join(' ')})).join('\n')},1000);
   }
   form.addEventListener('input',e=>{const w=e.target.closest('.f,.consent');if(w)w.classList.remove('bad')});
 }

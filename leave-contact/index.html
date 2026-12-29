@@ -308,6 +308,24 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 @media(max-width:360px){.ig{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<!-- 29.12: מדידה. אותו פיקסל ואותו Clarity כמו בשאר הדפים. בלי שם, טלפון או מייל, ובלי Purchase -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig','false','2014675365814954'); // בלי איסוף אוטומטי מהדף
+fbq('init','2014675365814954');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2014675365814954&ev=PageView&noscript=1"></noscript>
+<script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9b8e3iupu");
+</script>
 </head>
 <body>
 <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b><a class="pill join" href="#">להצטרפות</a></nav>
@@ -524,7 +542,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     </div>
   </section>
 
-  <form class="panel" id="lead" novalidate>
+  <form class="panel" id="lead" novalidate data-clarity-mask="true">
     <h2>מתלבטים? בואו נדבר</h2>
     <p class="hint">יש שאלה לגבי התאמה, כלים או רמת ניסיון? השאירו פרטים ונחזור אליכם לשיחה קצרה.</p>
     <div class="grid">
@@ -594,6 +612,10 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
   // ==================
 
+  // מדידה: רק שם הפעולה והמקום בדף. אם כלי המדידה חסומים, הדף עובד כרגיל
+  const track=(name,fb,data)=>{try{window.fbq&&fbq(fb?'track':'trackCustom',fb||name,{content_name:'workshop',...data})}catch(_){} try{window.clarity&&clarity('event',data&&data.place?name+'_'+data.place:name)}catch(_){}};
+  const spot=a=>a.closest('.bar-top')?'topbar':a.closest('.hero')?'hero':(a.closest('section')||{}).id||(a.closest('section')?.querySelector('.reel,iframe')?'reels':'other');
+
   if(!SHOW_SEATS)document.body.classList.add('no-seats');
   const drawSeats=taken=>{
     const left=Math.max(0,SEATS_TOTAL-taken);
@@ -646,12 +668,12 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const TERMS_VERSION='1.3';
   const sheet=document.getElementById('paysheet'),terms=document.getElementById('terms'),agree=document.getElementById('agree'),gopay=document.getElementById('gopay');
   let lastBtn=null;
-  const openSheet=btn=>{lastBtn=btn;if(!FULL)loadSeats();sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
+  const openSheet=btn=>{track('workshop_checkout_open');lastBtn=btn;if(!FULL)loadSeats();sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
   const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow='';lastBtn&&lastBtn.focus({preventScroll:true})};
   terms.addEventListener('change',()=>{gopay.setAttribute('aria-disabled',terms.checked?'false':'true');agree.classList.remove('need')});
   const priceBox=document.getElementById('price');
   document.querySelectorAll('.join').forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault();
+    e.preventDefault();track('workshop_join','',{place:spot(a)});
     if(FULL&&!NEXT_OPEN){const f=document.getElementById('lead');f.scrollIntoView({behavior:'smooth',block:'start'});return}
     if(a.closest('#price')){openSheet(a);return}
     priceBox.scrollIntoView({behavior:'smooth',block:'start'});
@@ -666,6 +688,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     if(!terms.checked){agree.classList.remove('need');void agree.offsetWidth;agree.classList.add('need');return}
     if(!FULL){checking=true;await Promise.race([loadSeats(),new Promise(r=>setTimeout(r,2500))]);checking=false;if(FULL){if(!NEXT_OPEN){closeSheet();document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'})}return}} // המקום האחרון נתפס בזמן שהחלון היה פתוח
     try{localStorage.setItem('kesem_terms',JSON.stringify({v:TERMS_VERSION+(NEXT_OPEN?' (תקנון 14.1)':''),t:new Date().toISOString(),d:NEXT_OPEN?'14.1':'4.1'}))}catch(_){}
+    if(NEXT_OPEN||PAY_URL){track('workshop_to_payment','InitiateCheckout',{date:NEXT_OPEN?'14.1':'4.1'});checking=true;await new Promise(r=>setTimeout(r,250));checking=false} // רבע שנייה כדי שהמדידה תישלח
     if(NEXT_OPEN){location.href=NEXT_PAY_URL;return}
     if(PAY_URL){location.href=PAY_URL;return}
     closeSheet();say('ההרשמה נפתחת ממש בקרוב. בינתיים השאירו פרטים ונחזור אליכם.');document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'});
@@ -682,9 +705,14 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     err.textContent='';
     const data={type:FULL&&!NEXT_OPEN?(NEXT_DATE?'רשימה לתאריך הבא '+NEXT_DATE:'רשימת המתנה'):'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString(),'תאריך שהוצג בדף':NEXT_OPEN?'14.1':FULL?'4.1 מלאה':'4.1'};
     if(SEND_URL.startsWith('https://'))fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/',gender:'',answers:data})}).catch(()=>{});
+    track('workshop_lead_form','Lead');
     form.reset();form.hidden=true;
     const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});
   });
+  if(new URLSearchParams(location.search).has('mtest')){ // בדיקה: ?mtest מציג בתחתית הדף מה נשלח לכלי המדידה
+    const p=document.createElement('pre');p.id='mtest';p.dir='ltr';p.style='white-space:pre-wrap;word-break:break-all;text-align:left;font:12px/1.5 monospace;padding:16px';document.body.append(p);
+    setInterval(()=>{p.textContent=['fb '+!!(window.fbq&&fbq.callMethod),'clarity '+!!(window.clarity&&clarity.v)].concat(performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/facebook|clarity/.test(n)).map(n=>{const u=new URL(n);return u.host+u.pathname+' '+[...u.searchParams].filter(([k])=>/^(ev|cd\[|ud|dl)/.test(k)).map(x=>x.join('=')).join(' ')})).join('\n')},1000);
+  }
   form.addEventListener('input',e=>{const w=e.target.closest('.f,.consent');if(w)w.classList.remove('bad')});
 }
   /* העיגול של "עם מה יוצאים": לחיצה עוצרת ומציגה הסבר באמצע, ולחיצה נוספת ממשיכה */

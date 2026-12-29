@@ -140,7 +140,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 <main>
   <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
   <section class="welcome">
-    <h1>מתכוננים ל-4.1 🧠</h1>
+    <h1>מתכוננים ל-<span class="wd">4.1</span> 🧠</h1>
     <p>לפני שנפגשים, נשמח שתקדישו כמה דקות לשאלון הזה. הוא לא מבחן, ואין בו תשובות נכונות.</p>
     <p>המטרה שלו היא שתגיעו כבר עם מחשבה על מה הייתם רוצים להעביר בתוכן שלכם, כדי שכשנתחיל לפתח יחד רעיונות, לא תצטרכו להתחיל מאפס. את עבודת העומק נעשה ביחד בסדנה. וכדי שנוכל להכיר אתכם קצת טוב יותר לפני שניפגש.</p>
   </section>
@@ -183,7 +183,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   <section class="thanks" id="thanks" hidden>
     <div class="big">🧠</div>
     <h2>תודה, קיבלנו!</h2>
-    <p>נתראה ב-4.1.</p>
+    <p>נתראה ב-<span class="wd">4.1</span>.</p>
     <div class="practice" style="text-align:right;max-width:30em;margin:18px auto 0"><b>מה להביא</b><span>💻 מחשב נייד<br>מומלץ: מנוי ל-Claude או ל-ChatGPT, ולאתר מנועים כמו כולבו AI או Higgsfield</span></div>
   </section>
 </main>
@@ -191,6 +191,9 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 {
   // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" (לשונית "אחר", page=/leave-contact/prep/) דרך הוובהוק הקיים
   const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
+  // שאלון לנרשמי 14.1: prep/?d=14.1
+  const WDATE=new URLSearchParams(location.search).get('d')==='14.1'?'14.1':'4.1';
+  document.querySelectorAll('.wd').forEach(e=>e.textContent=WDATE);
   const form=document.getElementById('lead'),err=document.getElementById('err');
   const val=id=>document.getElementById(id).value.trim();
   const picked=n=>form.querySelector('input[name='+n+']:checked');
@@ -205,7 +208,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     const bad=c.filter(x=>x[1]);
     if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
     err.textContent='';
-    const data={first:val('first'),last:val('last'),phone:val('phone'),ig:val('ig'),field:val('field'),ai:picked('ai').value,posting:picked('posting').value,market:picked('market').value,message:val('message'),hard:val('who'),best:val('stuck'),idea:val('idea'),wish_video:val('o2'),worth_it:val('o3')};
+    const data={first:val('first'),last:val('last'),phone:val('phone'),ig:val('ig'),field:val('field'),ai:picked('ai').value,posting:picked('posting').value,market:picked('market').value,message:val('message'),hard:val('who'),best:val('stuck'),idea:val('idea'),wish_video:val('o2'),worth_it:val('o3'),'תאריך הסדנה':WDATE};
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/prep/',gender:'',answers:Object.assign({type:'שאלון הכנה'},data)})}).catch(()=>{})}
     form.reset();
     form.hidden=true;const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'start'});

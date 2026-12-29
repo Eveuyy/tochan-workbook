@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>בינה אנושית בעולם טכנולוגי · סדנה פרונטלית 4.1</title>
-<meta name="description" content="סדנה פרונטלית מעשית ואינטימית של איב הרוש וקסם מאור ליבשיץ: פיצוח קריאייטיבים ויצירת סרטונים ב-AI. יום שני 4.1, 9:30–15:00, קבוצה אינטימית, מגיעים עם לפטופ.">
+<title>בינה אנושית בעולם טכנולוגי · סדנה פרונטלית</title>
+<meta name="description" content="סדנה פרונטלית מעשית ואינטימית של איב הרוש וקסם מאור ליבשיץ: פיצוח קריאייטיבים ויצירת סרטונים ב-AI. 9:30–15:00 בפתח תקווה, קבוצה אינטימית, מגיעים עם לפטופ.">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--f:Heebo,system-ui,sans-serif;--bg:#0A0D12;--card:#10151C;--line:#222A35;--ink:#E9EDF2;--soft:#C5CCD5;--muted:#838990;--lime:#C8FF3E;--red:#FF3B4A}
@@ -144,7 +144,7 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .sheet li::before{content:"";position:absolute;right:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
 .sheet li b{color:var(--ink);font-weight:700}
 .agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);text-align:right;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#C8FF3E}
+.agree input{width:22px;height:22px;min-height:0;padding:0;border-radius:5px;margin:1px 0 0;flex:none;accent-color:#C8FF3E}
 .agree a{color:var(--lime)}
 .agree.need{border-color:var(--red);animation:nudge .35s}
 @keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -294,7 +294,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     </div>
     <p class="half">חצי יום קריאייטיב, חצי יום <bdi>AI</bdi> על הלפטופ.</p>
     <p class="hours"><b>יום אחד</b> של תוכן פרונטלי מקצועי</p>
-    <p class="when">יום שני <b id="date-main">4.1</b> · <bdi dir="ltr">9:30–15:00</bdi></p>
+    <p class="when">יום שני <b id="date-main">4.1</b><span id="hours-main"> · <bdi dir="ltr">9:30–15:00</bdi></span></p>
     <p class="facts-line">פתח תקווה, ממש מעל תחנת רכבת קלה<br>קבוצה אינטימית ויחס אישי</p>
     <p class="promise">מפסיקים להישמע כמו כולם,<br>עד סוף היום יוצאים עם <b>רעיון מטורף וסרטון ראשון מוכן</b>.<br>ועם היכולת לפצח כל קריאייטיב עתידי.</p>
     <a class="cta join" href="#">אני רוצה להצטרף לסדנה</a>
@@ -312,7 +312,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     <h2>זו לא הרצאה.<br>זה יום עבודה.</h2>
     <p>סדנה פרונטלית ואינטימית, עם עבודה מעשית וליווי בזמן אמת. מגיעים עם לפטופ, מתרגלים על העסק או על התוכן שלכם, ויוצאים עם שיטה שאפשר לחזור עליה לבד, בכל סרטון.</p>
     <div class="info">
-      <div><small>מתי</small><b>יום שני, 4.1.27</b></div>
+      <div><small>מתי</small><b id="date-tile">יום שני, 4.1.27</b></div>
       <div><small>שעות</small><b><bdi dir="ltr">9:30–15:00</bdi></b><span>ייתכן שהיום יתארך עד 16:00, לפי קצב הלימוד.</span></div>
       <div><small>איפה</small><b>פתח תקווה</b><span>במתחם <bdi>Rooms</bdi>, עם תחנת רכבת קלה ממש מתחת למקום. הכתובת המלאה נשלחת לנרשמים 3 ימים לפני.</span></div>
       <div><small>אוכל</small><b>ארוחת צהריים</b><span>קייטרינג חלבי ומושקע, עלינו.</span></div>
@@ -529,9 +529,9 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
   const SHOW_SEATS = false; // 23.12: מוסתר בינתיים (כיסאות ו"נותרו X"). true מחזיר
   // 28.12: כשכל 20 המקומות נתפסו: SOLD OUT על 4.1 ואפשרות לתאריך הבא.
-  const NEXT_DATE = 'יום חמישי 14.1';     // 29.12: איב. ריק = עדיין לא נקבע, ואז מוצגת רשימת המתנה
+  let NEXT_DATE = 'יום חמישי 14.1';     // 29.12: איב. ריק = עדיין לא נקבע, ואז מוצגת רשימת המתנה
   const NEXT_HOURS = '9:30–15:00';
-  const NEXT_PAY_URL = '';  // לינק התשלום של התאריך הבא (מקסם). ריק = רשימת המתנה לתאריך הבא
+  const NEXT_PAY_URL = PAY_URL;  // 29.12: איב, אותו לינק תשלום. השיוך ל-14.1 נעשה ברשימות שלנו
   const FORCE_FULL = new URLSearchParams(location.search).has('soldout'); // תצוגה בלבד: ?soldout=1
   let FULL = false, NEXT_OPEN = false;
   const SEND_URL = 'https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
@@ -551,7 +551,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     NEXT_OPEN=!!(NEXT_DATE&&NEXT_PAY_URL);
     const dm=document.getElementById('date-main');
     dm.outerHTML='<s>4.1</s> <span class="soldout">SOLD OUT</span>';
-    if(NEXT_DATE){const n=document.createElement('p');n.className='next-date';n.innerHTML='התאריך הבא: '+NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';document.querySelector('.when').after(n)}
+    if(NEXT_DATE){const n=document.createElement('p');n.className='next-date';if(NEXT_OPEN)document.getElementById('hours-main').hidden=true;n.innerHTML=(NEXT_OPEN?'אפשר כבר להירשם לתאריך הבא:<br>':'התאריך הבא: ')+NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';document.querySelector('.when').after(n)}
     document.querySelector('#seats h2').textContent='4.1 · SOLD OUT';
     const nd=NEXT_DATE?' ('+NEXT_DATE+')':'';
     document.querySelector('.seat-cap').innerHTML=NEXT_OPEN
@@ -559,6 +559,11 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       :'<span class="r">כל המקומות ל-4.1 נתפסו</span> · אפשר להצטרף לרשימה לתאריך הבא'+nd;
     const pl=document.querySelector('.price-left'); if(pl)pl.innerHTML='<span class="r">4.1 SOLD OUT</span>'+(NEXT_OPEN?' · ההרשמה עכשיו ל'+NEXT_DATE:'');
     if(NEXT_OPEN){
+      const nn=NEXT_DATE.split(' ').pop();
+      document.getElementById('date-tile').textContent=NEXT_DATE.replace(' '+nn,', '+nn)+'.27';
+      document.querySelectorAll('a[href="/leave-contact/terms/"]').forEach(a=>a.href='/leave-contact/terms/14-1/'); // תקנון נפרד ל-14.1
+      const tb=document.getElementById('terms'); if(tb.checked){tb.checked=false;tb.dispatchEvent(new Event('change'))}
+      if(!document.getElementById('paysheet').hidden)document.querySelector('#paysheet .s-sub').textContent='המקומות ל-4.1 נתפסו ממש עכשיו. ההרשמה היא ל'+NEXT_DATE+', ומאשרים שוב את התנאים:'; // התאריך התחלף: מאשרים מחדש
       document.querySelectorAll('.join').forEach(a=>a.textContent=a.closest('.bar-top')?'לתאריך הבא':'לרכישת מקום ב'+NEXT_DATE);
       const sd=document.getElementById('sheet-date'); if(sd)sd.innerHTML=NEXT_DATE+' · <bdi dir="ltr">'+NEXT_HOURS+'</bdi>';
       return;
@@ -571,9 +576,11 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     const th=document.querySelector('#thanks p'); if(th)th.textContent='נחזור אליכם ראשונים כשההרשמה לתאריך הבא נפתחת.';
   };
   drawSeats(SEATS_TAKEN); if(FORCE_FULL)goFull();
-  fetch(SEATS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  const loadSeats=()=>fetch(SEATS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!FULL&&d&&d.next&&+d.next.total>0&&+d.next.taken>=+d.next.total)NEXT_DATE=''; // גם 14.1 מלאה: לא מוכרים יותר
     if(d&&Number.isFinite(+d.taken))drawSeats(Math.max(0,Math.min(SEATS_TOTAL,Math.round(+d.taken))));
   }).catch(()=>{});
+  loadSeats();
 
   document.querySelectorAll('.reel').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.instagram.com/reel/'+b.dataset.id+'/embed/';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='רילס מאינסטגרם';b.replaceWith(f)}));
 
@@ -582,7 +589,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const TERMS_VERSION='1.3';
   const sheet=document.getElementById('paysheet'),terms=document.getElementById('terms'),agree=document.getElementById('agree'),gopay=document.getElementById('gopay');
   let lastBtn=null;
-  const openSheet=btn=>{lastBtn=btn;sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
+  const openSheet=btn=>{lastBtn=btn;if(!FULL)loadSeats();sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};
   const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow='';lastBtn&&lastBtn.focus({preventScroll:true})};
   terms.addEventListener('change',()=>{gopay.setAttribute('aria-disabled',terms.checked?'false':'true');agree.classList.remove('need')});
   const priceBox=document.getElementById('price');
@@ -596,10 +603,12 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   document.getElementById('later').addEventListener('click',closeSheet);
   sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
-  gopay.addEventListener('click',e=>{
-    e.preventDefault();
+  let checking=false;
+  gopay.addEventListener('click',async e=>{
+    e.preventDefault();if(checking)return;
     if(!terms.checked){agree.classList.remove('need');void agree.offsetWidth;agree.classList.add('need');return}
-    try{localStorage.setItem('kesem_terms',JSON.stringify({v:TERMS_VERSION,t:new Date().toISOString()}))}catch(_){}
+    if(!FULL){checking=true;await Promise.race([loadSeats(),new Promise(r=>setTimeout(r,2500))]);checking=false;if(FULL){if(!NEXT_OPEN){closeSheet();document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'})}return}} // המקום האחרון נתפס בזמן שהחלון היה פתוח
+    try{localStorage.setItem('kesem_terms',JSON.stringify({v:TERMS_VERSION+(NEXT_OPEN?' (תקנון 14.1)':''),t:new Date().toISOString(),d:NEXT_OPEN?'14.1':'4.1'}))}catch(_){}
     if(NEXT_OPEN){location.href=NEXT_PAY_URL;return}
     if(PAY_URL){location.href=PAY_URL;return}
     closeSheet();say('ההרשמה נפתחת ממש בקרוב. בינתיים השאירו פרטים ונחזור אליכם.');document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'});
@@ -614,7 +623,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     checks.forEach(([id,bad])=>document.getElementById(id).classList.toggle('bad',bad));
     if(checks.some(c=>c[1])){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';return}
     err.textContent='';
-    const data={type:FULL?(NEXT_DATE?'רשימה לתאריך הבא '+NEXT_DATE:'רשימת המתנה'):'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString()};
+    const data={type:FULL&&!NEXT_OPEN?(NEXT_DATE?'רשימה לתאריך הבא '+NEXT_DATE:'רשימת המתנה'):'בקשה לשיחה',first:val('first'),last:val('last'),phone,email:val('email'),privacy_ok:true,marketing_ok:document.getElementById('marketing').checked,consent_time:new Date().toISOString(),'תאריך שהוצג בדף':NEXT_OPEN?'14.1':FULL?'4.1 מלאה':'4.1'};
     if(SEND_URL.startsWith('https://'))fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/',gender:'',answers:data})}).catch(()=>{});
     form.reset();form.hidden=true;
     const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});

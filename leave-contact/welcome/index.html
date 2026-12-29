@@ -140,7 +140,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
   <section class="welcome">
     <h1>איזה כיף שנרשמתם! 🎉</h1>
-    <p>מצפים לראות אתכם ב-4.1. המקום שלכם בסדנה שמור.</p>
+    <p>מצפים לראות אתכם ב-<span class="wd">4.1</span>. המקום שלכם בסדנה שמור.</p>
     <p>רגע לפני שנפגשים, בואו נכיר קצת לעומק.</p>
   </section>
   <form id="lead" novalidate>
@@ -182,7 +182,7 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   <section class="thanks" id="thanks" hidden>
     <div class="big">🧠</div>
     <h2>מעולה, קיבלנו!</h2>
-    <p>נתראה ב-4.1. כל הפרטים על המקום יגיעו אליכם לפני הסדנה. בינתיים, תשריינו את התאריך ביומן.</p>
+    <p>נתראה ב-<span class="wd">4.1</span>. כל הפרטים על המקום יגיעו אליכם לפני הסדנה. בינתיים, תשריינו את התאריך ביומן.</p>
     <a class="cta" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%A1%D7%93%D7%A0%D7%94%20%D7%A2%D7%9D%20%D7%90%D7%99%D7%91%20%D7%95%D7%A7%D7%A1%D7%9D&dates=20270104T093000/20270104T150000&ctz=Asia/Jerusalem" target="_blank" rel="noopener">הוספה ליומן</a>
   </section>
 </main>
@@ -207,8 +207,19 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   const val=id=>document.getElementById(id).value.trim();
   form.addEventListener('change',syncOther);
   const mark=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
-  let TERMS={v:'',t:'',where:''};
-  try{const x=JSON.parse(localStorage.getItem('kesem_terms')||'null');if(x&&x.v){TERMS={v:x.v,t:x.t,where:'לפני התשלום'}}}catch(_){}
+  let TERMS={v:'',t:'',where:''},WDATE='';
+  const QD=new URLSearchParams(location.search).get('d')==='14.1'?'14.1':''; // קישור אישי למי שרשום ל-14.1: welcome/?d=14.1
+  try{const x=JSON.parse(localStorage.getItem('kesem_terms')||'null');if(x&&x.v){TERMS={v:x.v,t:x.t,where:'לפני התשלום'};WDATE=x.d||'4.1'}}catch(_){}
+  if(QD&&WDATE!==QD){WDATE=QD;TERMS={v:'',t:'',where:''}}
+  if(WDATE==='14.1'){ // מי שאישר/ה את 14.1 לפני התשלום רואה את התאריך שלו
+    document.querySelectorAll('.wd').forEach(e=>e.textContent='14.1');
+    document.querySelectorAll('a[href="/leave-contact/terms/"]').forEach(a=>a.href='/leave-contact/terms/14-1/');
+    const c=document.getElementById('cal');c.href=c.href.replaceAll('20270104T','20270114T');
+  }
+  if(!WDATE)fetch('https://captions.evecontent.co.il/workshop/seats.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    if(+d.taken>=20){document.querySelectorAll('.wd').forEach(e=>e.parentNode.innerHTML=e.parentNode.innerHTML.replace(/ב-<span class="wd">4\.1<\/span>/,'בסדנה'));document.getElementById('cal').hidden=true;WDATE='לא ידוע, לבדוק ידנית';
+      const a=document.querySelector('#w-terms a');a.textContent='תנאי ההשתתפות והביטול של 4.1';const b=a.cloneNode();b.href='/leave-contact/terms/14-1/';b.textContent='של 14.1';a.after(' או ',b,' (לפי התאריך שנרשמתם אליו)')}
+  }).catch(()=>{}); // לא יודעים איזה תאריך: לא כותבים תאריך שגוי
   const termsBox=document.getElementById('w-terms');
   if(!TERMS.v)termsBox.hidden=false;
 
@@ -226,13 +237,13 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     const bad=checks.filter(c=>c[1]);
     if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
     err.textContent='';
-    if(!termsBox.hidden)TERMS={v:'1.3',t:new Date().toISOString(),where:'בשאלון אחרי התשלום'};
+    if(!termsBox.hidden)TERMS={v:WDATE==='14.1'?'1.3 (תקנון 14.1)':'1.3',t:new Date().toISOString(),where:'בשאלון אחרי התשלום'};
     const data={
       first:val('first'),last:val('last'),
       exp:form.querySelector('input[name=exp]:checked').value,
       role:roleOther.hidden?form.querySelector('input[name=role]:checked').value:'אחר: '+val('role_other'),
       goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value==='אחר'?('אחר'+(val('goal_other')?': '+val('goal_other'):'')):x.value),
-      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked,terms_version:TERMS.v,terms_accepted_at:TERMS.t,terms_where:TERMS.where
+      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked,terms_version:TERMS.v,terms_accepted_at:TERMS.t,terms_where:TERMS.where,'התאריך שאושר בדף':WDATE
     };
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/welcome/',gender:'',answers:Object.assign({type:'שאלון אחרי תשלום'},data)})}).catch(()=>{})}
     form.reset();

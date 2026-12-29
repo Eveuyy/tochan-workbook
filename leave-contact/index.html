@@ -169,6 +169,39 @@ body.no-seats.full .seat-cap,body.no-seats.full .price-left{display:block}
 .vids figcaption{padding:12px 14px 14px;font-size:15px;line-height:1.5;color:var(--soft);text-align:right}
 .vids figcaption b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
 .syl-more{margin-top:18px}
+/* עם מה יוצאים: בלי סקריפט זו רשימת כרטיסים, ועם סקריפט (.on) זה עיגול שמסתובב */
+.orb{margin:26px 0 4px}
+.orb h3{margin:0 0 14px;font:800 23px/1.25 var(--f);color:var(--ink)}
+.orb ul{list-style:none;margin:0 auto;padding:0;max-width:420px;display:grid;gap:10px;text-align:right}
+.orb li button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;width:100%;margin:0;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:right}
+.orb i{grid-row:1/3;font:normal 28px/1 var(--f)}
+.orb li b{font:800 17px/1.3 var(--f)}
+.orb li span{font:400 15px/1.45 var(--f);color:var(--soft)}
+.orb .mid{display:none}
+.orb.on{--d:clamp(68px,22.5vw,88px);overflow:hidden;margin:18px -16px 0;padding:10px 4px 26px}
+.orb.on .ring{position:relative;width:min(100%,400px);aspect-ratio:1;margin:0 auto}
+.orb.on h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.orb.on .ring::before,.orb.on .ring::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.orb.on .ring::before{inset:calc(var(--d)/2);border:1.5px dashed rgba(200,255,62,.45);animation:orb 60s linear infinite}
+.orb.on .ring::after{inset:24%;background:radial-gradient(circle,rgba(200,255,62,.16),rgba(200,255,62,0) 70%)}
+.orb.on ul{position:absolute;inset:0;max-width:none;display:block;animation:orb 60s linear infinite}
+.orb.on li{position:absolute;inset:calc(var(--d)/2);pointer-events:none;transform:rotate(var(--a))}
+.orb.on li button{position:absolute;left:50%;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);padding:0 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:50%;text-align:center;cursor:pointer;pointer-events:auto;border:1.5px solid rgba(200,255,62,.5);background:#141B24;box-shadow:0 8px 22px rgba(0,0,0,.45);rotate:calc(-1*var(--a));animation:orbback 60s linear infinite;-webkit-tap-highlight-color:transparent}
+.orb.on li:nth-child(even) button{border-color:rgba(255,59,74,.6)}
+.orb.on li button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0A0D12}
+.orb.on li button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.orb.on i{font-size:24px}
+.orb.on li b{font-size:13px;line-height:1.15}
+.orb.on li span{display:none}
+.orb.on .mid{position:absolute;z-index:1;inset:0;margin:auto;width:41%;height:41%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;pointer-events:none}
+.orb .mid b{font:900 21px/1.15 var(--f);color:var(--lime)}
+.orb .mid span{font:500 14.5px/1.35 var(--f);color:var(--ink)}
+.orb.pick .mid b{font-size:17px}
+.orb.stop ul,.orb.stop li button,.orb.stop .ring::before{animation-play-state:paused}
+@media(hover:hover){.orb.on .ring:hover ul,.orb.on .ring:hover li button,.orb.on .ring:hover::before{animation-play-state:paused}}
+@keyframes orb{to{transform:rotate(360deg)}}
+@keyframes orbback{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.orb.on ul,.orb.on li button,.orb.on .ring::before{animation:none}}
 /* 29.12: שאלות נפוצות */
 .faq{display:grid;gap:10px;margin-top:16px;text-align:right}
 .faq details{border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -370,7 +403,19 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
     </div>
     </details>
 
-    <div class="leave"><b>עם מה יוצאים מהסדנה</b>עם רעיון מקורי ומיוחד וסרטון ראשון מוכן כבר בסוף היום, שיצרתם בעצמכם. ועם הידע והיכולת לפצח קריאייטיבים גם אחרי שהיום נגמר.</div>
+    <div class="orb" id="orb">
+      <h3>עם מה יוצאים מהסדנה</h3>
+      <div class="ring">
+        <ul>
+          <li style="--a:0deg"><button type="button"><i aria-hidden="true">🎬</i><b>סרטון ראשון</b><span>מוכן כבר בסוף היום, שיצרתם בעצמכם.</span></button></li>
+          <li style="--a:72deg"><button type="button"><i aria-hidden="true">💡</i><b>שיטה לרעיונות</b><span>לפצח קריאייטיב גם אחרי שהיום נגמר.</span></button></li>
+          <li style="--a:144deg"><button type="button"><i aria-hidden="true">📘</i><b>חוברת סיכום</b><span>סיכום כתוב של כל מה שלמדנו.</span></button></li>
+          <li style="--a:216deg"><button type="button"><i aria-hidden="true">💬</i><b>קבוצת קהילה</b><span>לשאלות ולתמיכה אחרי הסדנה.</span></button></li>
+          <li style="--a:288deg"><button type="button"><i aria-hidden="true">🎁</i><b>קודי הנחה</b><span>ליצירת תוכן ב-AI בעלות נוחה.</span></button></li>
+        </ul>
+        <div class="mid" aria-live="polite"><b>עם מה יוצאים?</b><span>לוחצים על עיגול ורואים</span></div>
+      </div>
+    </div>
     <a class="cta ghost join" href="#">אני רוצה להצטרף לסדנה</a>
   </section>
 
@@ -428,6 +473,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
       <details><summary><span>אפשר לשלם בתשלומים?</span></summary><p>כן, אפשר לפרוס באשראי למספר התשלומים שנוח לכם. הפירוט והסכום הסופי מופיעים בעמוד התשלום, לפני שמאשרים.</p></details>
       <details><summary><span>מה מקבלים בסוף הסדנה?</span></summary><p>יוצאים עם סרטון ראשון שיצרתם בעצמכם, ועם שיטה לסרטונים הבאים. אחרי הסדנה תקבלו גם סיכום כתוב של כל מה שלמדנו, ומקום בקבוצת קהילה של משתתפי הסדנה, לשאלות ולתמיכה.</p></details>
       <details><summary><span>מה מביאים, ויש עלויות נוספות?</span></summary><p>לפטופ, מנוי ל-<bdi>Claude</bdi> או ל-<bdi>ChatGPT</bdi> ומנוי לאתר מנועים כמו קולבו או <bdi>Higgsfield</bdi>. המנויים לא כלולים במחיר, ותקבלו קודי הנחה לקולבו.</p></details>
+      <details><summary><span>אין לי מנוי לאף אתר. מה עושים?</span></summary><p>אל דאגה. לפני הסדנה נשלח לכם הסבר מסודר, מה לפתוח ואיך, צעד אחרי צעד. ומי שיצטרך עזרה, נעזור לו גם בכיתה.</p></details>
       <details><summary><span>ומה אם אצטרך לבטל?</span></summary><p>אפשר לבטל עד 14 יום מהרכישה, ולפחות 2 ימי עסקים לפני הסדנה, בניכוי 5% או 100 ₪, הנמוך מביניהם. אפשר גם להעביר את המקום למישהו אחר.</p></details>
     </div>
   </section>
@@ -483,7 +529,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   const SEATS_URL = 'https://captions.evecontent.co.il/workshop/seats.json';
   const SHOW_SEATS = false; // 23.12: מוסתר בינתיים (כיסאות ו"נותרו X"). true מחזיר
   // 28.12: כשכל 20 המקומות נתפסו: SOLD OUT על 4.1 ואפשרות לתאריך הבא.
-  const NEXT_DATE = '';     // התאריך הבא, למשל 'יום שני 2.2'. ריק = עדיין לא נקבע, ואז מוצגת רשימת המתנה
+  const NEXT_DATE = 'יום חמישי 14.1';     // 29.12: איב. ריק = עדיין לא נקבע, ואז מוצגת רשימת המתנה
   const NEXT_HOURS = '9:30–15:00';
   const NEXT_PAY_URL = '';  // לינק התשלום של התאריך הבא (מקסם). ריק = רשימת המתנה לתאריך הבא
   const FORCE_FULL = new URLSearchParams(location.search).has('soldout'); // תצוגה בלבד: ?soldout=1
@@ -575,6 +621,21 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
   });
   form.addEventListener('input',e=>{const w=e.target.closest('.f,.consent');if(w)w.classList.remove('bad')});
 }
+  /* העיגול של "עם מה יוצאים": לחיצה עוצרת ומציגה הסבר באמצע, ולחיצה נוספת ממשיכה */
+  {const o=document.getElementById('orb');
+  if(o){
+    const mid=o.querySelector('.mid'),idle=[...mid.children].map(x=>x.textContent),btns=[...o.querySelectorAll('li button')];
+    let cur=null,seen=true;
+    const draw=()=>{
+      btns.forEach(b=>b.setAttribute('aria-pressed',b===cur));
+      const t=cur?[cur.querySelector('b').textContent,cur.querySelector('span').textContent]:idle;
+      mid.children[0].textContent=t[0];mid.children[1].textContent=t[1];
+      o.classList.toggle('pick',!!cur);o.classList.toggle('stop',!!cur||!seen);
+    };
+    btns.forEach(b=>b.addEventListener('click',()=>{cur=cur===b?null:b;draw()}));
+    if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;draw()}).observe(o);
+    o.classList.add('on');draw();
+  }}
 </script>
 </body>
 </html>

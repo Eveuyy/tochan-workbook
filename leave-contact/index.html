@@ -533,7 +533,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 
   const toast=document.getElementById('toast');let tt;
   const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,4500)};
-  const TERMS_VERSION='1.2';
+  const TERMS_VERSION='1.3';
   const sheet=document.getElementById('paysheet'),terms=document.getElementById('terms'),agree=document.getElementById('agree'),gopay=document.getElementById('gopay');
   let lastBtn=null;
   const openSheet=btn=>{lastBtn=btn;sheet.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>terms.focus({preventScroll:true}),50)};

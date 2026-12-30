@@ -233,6 +233,10 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 .bg .ttl { font-weight: 800; font-size: 15px; overflow-wrap: anywhere; }
 .bg .row { flex-direction: column; align-items: stretch; gap: 6px; }
 .bg .row .btn { width: 100%; }
+.awline { background: var(--orange-t); border: 2px solid var(--orange); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; font-weight: 800; }
+.ci.wait { border: 2px solid var(--orange); background: var(--orange-t); }
+.ci.wait .bigimgs button { width: min(70vw, 280px); }
+.ci.wait .cbody .row .btn.ok { flex: 1 1 100%; font-size: 17px; padding-block: 12px; }
 .bigimgs { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
 .bigimgs button { flex: none; width: min(62vw, 250px); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); padding: 0; scroll-snap-align: start; }
 .ci.story .bigimgs button { aspect-ratio: 9 / 16; }
@@ -695,7 +699,7 @@ function renderWeek() {
 const APPROVERS = ["איב", "דור"];
 let CTAB = store.get("bt-ctab") || "cal", APPR_OK = null, CHAT_OPEN = false, CHAT_LOG = null, chatBusy = false;
 if (!["cal", "notes", "hist"].includes(CTAB)) CTAB = "cal"; // "סטוריז" / "פוסטים" מהגרסה הקודמת
-const COPEN = new Set();
+const COPEN = new Set(), CSHUT = new Set(); // CSHUT: פריט שמחכה לאישור פתוח בגדול בלי לחיצה, אלא אם סגרו אותו
 const isAppr = () => APPROVERS.includes(ME) && APPR_OK === true;
 const isStory = (p) => p.format === "סטורי";
 const isClosed = (p) => ["פורסם", "נדחה"].includes(p.status); // עובר להיסטוריה
@@ -708,6 +712,8 @@ const needsDetail = (a) => !!String(a.detailLabel || "").trim() && !String(a.det
 const actSub = (a) => [a.ages && "גילאי " + a.ages, a.guide && "עם " + a.guide].filter(Boolean).join(" · ");
 
 // הלוח: 14 ימים מהיום. כל יום = התוכן שלו לפי שעה, ועוד כרטיסי "סטורי מתוכנן" לפעילויות שעוד אין להן סטורי
+// פריט של היום שהשעה שלו עברה לפני יותר מ-6 שעות (המפרסם מעלה באיחור עד 6 שעות, אחר כך כבר לא)
+function staleToday(t) { const m = /(\d{1,2}):(\d{2})/.exec(String(t || "")); if (!m) return false; const n = new Date(); return n.getHours() * 60 + n.getMinutes() - (+m[1] * 60 + +m[2]) > 360; }
 function buildCal() {
   const today = (SCHED && SCHED.today) || isoDate(new Date()), last = addD(today, CAL_DAYS - 1);
   const content = DATA.content || [], acts = SCHED && SCHED.days ? SCHED.days.flatMap((d) => d.items) : [];
@@ -721,6 +727,7 @@ function buildCal() {
     const e = { kind: "c", p, a: actOf[p.id] || null, t: tKey(p.time) };
     if (!p.date) nodate.push(e);
     else if (p.date < today) { if (p.status !== "פורסם") past.push(e); }
+    else if (p.date === today && p.status === "מחכה לאישור" && staleToday(p.time)) past.push(e); // היום, אבל השעה עברה מזמן: כבר לא רלוונטי לאישור
     else if (p.date > last) later.push(e);
     else byDate[p.date].push(e);
   }
@@ -765,8 +772,9 @@ function renderCal() {
   let h = `<div class="sched-intro">מה עולה לאינסטגרם ומתי, יום אחרי יום.${isAppr() ? " שינוי בפעילות נשמר מיד. ורדה קוראת כל יום ב-19:00 ומכינה סטוריז לאישור. שינוי במשהו שעולה ב-24 השעות הקרובות מטופל תוך כחצי שעה." : ""}</div>`;
   if (isAppr() && SCHED && SCHED.loading) h += `<div class="sched-note">טוען את הפעילויות מהלו״ז…</div>`;
   if (isAppr() && SCHED && SCHED.error) h += `<div class="sched-note">${SCHED.error === "no_tabs" ? "הלו״ז עוד לא הוקם בגיליון, אז רואים כאן רק את התוכן." : "את הפעילויות מהלו״ז לא הצלחתי לקרוא כרגע. רואים רק את התוכן. כדאי לרענן בעוד רגע."}</div>`;
-  h += awHTML(cal);
-  if (cal.past.length) h += `<section class="cal-day past"><h3>עבר ולא עלה</h3>${cal.past.map((e) => ciHTML(e, true)).join("")}</section>`;
+  // איב, 30.12.2026: מאשרים בתוך הלוח שקדימה, ביום של כל פריט. מה שהתאריך שלו עבר לא מופיע כאן (הוא בהיסטוריה)
+  const nw = cal.days.flatMap((d) => d.items).concat(cal.later, cal.nodate).filter(isWait).length;
+  if (nw) h += `<div class="awline">🟠 ${nw === 1 ? "פריט אחד מחכה" : nw + " פריטים מחכים"} לאישור. ${nw === 1 ? "הוא פתוח" : "הם פתוחים"} בגדול ביום ${nw === 1 ? "שלו" : "שלהם"}, עם כפתור האישור.</div>`;
   h += cal.days.map((d) => `<section class="cal-day ${d.date === cal.today ? "today" : ""} ${d.items.length ? "" : "empty-day"}"><h3><span>${dayHead(d.date)}</span>${d.date === cal.today ? `<span class="badge">היום</span>` : ""}
     ${withSched ? `<button type="button" class="addv" data-date="${d.date}" aria-label="סטורי חדש ל${dayHead(d.date)}">+ סטורי ליום הזה</button>` : ""}</h3>
     ${d.items.length ? d.items.map((e) => ciHTML(e)).join("") : `<div class="none">עוד אין תוכן ביום הזה.</div>`}</section>`).join("");
@@ -779,7 +787,8 @@ function renderCal() {
 }
 // בגדול (איב, 28.12.2026): "אני רוצה לראות את השיבוץ ואת הסטורים בגדול גם שממתינים לאישור".
 // למעלה: כל מה שמחכה לאישור, סטוריז לחוד ופוסטים לחוד, בתמונה גדולה ומעליה היום והשעה. מתחת נשאר הלוח יום אחרי יום
-function awHTML(cal) {
+const isWait = (e) => e.kind === "c" && e.p.status === "מחכה לאישור";
+function awHTML(cal) { // לא בשימוש מ-30.12.2026 (האישור עבר לתוך הימים). נשאר לשחזור
   const all = cal.past.concat(...cal.days.map((d) => d.items), cal.later, cal.nodate).filter((e) => e.kind === "c" && e.p.status === "מחכה לאישור");
   const sec = (l, t) => l.length ? `<section class="aw"><h3>${t} <span class="n">${l.length}</span></h3><div class="sub">${l.length > 1 ? "מחליקים הצידה כדי לראות עוד. " : ""}לחיצה על התמונה פותחת אותה על כל המסך.</div><div class="strip">${l.map((e) => bgHTML(e, cal.today)).join("")}</div></section>` : "";
   return sec(all.filter((e) => isStory(e.p)), "סטוריז שמחכים לאישור") + sec(all.filter((e) => !isStory(e.p)), "פוסטים שמחכים לאישור");
@@ -812,11 +821,12 @@ function openLB(imgs, i, title) {
 function closeLB() { const d = $("lbox"); if (d) { d.remove(); document.body.style.overflow = ""; } }
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeLB(); });
 function renderHist(hist) {
-  if (!hist.length) { $("cList").innerHTML = `<div class="empty">עוד אין כאן כלום. מה שפורסם או נדחה יעבור לכאן.</div>`; return; }
+  const old = buildCal().past;
+  if (!hist.length && !old.length) { $("cList").innerHTML = `<div class="empty">עוד אין כאן כלום. מה שפורסם או נדחה יעבור לכאן.</div>`; return; }
   const by = {}; hist.forEach((p) => (by[p.date || ""] = by[p.date || ""] || []).push(p));
   const keys = Object.keys(by).sort((a, b) => (!a ? 1 : !b ? -1 : a < b ? 1 : -1));
-  $("cList").innerHTML = keys.map((d) => `<section class="cal-day"><h3>${d ? dayHead(d) : "בלי תאריך"}</h3>${by[d].map((p) => ciHTML({ kind: "c", p, a: null })).join("")}</section>`).join("");
-  bindCal(null);
+  $("cList").innerHTML = (old.length ? `<section class="cal-day past"><h3>התאריך עבר ולא עלה</h3><div class="sub">לא יעלו לבד. אפשר לסמן "לא לפרסם", או לבקש מוורדה תאריך חדש.</div>${old.map((e) => ciHTML({ ...e, old: true }, true)).join("")}</section>` : "") + keys.map((d) => `<section class="cal-day"><h3>${d ? dayHead(d) : "בלי תאריך"}</h3>${by[d].map((p) => ciHTML({ kind: "c", p, a: null })).join("")}</section>`).join("");
+  bindCal(old.length ? buildCal() : null);
 }
 
 const upOf = (id) => (SCHED && SCHED.upcoming ? SCHED.upcoming.find((u) => u.id === id) : null);
@@ -827,7 +837,7 @@ const dfieldHTML = (a) => a.detailLabel ? `<div class="dfield"><label for="df-${
 // כרטיס אחד בלוח: פריט תוכן (e.kind "c", אולי של פעילות e.a), או "סטורי מתוכנן" לפעילות שעוד אין לה סטורי (e.kind "ph")
 function ciHTML(e, withDate) {
   if (e.kind === "ph") return phHTML(e);
-  const p = e.p, a = e.a, imgs = p.images || [], key = "c:" + p.id, open = COPEN.has(key), done = p.status === "פורסם", up = upOf(p.id);
+  const p = e.p, a = e.a, imgs = p.images || [], key = "c:" + p.id, wait = p.status === "מחכה לאישור" && !e.old, open = wait ? !CSHUT.has(key) : COPEN.has(key), done = p.status === "פורסם", up = upOf(p.id);
   const thumbs = (n) => imgs.slice(0, n).map((u, i) => `<button type="button" data-lb="${i}" aria-label="לפתוח בגדול"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("");
   let actions = done ? "" : `<div class="row"><button class="btn" type="button" data-fix="1">💬 לכתוב לוורדה על זה</button></div>`;
   if (isAppr() && !done) {
@@ -842,7 +852,7 @@ function ciHTML(e, withDate) {
   }
   const actLine = a ? `<div class="aline">🗓 ${esc(a.name)} · ${a.date !== p.date ? dayHead(a.date) + " " : ""}${tmHTML(a.time)}${a.detail ? ` · <b>${esc(a.detail)}</b>` : ""}</div>` : "";
   const warn = a && needsDetail(a) ? `<span class="nodetail">⚠ חסר ${esc(a.detailLabel)}</span>` : "";
-  return `<article class="ci ${isStory(p) ? "story" : "post"} ${done ? "done" : ""}" data-key="${esc(key)}" data-id="${esc(p.id)}">
+  return `<article class="ci ${isStory(p) ? "story" : "post"} ${done ? "done" : ""} ${wait ? "wait" : ""}" data-key="${esc(key)}" data-id="${esc(p.id)}">
     <button type="button" class="cih" aria-expanded="${open}">
       <span class="ct">${p.time ? tmHTML(p.time) : `<span class="tm none">—</span>`}${withDate && p.date ? `<span class="cd">${fmtDate(p.date)}</span>` : ""}</span>
       ${imgs.length ? `<span class="th"><img src="${esc(imgs[0])}" alt="" loading="lazy"></span>` : `<span class="th noimg" aria-hidden="true">${isStory(p) ? "▯" : "▢"}</span>`}
@@ -887,7 +897,7 @@ function bindCal(cal) {
   const findAct = (k) => acts.find((i) => i.key === k);
   $("cList").querySelectorAll(".ci").forEach((el) => {
     const key = el.dataset.key, body = el.querySelector(".cbody"), head = el.querySelector(".cih");
-    head.onclick = () => { const o = body.hidden; body.hidden = !o; head.setAttribute("aria-expanded", o); o ? COPEN.add(key) : COPEN.delete(key); };
+    head.onclick = () => { const o = body.hidden; body.hidden = !o; head.setAttribute("aria-expanded", o); if (o) { COPEN.add(key); CSHUT.delete(key); } else { COPEN.delete(key); CSHUT.add(key); } };
     const p = el.dataset.id ? DATA.content.find((x) => x.id === el.dataset.id) : null;
     let a = el.dataset.act ? findAct(el.dataset.act) : null;
     if (p && !a && cal) a = (cal.days.flatMap((d) => d.items).concat(cal.past, cal.later, cal.nodate).find((x) => x.kind === "c" && x.p.id === p.id) || {}).a || null;

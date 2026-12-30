@@ -270,6 +270,15 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 .gp { border: 2px dashed var(--lilac); background: var(--lilac-t); border-radius: 11px; padding: 8px 4px; display: flex; flex-direction: column; gap: 2px; align-items: center; font: inherit; color: var(--ink); cursor: pointer; text-align: center; min-width: 0; }
 .gp .gn { font-weight: 900; font-size: 13px; overflow-wrap: anywhere; } .gp .gt { font-weight: 800; font-size: 13px; } .gp .gw { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
 .gp.off .gn { text-decoration: line-through; opacity: .65; }
+.gz { display: flex; flex-direction: column; gap: 6px; border-radius: 11px; padding: 5px 5px 6px; min-width: 0; }
+.gz.zs { background: var(--peach-t); } .gz.zp { background: var(--blue-t); }
+.gzt { align-self: center; font-size: 12px; font-weight: 900; border-radius: 999px; padding: 0 10px 2px; }
+.gz.zs .gzt { background: var(--peach); } .gz.zp .gzt { background: var(--blue); }
+.gfilt { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.gfilt button { border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px 8px; font-weight: 900; font-size: 15px; min-height: 40px; }
+.gfilt .f-story { border-color: var(--peach); } .gfilt .f-post { border-color: var(--blue); }
+.gfilt button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.gfilt .n { opacity: .7; font-weight: 700; font-variant-numeric: tabular-nums; }
 .gnone { text-align: center; color: var(--ink-soft); font-size: 12px; padding: 10px 0; }
 .gadd { margin: 0; align-self: center; min-width: 40px; min-height: 32px; padding: 0 12px; font-size: 18px; }
 .glegend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; font-size: 13px; font-weight: 800; }
@@ -824,6 +833,7 @@ function renderContent() {
 
 // לוח שבועיים (איב, 30.12.2026): "כל הדבר הזה מתוך הלוח שרואים בו שבועיים קדימה, איפה כל דבר משובץ". רשת של 14 יום, 7 בשורה,
 // בכל יום הסטוריז והפוסטים שלו כתמונות. לחיצה על סטורי פותחת אותו בגדול: אישור, 5 הגרסאות ובקשת תיקון. הרשימה המפורטת בלשונית "רשימה"
+let GFILT = ["all", "story", "post"].includes(store.get("bt-gfilt")) ? store.get("bt-gfilt") : "all";
 function renderGrid() {
   const cal = buildCal(), withSched = isAppr() && SCHED && SCHED.days;
   const nw = cal.days.flatMap((d) => d.items).filter(isWait).length;
@@ -835,11 +845,17 @@ function renderGrid() {
       <span class="im">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : st ? "▯" : "▢"}${p.fixing ? `<span class="fx">✎ בתיקון…</span>` : p.stale ? `<span class="fx">🔄 בהכנה</span>` : ""}${!st && (p.images || []).length > 1 ? `<span class="cnt">${p.images.length}</span>` : ""}</span>
       <span class="lb">${st ? "" : esc(p.format || "פוסט") + " · "}<span dir="ltr">${esc(p.time || "")}</span> · ${esc(sLabel(p))}</span></button>`;
   };
-  const day = (d) => `<section class="gd ${d.date === cal.today ? "today" : ""}"><h3><b>${DAYS[new Date(d.date + "T12:00").getDay()]}</b> ${fmtDate(d.date)}${d.date === cal.today ? ` <span class="badge">היום</span>` : ""}</h3>
-    ${d.items.length ? d.items.map(cell).join("") : `<div class="gnone">אין תוכן</div>`}
-    ${withSched ? `<button type="button" class="addv gadd" data-date="${d.date}" aria-label="סטורי חדש ל${dayHead(d.date)}">+</button>` : ""}</section>`;
+  // הפרדה בין סטוריז לפוסטים (איב, 30.12.2026): בכל יום שני אזורים עם כותרת וצבע משלהם, ומסנן למעלה
+  const isPost = (e) => e.kind === "c" && !isStory(e.p);
+  const zone = (cls, title, list) => list.length ? `<div class="gz ${cls}"><span class="gzt">${title}</span>${list.map(cell).join("")}</div>` : "";
+  const day = (d) => { const st = GFILT === "post" ? [] : d.items.filter((e) => !isPost(e)), po = GFILT === "story" ? [] : d.items.filter(isPost);
+    return `<section class="gd ${d.date === cal.today ? "today" : ""}"><h3><b>${DAYS[new Date(d.date + "T12:00").getDay()]}</b> ${fmtDate(d.date)}${d.date === cal.today ? ` <span class="badge">היום</span>` : ""}</h3>
+    ${st.length || po.length ? zone("zs", "סטוריז", st) + zone("zp", "פוסטים", po) : `<div class="gnone">${GFILT === "post" ? "אין פוסט" : GFILT === "story" ? "אין סטורי" : "אין תוכן"}</div>`}
+    ${withSched ? `<button type="button" class="addv gadd" data-date="${d.date}" aria-label="סטורי חדש ל${dayHead(d.date)}">+</button>` : ""}</section>`; };
   let h = `<div class="sched-intro">שבועיים קדימה, כל יום עם מה שעולה בו. לחיצה על סטורי פותחת אותו בגדול: לאשר, לבחור גרסה או לבקש תיקון.</div>`;
   if (isAppr() && SCHED && SCHED.loading) h += `<div class="sched-note">טוען את הפעילויות מהלו״ז…</div>`;
+  const all = cal.days.flatMap((d) => d.items), nS = all.filter((e) => !isPost(e)).length, nP = all.filter(isPost).length;
+  h += `<div class="gfilt" role="group" aria-label="מה להציג">${[["all", "הכול", nS + nP], ["story", "סטוריז", nS], ["post", "פוסטים", nP]].map(([k, l, n]) => `<button type="button" class="f-${k}" data-gf="${k}" aria-pressed="${GFILT === k}">${l} <span class="n">${n}</span></button>`).join("")}</div>`;
   h += `<div class="glegend"><span class="k s-wait">מחכה לאישור${nw ? " (" + nw + ")" : ""}</span><span class="k s-ok">מאושר</span><span class="k s-pub">עלה</span></div>`;
   h += `<div class="grid2w">${[0, 7].map((k) => `<div class="gwk">${cal.days.slice(k, k + 7).map(day).join("")}</div>`).join("")}</div>`;
   const extra = cal.later.length + cal.nodate.length;
@@ -847,6 +863,7 @@ function renderGrid() {
   const sx = [...$("cList").querySelectorAll(".gwk")].map((x) => x.scrollLeft);
   $("cList").innerHTML = h;
   $("cList").querySelectorAll(".gwk").forEach((x, i) => { if (sx[i]) x.scrollLeft = sx[i]; });
+  $("cList").querySelectorAll("[data-gf]").forEach((b) => (b.onclick = () => { GFILT = b.dataset.gf; store.set("bt-gfilt", GFILT); renderGrid(); }));
   $("cList").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => openStory(b.dataset.sid)));
   $("cList").querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { const k = b.dataset.goto; COPEN.add(k); CSHUT.delete(k); CTAB = "list"; store.set("bt-ctab", CTAB); renderContent();
     const t = [...$("cList").querySelectorAll("[data-key]")].find((x) => x.dataset.key === k); if (t) t.scrollIntoView({ block: "center" }); }));

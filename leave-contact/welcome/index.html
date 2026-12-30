@@ -140,121 +140,14 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
   <section class="welcome">
     <h1>איזה כיף שנרשמתם! 🎉</h1>
-    <p>מצפים לראות אתכם ב-<span class="wd">4.1</span>. המקום שלכם בסדנה שמור.</p>
-    <p>רגע לפני שנפגשים, בואו נכיר קצת לעומק.</p>
+    <p>מצפים לראות אתכם ב-4.1. המקום שלכם בסדנה שמור.</p>
   </section>
-  <form id="lead" novalidate>
-    <div class="prog" aria-live="polite"><div class="row"><span>הפרטים שלכם</span><b id="pc">0 מתוך 4</b></div><div class="bar"><i id="pb"></i></div></div>
-    <h2>בואו נכיר</h2>
-    <p class="hint">כמה שאלות קצרות, כדי שנתאים את היום אליכם. זה לוקח בערך דקה.</p>
 
-    <div class="grid">
-      <div class="f" id="w-first"><label for="first">שם פרטי <span class="req">*</span></label><input type="text" id="first" name="first" placeholder=" " autocomplete="given-name" required></div>
-      <div class="f" id="w-last"><label for="last">שם משפחה <span class="req">*</span></label><input type="text" id="last" name="last" placeholder=" " autocomplete="family-name" required></div>
-    </div>
-
-    <span class="q"><span class="n">1</span>מאיזה תחום אתם מגיעים? <span class="req">*</span></span>
-    <div class="chips" id="w-role">
-      <label class="chip"><input type="radio" name="role" id="role-0" value="בעלי עסק"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>בעלי עסק</span></label><label class="chip"><input type="radio" name="role" id="role-1" value="יוצרי תוכן"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרי תוכן</span></label><label class="chip"><input type="radio" name="role" id="role-2" value="מנהלי סושיאל"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>מנהלי סושיאל</span></label><label class="chip"><input type="radio" name="role" id="role-3" value="משהו אחר"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>משהו אחר</span></label>
-    </div>
-    <div class="f other" id="w-role-other" hidden style="margin-top:-8px"><label for="role_other" class="sr">איזה תחום?</label><input type="text" id="role_other" name="role_other" placeholder="מאיזה תחום? כתבו כאן" autocomplete="off"></div>
-
-    <span class="q"><span class="n">2</span>מה הניסיון שלכם כרגע ביצירת תוכן עם <bdi dir="ltr">AI</bdi>? <span class="req">*</span></span>
-    <div class="chips" id="w-exp" role="radiogroup">
-      <label class="chip"><input type="radio" name="exp" id="exp-0" value="עוד לא התחלתי"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עוד לא התחלתי</span></label><label class="chip"><input type="radio" name="exp" id="exp-1" value="ניסיתי קצת"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>ניסיתי קצת</span></label><label class="chip"><input type="radio" name="exp" id="exp-2" value="יוצרים עם AI באופן קבוע"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>יוצרים עם AI באופן קבוע</span></label><label class="chip"><input type="radio" name="exp" id="exp-3" value="עושים את זה מקצועית"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>עושים את זה מקצועית</span></label>
-    </div>
-
-    <span class="q"><span class="n">3</span>מה הייתם רוצים לקבל מהסדנה?</span>
-    <p class="hint" style="margin:-4px 0 12px">אפשר לבחור כמה</p>
-    <div class="chips one" id="goals"></div>
-    <div class="f other" id="w-goal-other" hidden style="margin-top:-8px"><label for="goal_other" class="sr">מה עוד?</label><input type="text" id="goal_other" name="goal_other" placeholder="מה עוד הייתם רוצים לקבל? כתבו כאן" autocomplete="off"></div>
-
-    <div class="f"><label for="stuck" class="q"><span class="n">4</span>במה אתם הכי תקועים כרגע?</label><textarea id="stuck" name="stuck" placeholder="למשל: יש לי רעיונות אבל לא יודעים איך להפוך אותם לסרטון"></textarea></div>
-    <div class="f"><label for="ig">האינסטגרם שלכם (לא חובה)</label><input type="text" id="ig" name="ig" placeholder="@" style="direction:ltr;text-align:right"></div>
-
-    <label class="consent" id="w-terms" hidden><input type="checkbox" id="terms"><span>קראתי ואני מאשר/ת את <a href="/leave-contact/terms/" target="_blank" rel="noopener" style="color:#C8FF3E">תנאי ההשתתפות והביטול</a> <span class="req">*</span></span></label>
-    <label class="consent"><input type="checkbox" id="consent" name="consent"><span>מאשרים לקבל עדכונים על הסדנה בוואטסאפ ובמייל</span></label>
-    <p class="err" id="err" role="alert"></p>
-    <button type="submit" id="send">שליחה</button>
-    <p class="small">התשובות ישמשו את איב הרוש וקסם מאור ליבשיץ רק כדי להכין את הסדנה. אפשר לבקש לעיין בהן, לתקן או למחוק אותן בכל עת. <a href="/privacy/" target="_blank" rel="noopener" style="color:#C8FF3E">מדיניות הפרטיות</a></p>
-  </form>
-
-  <section class="thanks" id="thanks" hidden>
+  <section class="thanks" id="thanks">
     <div class="big">🧠</div>
-    <h2>מעולה, קיבלנו!</h2>
-    <p>נתראה ב-<span class="wd">4.1</span>.</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A9%D7%97%D7%9D%203%2C%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener" style="color:#C8FF3E">השחם 3, בניין&nbsp;<bdi>Y</bdi>, פתח תקווה</a> (מתחם <bdi>Rooms</bdi>, בסר סיטי). בינתיים, תשריינו את התאריך ביומן.</p>
-    <a class="cta" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%A1%D7%93%D7%A0%D7%94%20%D7%A2%D7%9D%20%D7%90%D7%99%D7%91%20%D7%95%D7%A7%D7%A1%D7%9D&dates=20270104T093000/20270104T150000&location=%D7%94%D7%A9%D7%97%D7%9D%203%2C%20%D7%91%D7%A0%D7%99%D7%99%D7%9F%20Y%2C%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94%20%28%D7%9E%D7%AA%D7%97%D7%9D%20Rooms%2C%20%D7%91%D7%A1%D7%A8%20%D7%A1%D7%99%D7%98%D7%99%29&ctz=Asia/Jerusalem" target="_blank" rel="noopener">הוספה ליומן</a>
+    <p>נתראה ב-4.1. כל הפרטים על המקום יגיעו אליכם לפני הסדנה. בינתיים, תשריינו את התאריך ביומן.</p>
+    <a class="cta" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%A1%D7%93%D7%A0%D7%94%20%D7%A2%D7%9D%20%D7%90%D7%99%D7%91%20%D7%95%D7%A7%D7%A1%D7%9D&dates=20270104T093000/20270104T150000&ctz=Asia/Jerusalem" target="_blank" rel="noopener">הוספה ליומן</a>
   </section>
 </main>
-<script>
-{
-  const CK=document.querySelector('.ck').outerHTML;
-  const GOALS=['שיטה לפצח רעיונות לסרטונים','סרטונים שנראים מקצועיים וריאליסטיים ב-AI','לדעת לכתוב פרומפטים לתמונה ולווידאו','יותר הכנסה מתוכן','להבין מה עוצר את הקהל שלי','לעבוד מהר יותר עם כלי AI','אחר'];
-  document.getElementById('goals').innerHTML=GOALS.map((g,i)=>`<label class="chip"><input type="checkbox" name="goals" id="goal-${i}" value="${g}"><span><i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#0A0D12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i>${g}</span></label>`).join('');
-  const roleOther=document.getElementById('w-role-other'),goalOther=document.getElementById('w-goal-other');
-  const syncOther=()=>{
-    const r=document.getElementById('role-3').checked, g=document.getElementById('goal-'+(GOALS.length-1)).checked;
-    if(r&&roleOther.hidden){roleOther.hidden=false;document.getElementById('role_other').focus({preventScroll:true})}
-    if(!r){roleOther.hidden=true;roleOther.classList.remove('bad')}
-    if(g&&goalOther.hidden){goalOther.hidden=false;document.getElementById('goal_other').focus({preventScroll:true})}
-    if(!g)goalOther.hidden=true;
-  };
-
-  // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" דרך הוובהוק הקיים (כמו דפי ה-DM)
-  const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
-
-  const form=document.getElementById('lead'),err=document.getElementById('err');
-  const val=id=>document.getElementById(id).value.trim();
-  form.addEventListener('change',syncOther);
-  const mark=(id,bad)=>document.getElementById(id).classList.toggle('bad',bad);
-  let TERMS={v:'',t:'',where:''},WDATE='';
-  const QD=new URLSearchParams(location.search).get('d')==='14.1'?'14.1':''; // קישור אישי למי שרשום ל-14.1: welcome/?d=14.1
-  try{const x=JSON.parse(localStorage.getItem('kesem_terms')||'null');if(x&&x.v){TERMS={v:x.v,t:x.t,where:'לפני התשלום'};WDATE=x.d||'4.1'}}catch(_){}
-  if(QD&&WDATE!==QD){WDATE=QD;TERMS={v:'',t:'',where:''}}
-  if(WDATE==='14.1'){ // מי שאישר/ה את 14.1 לפני התשלום רואה את התאריך שלו
-    document.querySelectorAll('.wd').forEach(e=>e.textContent='14.1');
-    document.querySelectorAll('a[href="/leave-contact/terms/"]').forEach(a=>a.href='/leave-contact/terms/14-1/');
-    const c=document.getElementById('cal');c.href=c.href.replaceAll('20270104T','20270114T');
-  }
-  if(!WDATE)fetch('https://captions.evecontent.co.il/workshop/seats.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
-    if(+d.taken>=20){document.querySelectorAll('.wd').forEach(e=>e.parentNode.innerHTML=e.parentNode.innerHTML.replace(/ב-<span class="wd">4\.1<\/span>/,'בסדנה'));document.getElementById('cal').hidden=true;WDATE='לא ידוע, לבדוק ידנית';
-      const a=document.querySelector('#w-terms a');a.textContent='תנאי ההשתתפות והביטול של 4.1';const b=a.cloneNode();b.href='/leave-contact/terms/14-1/';b.textContent='של 14.1';a.after(' או ',b,' (לפי התאריך שנרשמתם אליו)')}
-  }).catch(()=>{}); // לא יודעים איזה תאריך: לא כותבים תאריך שגוי
-  const termsBox=document.getElementById('w-terms');
-  if(!TERMS.v)termsBox.hidden=false;
-
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const checks=[
-      ['w-first',!val('first')],
-      ['w-last',!val('last')],
-      ['w-role',!form.querySelector('input[name=role]:checked')],
-      ['w-role-other',!roleOther.hidden&&!val('role_other')],
-      ['w-exp',!form.querySelector('input[name=exp]:checked')],
-      ['w-terms',!termsBox.hidden&&!document.getElementById('terms').checked]
-    ];
-    checks.forEach(([id,bad])=>mark(id,bad));
-    const bad=checks.filter(c=>c[1]);
-    if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
-    err.textContent='';
-    if(!termsBox.hidden)TERMS={v:WDATE==='14.1'?'1.3 (תקנון 14.1)':'1.3',t:new Date().toISOString(),where:'בשאלון אחרי התשלום'};
-    const data={
-      first:val('first'),last:val('last'),
-      exp:form.querySelector('input[name=exp]:checked').value,
-      role:roleOther.hidden?form.querySelector('input[name=role]:checked').value:'אחר: '+val('role_other'),
-      goals:[...form.querySelectorAll('input[name=goals]:checked')].map(x=>x.value==='אחר'?('אחר'+(val('goal_other')?': '+val('goal_other'):'')):x.value),
-      stuck:val('stuck'),ig:val('ig'),consent:document.getElementById('consent').checked,terms_version:TERMS.v,terms_accepted_at:TERMS.t,terms_where:TERMS.where,'התאריך שאושר בדף':WDATE
-    };
-    if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/welcome/',gender:'',answers:Object.assign({type:'שאלון אחרי תשלום'},data)})}).catch(()=>{})}
-    form.reset();
-    form.hidden=true;
-    const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  const prog=()=>{const d=[val('first'),val('last'),form.querySelector('input[name=role]:checked'),form.querySelector('input[name=exp]:checked')].filter(Boolean).length;document.getElementById('pc').textContent=d===4?'מוכן לשליחה ✓':d+' מתוך 4';document.getElementById('pb').style.width=(d/4*100)+'%'};
-  form.addEventListener('input',e=>{const w=e.target.closest('.f,.chips');if(w)w.classList.remove('bad');prog()});
-  form.addEventListener('change',prog);prog();
-}
-</script>
 </body>
 </html>

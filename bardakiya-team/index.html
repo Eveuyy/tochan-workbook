@@ -252,6 +252,26 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; background: var(--orange-t); border-radius: 12px; padding: 10px 12px; }
 .chk input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--ink); }
 .warn { background: var(--peach-t); border: 1.5px solid var(--peach); border-radius: 12px; padding: 8px 10px; font-size: 14px; font-weight: 700; }
+/* סטוריז של היום בשורה, וסטורי בגדול עם 5 הגרסאות ובקשת תיקון (25.12.2026) */
+.sstrip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 4px 10px; margin: 0 -2px 2px; }
+.sthumb { flex: none; width: 74px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; gap: 3px; align-items: center; font: inherit; color: var(--ink); cursor: pointer; }
+.sthumb .im { width: 74px; height: 132px; border-radius: 11px; overflow: hidden; border: 2.5px solid var(--line); background: var(--cream); position: relative; display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+.sthumb .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sthumb.s-ok .im { border-color: #7cc47a; } .sthumb.s-wait .im { border-color: var(--orange); } .sthumb.s-pub .im { opacity: .6; }
+.sthumb .lb { font-size: 12px; font-weight: 800; color: var(--ink-soft); line-height: 1.2; text-align: center; }
+.sthumb .fx, .sv .big .fx { position: absolute; inset: auto 0 0 0; background: rgba(60,45,66,.82); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 2px 4px; text-align: center; }
+.sv .big { width: min(100%, 340px); align-self: center; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--paper); position: relative; flex: none; }
+.sv .big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sv .big .fx { font-size: 15px; padding: 10px 8px 12px; }
+.sv .vers { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; }
+.sv .vers button { flex: none; width: 60px; height: 107px; padding: 0; border-radius: 10px; overflow: hidden; border: 2.5px solid var(--line); background: var(--paper); position: relative; }
+.sv .vers button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--orange); }
+.sv .vers button:disabled { cursor: default; }
+.sv .vers img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sv .vers .n { position: absolute; top: 3px; inset-inline-start: 3px; background: var(--cream); border-radius: 999px; font-size: 11px; font-weight: 900; padding: 0 6px 1px; }
+.sv .fixbox textarea { width: 100%; min-height: 90px; }
+.fxl { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.fxl .who { font-size: 12px; font-weight: 900; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -336,6 +356,10 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
 
 <div class="sheet-bg" id="lzBg" hidden>
   <form class="sheet" id="lzForm" autocomplete="off"></form>
+</div>
+
+<div class="sheet-bg" id="svBg" hidden>
+  <div class="sheet sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="svTitle"></div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
@@ -701,6 +725,9 @@ let CTAB = store.get("bt-ctab") || "cal", APPR_OK = null, CHAT_OPEN = false, CHA
 if (!["cal", "notes", "hist"].includes(CTAB)) CTAB = "cal"; // "סטוריז" / "פוסטים" מהגרסה הקודמת
 const COPEN = new Set(), CSHUT = new Set(); // CSHUT: פריט שמחכה לאישור פתוח בגדול בלי לחיצה, אלא אם סגרו אותו
 const isAppr = () => APPROVERS.includes(ME) && APPR_OK === true;
+// מי מאשרת סטורי לפרסום: ההגדרה בשרת (STORY_PUBLISH_APPROVERS), מגיעה ב-/api/appr/check. עד שהיא מגיעה: רק איב (fail closed)
+let STORY_APPR = ["איב"];
+const canPublish = (p) => isAppr() && (!isStory(p) || STORY_APPR.includes(ME));
 const isStory = (p) => p.format === "סטורי";
 const isClosed = (p) => ["פורסם", "נדחה"].includes(p.status); // עובר להיסטוריה
 const CAL_DAYS = 14;
@@ -745,8 +772,10 @@ function buildCal() {
 
 function renderContent() {
   const el = $("tab-content");
-  if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>`; // הלוח הישן ירד: הכול כאן (28.12.2026)
+  if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cStyles"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>`; // הלוח הישן ירד: הכול כאן (28.12.2026)
   renderApprBox(); renderChat();
+  // דף בחירת העיצובים (25.12.2026): רק למאשרות, עם אותו קוד אישי
+  $("cStyles").innerHTML = isAppr() ? `<a class="btn" style="display:block;text-align:center;margin:0 0 12px;text-decoration:none;padding:11px 14px" href="/bardakiya-team/styles.html">🎨 בחירת עיצובים לסטורי: לסמן ❤ ולכתוב הערות</a>` : "";
   const c = DATA.content, withSched = isAppr();
   if (CTAB === "notes" && !withSched) CTAB = "cal";
   const hist = (c || []).filter(isClosed).reverse();
@@ -765,6 +794,8 @@ function renderContent() {
     if (x.dataset.keep in keep) { x.value = keep[x.dataset.keep]; x.dispatchEvent(new Event("input")); }
     if (x.dataset.keep === focusKey) x.focus();
   });
+  if (SV && !$("svBg").hidden) renderSV();
+  fixPoll();
 }
 
 function renderCal() {
@@ -777,7 +808,7 @@ function renderCal() {
   if (nw) h += `<div class="awline">🟠 ${nw === 1 ? "פריט אחד מחכה" : nw + " פריטים מחכים"} לאישור. ${nw === 1 ? "הוא פתוח" : "הם פתוחים"} בגדול ביום ${nw === 1 ? "שלו" : "שלהם"}, עם כפתור האישור.</div>`;
   h += cal.days.map((d) => `<section class="cal-day ${d.date === cal.today ? "today" : ""} ${d.items.length ? "" : "empty-day"}"><h3><span>${dayHead(d.date)}</span>${d.date === cal.today ? `<span class="badge">היום</span>` : ""}
     ${withSched ? `<button type="button" class="addv" data-date="${d.date}" aria-label="סטורי חדש ל${dayHead(d.date)}">+ סטורי ליום הזה</button>` : ""}</h3>
-    ${d.items.length ? d.items.map((e) => ciHTML(e)).join("") : `<div class="none">עוד אין תוכן ביום הזה.</div>`}</section>`).join("");
+    ${stripHTML(d.items)}${d.items.length ? d.items.map((e) => ciHTML(e)).join("") : `<div class="none">עוד אין תוכן ביום הזה.</div>`}</section>`).join("");
   if (cal.later.length) h += `<section class="cal-day"><h3>אחרי השבועיים</h3>${cal.later.map((e) => ciHTML(e, true)).join("")}</section>`;
   if (cal.nodate.length) h += `<section class="cal-day"><h3>עוד בלי תאריך</h3>${cal.nodate.map((e) => ciHTML(e)).join("")}</section>`;
   const sx = [...$("cList").querySelectorAll(".strip")].map((x) => x.scrollLeft); // הרצועה לא קופצת להתחלה כשהלוח מתרענן
@@ -842,7 +873,7 @@ function ciHTML(e, withDate) {
   let actions = done ? "" : `<div class="row"><button class="btn" type="button" data-fix="1">💬 לכתוב לוורדה על זה</button></div>`;
   if (isAppr() && !done) {
     actions = `<div class="row">` +
-      (p.status !== "מאושר" ? `<button class="btn ok" type="button" data-s="מאושר">✅ מאשרת</button>` : `<button class="btn" type="button" data-s="מחכה לאישור">↩️ להחזיר לבדיקה</button>`) +
+      (p.status !== "מאושר" ? (canPublish(p) ? `<button class="btn ok" type="button" data-s="מאושר">✅ מאשרת</button>` : "") : `<button class="btn" type="button" data-s="מחכה לאישור">↩️ להחזיר לבדיקה</button>`) +
       `<button class="btn no" type="button" ${a ? "data-off=\"1\"" : "data-s=\"נדחה\""}>לא לפרסם</button>` +
       `<button class="btn" type="button" data-fix="1">✏️ לתקן עם ורדה</button>` +
       (up && up.editable ? `<button class="btn" type="button" data-edit="1">⏱ שינוי של הרגע האחרון</button>` : "") +
@@ -924,6 +955,7 @@ function bindCal(cal) {
     }
   });
   $("cList").querySelectorAll(".addv").forEach((b) => (b.onclick = () => openAct(null, b.dataset.date)));
+  $("cList").querySelectorAll(".sthumb").forEach((b) => (b.onclick = () => openStory(b.dataset.sid)));
   $("cList").querySelectorAll("[data-id]").forEach((el) => {
     const p = DATA.content.find((x) => x.id === el.dataset.id);
     if (!p) return;
@@ -940,12 +972,13 @@ function bindCal(cal) {
 async function setContentStatus(p, status, btn) {
   if (busy) return; busy = true; btn.disabled = true;
   try {
-    await call("/api/appr/status", { by: ME, id: p.id, status });
+    await call("/api/appr/status", { by: ME, id: p.id, status, ver: p.ver || "", expectedStatus: p.status || "" });   // ver וסטטוס: האישור על הגרסה שמוצגת
     await reloadAll();
     toast(status === "מאושר" ? "אושר ✓ יעלה לבד בזמן שלו" : status === "נדחה" ? "סומן: לא לפרסם" : "חזר ל'מחכה לאישור'");
   } catch (e) {
-    toast(e.code === "approver" ? "הקוד האישי לא תקין" : e.code === "published" ? "זה כבר פורסם" : "לא נשמר. כדאי לנסות שוב");
+    toast(e.code === "approver" ? "הקוד האישי לא תקין" : e.code === "published" ? "זה כבר פורסם" : e.code === "publish_approver" ? "אישור סטורי לפרסום הוא רק של המאשרות (איב ודור)" : e.code === "changed" ? SV_ERR.changed : APPR_ERR[e.code] || "לא נשמר. כדאי לנסות שוב");
     btn.disabled = false;
+    if (e.code === "changed" || APPR_ERR[e.code]) await reloadAll().catch(() => {});
     if (e.code === "approver") { APPR_OK = false; renderContent(); }
   }
   busy = false;
@@ -960,7 +993,8 @@ function setAct(a, status, btn) {
 // קוד אישי: נבדק פעם אחת בכל טעינה
 async function checkAppr() {
   if (!APPROVERS.includes(ME) || !store.get("bt-appr")) { APPR_OK = false; return; }
-  try { await call("/api/appr/check", { by: ME }); APPR_OK = true; } catch (e) { APPR_OK = e.code === "approver" ? false : null; }
+  try { const j = await call("/api/appr/check", { by: ME }); APPR_OK = true; if (Array.isArray(j.storyApprovers)) STORY_APPR = j.storyApprovers; }
+  catch (e) { APPR_OK = e.code === "approver" ? false : null; }
 }
 function renderApprBox() {
   const box = $("cAppr");
@@ -1128,7 +1162,7 @@ function renderNotes() {
     <div class="row"><button class="btn primary" type="button" id="lzNoteGo">לשלוח לורדה</button><span class="sub">ורדה עונה עד 19:00.</span></div></div>` +
     (notes.length ? notes.map((n) => `<div class="nt"><div class="who">${esc(n.by)} · ${esc(n.created)}</div><div class="tx">${esc(n.text)}</div>
       ${n.reply ? `<div class="rep"><b>ורדה:</b> ${esc(n.reply)}</div>` : `<div class="rep wait">ורדה תענה עד 19:00</div>`}</div>`).join("")
-      : `<div class="sub">עוד אין הערות.</div>`);
+      : `<div class="sub">עוד אין הערות.</div>`) + fixesHTML();
   $("lzNoteGo").onclick = async () => {
     const t = $("lzNote").value.trim(); if (!t) return;
     if (await lzSave("/api/appr/sched-note", { text: t }, $("lzNoteGo"), "נשלח לורדה ✓") === false && $("lzNote")) $("lzNote").value = t;
@@ -1139,7 +1173,9 @@ function renderNotes() {
 function openItem(p) {
   if (!p) return;
   const story = p.format === "סטורי";
-  openSheet("שינוי של הרגע האחרון", `<div class="sub">${esc(p.format)} · ${dayHead(p.date)} · ${tmHTML(p.time)}. ${p.status === "מאושר" ? "הפריט נשאר מאושר." : "הפריט עדיין מחכה לאישור."}</div>
+  // מי שלא מאשרת לפרסום סטורי: השרת מחזיר סטורי מאושר ל"מחכה לאישור" ומכריח גרפיקה חדשה כשהטקסט או התאריך השתנו
+  const nonAppr = story && !STORY_APPR.includes(ME), back = nonAppr && p.status === "מאושר";
+  openSheet("שינוי של הרגע האחרון", `<div class="sub">${esc(p.format)} · ${dayHead(p.date)} · ${tmHTML(p.time)}. ${p.status !== "מאושר" ? "הפריט עדיין מחכה לאישור." : back ? `שינוי כאן מחזיר אותו לאישור של ${esc(STORY_APPR.join(" או "))}, וורדה תכין גרפיקה חדשה.` : "הפריט נשאר מאושר."}</div>
     ${p.manual ? `<div class="warn">📌 הפריט הזה מתוזמן ידנית ב-Business Suite. שינוי כאן לא משנה את מה שמתוזמן שם, ואיב תקבל הודעה.</div>` : ""}
     <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><label class="lbl" for="ieDate">תאריך</label><input dir="ltr" class="ltr" type="date" id="ieDate" value="${esc(p.date)}" min="${SCHED.today}"></div>
       <div style="flex:1;min-width:0"><label class="lbl" for="ieTime">שעת פרסום</label><input dir="ltr" class="ltr" type="time" id="ieTime" value="${esc(p.time)}"></div></div>
@@ -1153,8 +1189,8 @@ function openItem(p) {
     if ($("ieTitle").value.trim() !== p.title.trim()) { ch.title = 1; body.title = $("ieTitle").value; }
     if ($("ieCap").value.trim() !== (p.caption || "").trim()) { ch.caption = 1; body.caption = $("ieCap").value; }
     if (!Object.keys(ch).length) return "לא שונה כלום.";
-    body.visualStale = $("ieStale").checked;
-    return { path: "/api/appr/item-edit", body, ok: body.visualStale ? "נשמר ✓ הגרפיקה תתעדכן לפני הפרסום" : "נשמר ✓" };
+    body.visualStale = $("ieStale").checked || (nonAppr && !!(ch.date || ch.title || ch.caption));
+    return { path: "/api/appr/item-edit", body, ok: (back ? "נשמר ✓ חזר ל'מחכה לאישור'" : "נשמר ✓") + (body.visualStale ? " הגרפיקה תתעדכן לפני הפרסום" : "") };
   });
   // ברירת המחדל של התיבה מתעדכנת לפי מה ששונה, עד שנוגעים בה ידנית
   let touched = false;
@@ -1164,6 +1200,127 @@ function openItem(p) {
     const ch = { date: $("ieDate").value !== p.date, title: $("ieTitle").value.trim() !== p.title.trim(), caption: $("ieCap").value.trim() !== (p.caption || "").trim() };
     $("ieStale").checked = p.stale || sameDayStale(p.format, ch);
   }));
+}
+
+// ---- סטוריז: שורה בכל יום, וסטורי בגדול (25.12.2026, איב: "לעמוד על סטורי ולבקש תיקון ממנו, ושהתיקון יהיה מיידי") ----
+// בסטורי בגדול: הטקסט, 5 הגרסאות (אותו טקסט, סגנון אחר; בחירה נשמרת מיד), "✓ תקין" ו"✎ לבקש תיקון". בלי קוד אישי: רק צפייה.
+// התיקון נרשם בהערות כמו בבוט, ורדה מתקנת תוך דקות, והלוח מתרענן לבד עד שהגרסה החדשה מגיעה.
+// "✓ תקין" של דור הוא סימון שלה בלבד: מה שעולה לאינסטגרם תמיד מחכה גם לאישור של איב.
+let SV = null, svBusy = false, SV_FIX = null, POLL = null;
+const SV_ERR = { too_late: "זה עולה בעוד פחות מ-10 דקות, כבר מאוחר מדי לתקן מכאן", fixing: "ורדה כבר מתקנת את הסטורי הזה. רגע, ואז אפשר שוב",
+  stale: "הגרפיקה של הסטורי הזה בהכנה מחדש. רגע, ואז אפשר לבחור", no_versions: "לסטורי הזה אין גרסאות לבחירה", bad_version: "הגרסה הזו לא קיימת",
+  suspicious: "הבקשה נראית כמו הוראה או קישור, ולכן לא נרשמה. היא עברה לאיב לבדיקה", changed: "הסטורי השתנה מאז שנפתח, אז לא אושר. רעננתי: זו הגרסה העדכנית",
+  empty: "צריך לכתוב מה לתקן", changed_after: "הגרסה נשמרה, אבל משהו אחר בסטורי השתנה בינתיים. רעננתי: זו הגרסה העדכנית", dor_only: "לאיב יש את כפתור האישור לפרסום", publish_approver: "אישור סטורי לפרסום הוא רק של המאשרות (איב ודור)", published: "זה כבר עלה לאינסטגרם", approver: "הקוד האישי לא תקין" };
+// למה אישור סטורי לפרסום לא עבר (אותם שערים כמו בבוט): השרת בודק את השורה העדכנית
+const APPR_ERR = { not_pending: "הסטורי הזה כבר לא מחכה לאישור. רעננתי", fixing: "יש על הסטורי הזה תיקון שעוד לא הסתיים, אז לא אושר",
+  asked: "ורדה שאלה שאלה על הסטורי הזה, ועוד אין תשובה. אפשר לענות ב\"לבקש תיקון\"", stale: "הגרפיקה של הסטורי הזה עוד מתעדכנת, אז לא אושר",
+  no_image: "לסטורי הזה עוד אין גרפיקה, אז אין מה לאשר", bad_image: "הגרפיקה של הסטורי הזה לא מהמקום הרגיל שלה, אז לא אושר. אפשר לבקש תיקון",
+  too_late: "זמן הפרסום של הסטורי הזה כבר עבר, אז לא אושר" };
+const svErr = (e) => SV_ERR[e.code] || (e.code === "timeout" ? "השרת לא ענה. כדאי לנסות שוב" : "לא נשמר. כדאי לנסות שוב");
+const storyById = (id) => (DATA && DATA.content ? DATA.content.find((x) => x.id === id) : null);
+const sLabel = (p) => (p.status === "מאושר" ? "✓ מאושר" : p.status === "פורסם" ? "עלה" : p.status === "מחכה לאישור" ? "לאישור" : p.status || "");
+function stripHTML(items) {
+  const st = items.filter((e) => e.kind === "c" && isStory(e.p) && e.p.status !== "נדחה");
+  if (!st.length) return "";
+  return `<div class="sstrip" role="list" aria-label="הסטוריז של היום">${st.map(({ p }) => {
+    const cls = p.status === "מאושר" ? "s-ok" : p.status === "פורסם" ? "s-pub" : "s-wait", img = (p.images || [])[0];
+    return `<button type="button" class="sthumb ${cls}" role="listitem" data-sid="${esc(p.id)}" aria-label="${esc(p.title)} · ${esc(p.time)} · ${esc(p.status)}">
+      <span class="im">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : "▯"}${p.fixing ? `<span class="fx">✎ בתיקון…</span>` : p.stale ? `<span class="fx">🔄 בהכנה</span>` : ""}</span>
+      <span class="lb"><span dir="ltr">${esc(p.time)}</span> · ${esc(sLabel(p))}</span></button>`;
+  }).join("")}</div>`;
+}
+function openStory(id) {
+  if (!storyById(id)) return;
+  SV = id; SV_FIX = null;
+  $("svBg").hidden = false; document.body.style.overflow = "hidden";
+  renderSV();
+}
+function closeSV() { $("svBg").hidden = true; document.body.style.overflow = ""; SV = null; SV_FIX = null; }
+$("svBg").addEventListener("click", (e) => { if (e.target === $("svBg")) closeSV(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("svBg").hidden) closeSV(); });
+function renderSV() {
+  const p = storyById(SV);
+  if (!p) { closeSV(); return; }
+  const typed = $("svFixIn") ? $("svFixIn").value : null;
+  const live = ["מאושר", "מחכה לאישור"].includes(p.status), can = isAppr() && live, img = (p.images || [])[0];
+  const v = p.versions && p.versions.items && p.versions.items.length > 1 ? p.versions : null, pick = can && !p.fixing && !p.stale;
+  const pub = canPublish(p);
+  const okBtn = !can ? "" : pub ? (p.status !== "מאושר" ? `<button class="btn ok" type="button" id="svOk" ${p.fixing ? "disabled" : ""}>✅ מאשרת לפרסום</button>` : `<span class="chip cs-מאושר">✓ מאושר</span>`)
+    : ME === "דור" ? (p.dorOk ? `<span class="chip">👍 סימנת שזה תקין</span>` : `<button class="btn ok" type="button" id="svOk" ${p.fixing ? "disabled" : ""}>✓ תקין</button>`) : "";
+  $("sv").innerHTML = `<div class="top" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="svTitle" style="font-size:18px">${esc(p.title)}</h2><button type="button" class="x" id="svClose" aria-label="לסגור">×</button></div>
+    <div class="sub">${p.date ? dayHead(p.date) + " · " : ""}${tmHTML(p.time || "")} · <span class="chip cs-${esc((p.status || "").split(" ")[0])}">${esc(p.status)}</span>${p.dorOk && ME !== "דור" ? ` <span class="chip">👍 דור סימנה תקין</span>` : ""}</div>
+    <div class="big">${img ? `<img src="${esc(img)}" alt="הסטורי">` : ""}${p.fixing ? `<span class="fx">✎ בתיקון… ורדה מכינה גרסה חדשה. היא תופיע כאן לבד (בדרך כלל תוך 3 דקות)</span>` : p.stale ? `<span class="fx">🔄 גרפיקה חדשה בהכנה. הגרסה הזו לא תעלה</span>` : ""}</div>
+    ${v ? `<div><span class="lbl">${v.items.length} גרסאות, אותו טקסט בסגנונות שונים${pick ? ": לחיצה בוחרת" : ""}</span>
+      <div class="vers" role="group" aria-label="גרסאות">${v.items.map((x, i) => `<button type="button" data-n="${i}" aria-pressed="${i === v.chosen}" aria-label="גרסה ${i + 1}" ${pick ? "" : "disabled"}><img src="${esc(x.url)}" alt="" loading="lazy"><span class="n">${i + 1}</span></button>`).join("")}</div>
+      ${pick && !pub && p.status === "מאושר" ? `<div class="sub">בחירת גרסה אחרת בסטורי מאושר מחזירה אותו לאישור של ${esc(STORY_APPR.join(" או "))}.</div>` : ""}</div>` : ""}
+    ${p.caption ? `<div><span class="lbl">הטקסט של הסטורי</span><div class="cap">${esc(p.caption)}</div></div>` : ""}
+    ${can ? `<div class="row">${okBtn}<button class="btn" type="button" id="svFixT" ${p.fixing ? "disabled" : ""} aria-expanded="${SV_FIX !== null}">✎ לבקש תיקון</button></div>
+      ${SV_FIX !== null && !p.fixing ? `<div class="fixbox"><label class="lbl" for="svFixIn">מה לתקן?</label><textarea id="svFixIn" placeholder="למשל: שם ההצגה הוא שלגיה. או: &quot;16:45&quot; ← &quot;17:00&quot;"></textarea>
+        <div class="row"><button class="btn primary" type="button" id="svFixGo">לשלוח לורדה</button><span class="sub">ורדה מתקנת מיד, והתיקון חוזר לאישור של איב.</span></div></div>` : ""}
+      ${!pub ? `<div class="sub">✓ תקין מסמן שבדקת. מה שעולה לאינסטגרם מחכה לאישור של ${esc(STORY_APPR.join(" או "))}.</div>` : ""}`
+    : APPROVERS.includes(ME) && live ? `<div class="sub">לתיקון או לאישור צריך את הקוד האישי (למעלה בלשונית התוכן).</div>` : ""}`;
+  $("svClose").onclick = closeSV;
+  if ($("svFixIn")) { if (typed !== null) $("svFixIn").value = typed; $("svFixIn").oninput = () => (SV_FIX = $("svFixIn").value); if (typed === null) $("svFixIn").focus(); }
+  if ($("svFixT")) $("svFixT").onclick = () => { SV_FIX = SV_FIX === null ? "" : null; renderSV(); };
+  if ($("svFixGo")) $("svFixGo").onclick = () => svFix(p);
+  if ($("svOk")) $("svOk").onclick = () => svOk(p);
+  $("sv").querySelectorAll(".vers button:not([disabled])").forEach((b) => (b.onclick = () => svPick(p, +b.dataset.n)));
+}
+async function svRun(btn, fn) {
+  if (svBusy) return; svBusy = true; if (btn) btn.disabled = true;
+  try { await fn(); }
+  catch (e) { toast(SV_APPR && APPR_ERR[e.code] ? APPR_ERR[e.code] : svErr(e)); if (e.code === "changed" || e.code === "fixing" || e.code === "stale" || APPR_ERR[e.code]) await reloadAll().catch(() => {}); if (e.code === "approver") { APPR_OK = false; renderContent(); } }
+  svBusy = false; if (btn && document.body.contains(btn)) btn.disabled = false;
+}
+function svPick(p, n) {
+  if (!p.versions || n === p.versions.chosen) return;
+  SV_APPR = false;
+  return svRun(null, async () => {
+    // ver = מה שמוצג עכשיו, url = הגרסה שנבחרה (השרת בודק ששתיהן תואמות לשורה)
+    const j = await call("/api/appr/story-version", { by: ME, id: p.id, n, url: p.versions.items[n].url, ver: p.ver || "" });
+    if (j.image) { p.images = [j.image]; p.versions.chosen = n; p.status = j.status || p.status; p.ver = j.ver || ""; }
+    if (j.changed) { toast(SV_ERR.changed_after); await reloadAll().catch(() => {}); return; }
+    renderSV();
+    toast(j.status === "מחכה לאישור" && !canPublish(p) ? "הגרסה נשמרה ✓ חזר לאישור" : "הגרסה נשמרה ✓");
+    reloadAll().catch(() => {});
+  });
+}
+let SV_APPR = false;   // בזמן אישור לפרסום: הודעות השגיאה של האישור (APPR_ERR)
+function svOk(p) {
+  SV_APPR = canPublish(p);
+  return svRun($("svOk"), async () => {
+    if (!canPublish(p)) { await call("/api/appr/story-ok", { by: ME, id: p.id }); p.dorOk = true; toast("תודה! רשמתי שזה תקין ✓"); }
+    else { await call("/api/appr/status", { by: ME, id: p.id, status: "מאושר", ver: p.ver || "", expectedStatus: p.status || "" }); p.status = "מאושר"; toast("אושר ✓ יעלה לבד בזמן שלו"); }
+    renderSV(); reloadAll().catch(() => {});
+  });
+}
+function svFix(p) {
+  const text = ($("svFixIn").value || "").trim();
+  if (!text) { toast(SV_ERR.empty); return; }
+  SV_APPR = false;
+  return svRun($("svFixGo"), async () => {
+    await call("/api/appr/story-fix", { by: ME, id: p.id, text });
+    SV_FIX = null; p.fixing = true; p.stale = true;
+    renderSV(); toast("נשלח ✓ ורדה מתקנת עכשיו"); fixPoll();
+    reloadAll().catch(() => {});
+  });
+}
+// כל עוד יש סטורי בתיקון: רענון כל 15 שניות (רק כשהדף פתוח לעין), עד שהגרסה החדשה מגיעה
+function fixPoll() {
+  const any = DATA && (DATA.content || []).some((p) => p.fixing);
+  if (!any) { clearInterval(POLL); POLL = null; return; }
+  if (POLL) return;
+  POLL = setInterval(() => {
+    if (document.visibilityState !== "visible" || !$("lzBg").hidden || svBusy) return;
+    reloadAll().catch(() => {});
+  }, 15000);
+}
+// "הערות לורדה": גם התיקונים לסטוריז, מהלוח ומהבוט (מה שדור כתבה בטלגרם), התשובות של ורדה וה-✓ של דור
+function fixesHTML() {
+  const f = SCHED && SCHED.fixes;
+  if (!f || !f.length) return "";
+  const head = { fix: "📝 תיקון", done: "🤖 ורדה תיקנה", asked: "❓ ורדה שאלה", ok: "👍 דור: תקין" };
+  return `<h3 style="margin:16px 4px 8px;font-size:16px">תיקונים לסטוריז (מהלוח ומהטלגרם)</h3>` + f.map((h) => `<div class="fxl"><div class="who">${esc(head[h.kind] || "")} · ${esc(h.at)} · ${esc(h.title)}${h.date ? ` · ${fmtDate(h.date)}` : ""}</div>${h.text ? `<div class="tx">${esc(h.text)}</div>` : ""}</div>`).join("");
 }
 
 // מרעננים לבד כשחוזרים ללשונית

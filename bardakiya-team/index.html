@@ -78,6 +78,25 @@ textarea { resize: vertical; min-height: 84px; }
 .btn { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 9px 20px 11px; font-weight: 700; font-size: 16px; min-height: 44px; }
 .btn.primary { background: var(--ink); color: var(--cream); }
 .btn:disabled { opacity: .45; cursor: default; }
+/* בדיקת השבוע */
+.wc-card { background: var(--paper); border: 2px solid var(--orange); border-radius: 18px; padding: 14px; margin-bottom: 18px; }
+.wc-card.done { border-color: var(--green); }
+.wc-card h2 { margin: 0 0 4px; }
+.wc-it { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+.wc-it.off { background: var(--peach-t); }
+.wc-it .wc-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.wc-it .seg button { flex: 1; }
+.wc-it .txtin { margin-top: 8px; }
+.wc-more { background: none; border: 0; padding: 8px 0 0; font-weight: 700; font-size: 14px; text-decoration: underline; color: var(--ink); min-height: 36px; }
+.wc-sec { margin-top: 18px; }
+.wc-sec > .lbl { font-size: 16px; }
+.wc-hr { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; margin-top: 8px; }
+.wc-hr select, .wc-hr input[type="time"] { min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); padding: 6px 10px; font: inherit; color: var(--ink); width: auto; flex: 1 1 120px; min-width: 0; margin: 0; }
+.wc-hr select { -webkit-appearance: none; appearance: none; flex-basis: 150px; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: 14px 55%, 20px 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-inline-end: 30px; }
+.wc-hr input[type="time"] { flex: 0 1 118px; }
+.wc-hr .wc-lb { font-size: 14px; font-weight: 700; }
+.wc-hr .x { margin-inline-start: auto; }
+.wc-have { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
 .empty { text-align: center; color: var(--ink); padding: 28px 10px; background: var(--green-t); border-radius: 18px; border: 2px dashed var(--green); }
 
 .fab { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); border: 0; background: var(--orange); color: var(--ink); font-weight: 900; font-size: 18px; border-radius: 999px; padding: 13px 26px 15px; box-shadow: 0 8px 22px rgba(92,74,99,.28); z-index: 5; white-space: nowrap; }
@@ -416,7 +435,7 @@ let KEY = null, ME = store.get("bt-me"), DATA = null, FILTER = store.get("bt-fil
 // הקוד מגיע בקישור (#k=...), נשמר בטלפון ונמחק מהכתובת
 (function readKey() {
   // #reset clears what this phone remembered (stuck state from an older visit); the team code is asked again.
-  const hash = location.hash; // read once: the reset below must not drop a code that came in the same link
+  const hash = location.hash; if (/^#week\b/.test(hash)) WANT_TAB = "week"; // הקישור מהתזכורת של בדיקת השבוע // read once: the reset below must not drop a code that came in the same link
   if (/[#&]reset\b/.test(hash)) { ["bt-key", "bt-appr", "bt-dev", "bt-me", "bt-tab", "bt-filter"].forEach((k) => store.del(k)); history.replaceState(null, "", location.pathname + location.search); }
   const m = /[#&]k=([A-Za-z0-9]+)/.exec(hash);
   if (m) { store.set("bt-key", m[1]); history.replaceState(null, "", location.pathname + location.search); }
@@ -463,6 +482,7 @@ function ago(s) {
 const ageDays = (s) => { const d = parseStamp(s); return d ? (Date.now() - d) / 86400000 : 0; };
 const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${+d}.${+m}`; };
 
+var WANT_TAB; // var: נקבע כבר בקריאת הכתובת למעלה
 // ---- כניסה ----
 function showGate() {
   $("app").hidden = true; $("fab").hidden = true; $("gate").hidden = false;
@@ -511,7 +531,7 @@ async function boot() {
   $("meName").textContent = ME;
   await checkAppr();
   render();
-  selectTab(store.get("bt-tab") || "track");
+  selectTab(WANT_TAB || store.get("bt-tab") || "track"); WANT_TAB = null;
 }
 async function load(first) {
   DATA = await call("/api/list");
@@ -525,7 +545,7 @@ function selectTab(name) {
   if (!["track", "week", "content", "shifts"].includes(name)) name = "track";
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"));
   ["track", "week", "content", "shifts"].forEach((n) => ($("tab-" + n).hidden = n !== name));
-  if (name === "content" && SCHED === null && isAppr()) loadSched();
+  if ((name === "content" || name === "week") && SCHED === null && isAppr()) loadSched();
   $("fab").hidden = name !== "track";
   store.set("bt-tab", name);
 }
@@ -741,8 +761,8 @@ function renderShifts() {
 // ---- השבוע ----
 function renderWeek() {
   const w = DATA.week, el = $("tab-week");
-  if (!w) { el.innerHTML = `<div class="empty">לא הצלחתי לקרוא כרגע את הטופס של השבוע.</div>`; return; }
-  let h = "";
+  let h = wcCardHTML();
+  if (!w) { el.innerHTML = h + `<div class="empty">לא הצלחתי לקרוא כרגע את הטופס של השבוע.</div>`; wcBindCard(); return; }
   if (w.week) {
     h += `<h2>השבוע שמתחיל ב-${esc(fmtDate(w.week))}</h2><div class="sub" style="margin:-4px 0 10px">דניאלה מילאה ${esc(w.filled ? ago(new Date(w.filled).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })) : "")}</div>`;
     h += w.answers.length ? w.answers.map((a) => `<div class="qa"><b>${esc(a.label)}</b><span>${esc(a.value)}</span></div>`).join("") : `<div class="empty">בטופס האחרון לא נכתב שום שינוי או פעילות מיוחדת.</div>`;
@@ -750,7 +770,7 @@ function renderWeek() {
   h += `<div class="row" style="margin:10px 0 22px"><a class="link" href="${WEEK_FORM_URL}" target="_blank" rel="noopener">לטופס השבועי ←</a></div>`;
   if (w.fixed.length) h += `<h2>החוגים הקבועים</h2>` + w.fixed.map((f) => `<div class="qa"><b>${esc(f.name)}</b><span>${esc([f.days, f.time, f.ages && "גילאים " + f.ages].filter(Boolean).join(" · "))}</span></div>`).join("");
   h += `<div class="row" style="margin-top:10px"><a class="link" href="${FIXED_FORM_URL}" target="_blank" rel="noopener">לעדכן חוג קבוע ←</a></div>`;
-  el.innerHTML = h;
+  el.innerHTML = h; wcBindCard();
 }
 
 // ---- תוכן: לוח אחד לשבועיים (24.12.2026, בקשה של איב): מה עולה ומתי, יום אחרי יום, סטוריז ופוסטים יחד ----
@@ -1150,7 +1170,7 @@ async function loadSched() {
   if (!isAppr()) { SCHED = null; renderContent(); return; }
   if (SCHED === null) { SCHED = { loading: true }; renderContent(); }
   SCHED = await fetchSched();
-  renderContent();
+  renderContent(); if (DATA) renderWeek();
 }
 // אחרי כל שינוי: התוכן והלו״ז יחד (ביטול פעילות משנה גם את הסטורי שלה)
 async function reloadAll() {
@@ -1166,6 +1186,120 @@ async function lzSave(path, body, btn, ok) {
   catch (e) { toast(lzErr(e)); if (btn) btn.disabled = false; if (e.code === "approver") { APPR_OK = false; renderContent(); } }
   lzBusy = false;
   return done;
+}
+
+// ---- בדיקת השבוע (31.12.2026): מסך אחד למאשרת. מה מתקיים, פרט לכל פעילות, שעות מיוחדות, פעילות חדשה ----
+// התשובות נכתבות ללו״ז בנתיבים הקיימים. נשלח רק מה שהשתנה.
+const wcAdd = (iso, n) => { const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const wcSun = (iso) => wcAdd(iso, -new Date(iso + "T12:00").getDay());
+const wcIsHours = (n) => /סגור|נסגר|שעות\s*מיוחדות|פתוח(ה|ים)?\s+עד/.test(n || "");
+const wcT = (t) => t.replace(/^0/, ""); // 09:00 -> 9:00, כמו בנוסחים הקבועים של שורות השעות
+function wcWeeks() {
+  const t = SCHED.today, cur = wcSun(t), next = wcAdd(cur, 7);
+  return { cur, next, def: new Date(t + "T12:00").getDay() >= 3 ? next : cur };
+}
+const wcRange = (w) => `${fmtDate(w)} עד ${fmtDate(wcAdd(w, 6))}`;
+function wcCardHTML() {
+  if (!isAppr()) return "";
+  if (!SCHED || !SCHED.days) return `<div class="wc-card"><h2>בדיקת השבוע</h2><div class="sub">${SCHED && SCHED.error ? "הלו״ז לא נטען כרגע. כדאי לרענן." : "טוען…"}</div></div>`;
+  const { cur, next, def } = wcWeeks(), done = (SCHED.weekCheck || {})[def];
+  const other = def === next ? cur : next, od = (SCHED.weekCheck || {})[other];
+  return `<div class="wc-card${done ? " done" : ""}"><h2>בדיקת השבוע · ${esc(wcRange(def))}</h2>
+    <div class="sub" style="margin-bottom:10px">${done ? `✓ ${esc(done.by)} מילאה ${esc(ago(done.t))}. אפשר לעדכן שוב.` : "עוד לא מולאה. שתי דקות: מה מתקיים, שם ההצגה, שעות מיוחדות."}</div>
+    <div class="row"><button class="btn primary" type="button" data-wc="${def}">${done ? "לעדכן" : "למלא עכשיו"}</button>
+    <button class="wc-more" type="button" data-wc="${other}" style="padding:0">${other === next ? "השבוע הבא" : "השבוע הזה"} (${esc(wcRange(other))})${od ? " ✓" : ""}</button></div></div>`;
+}
+function wcBindCard() { $("tab-week").querySelectorAll("[data-wc]").forEach((b) => (b.onclick = () => openWeekCheck(b.dataset.wc))); }
+function openWeekCheck(week) {
+  const days = SCHED.days.filter((d) => d.date >= week && d.date <= wcAdd(week, 6));
+  if (!days.length) { toast("השבוע הזה כבר מאחורינו"); return; }
+  const fixed = days.flatMap((d) => d.items.filter((i) => i.kind === "קבוע"));
+  const vars = days.flatMap((d) => d.items.filter((i) => i.kind !== "קבוע" && i.status !== "בוטל"));
+  const hoursHave = vars.filter((i) => wcIsHours(i.name)), extraHave = vars.filter((i) => !wcIsHours(i.name));
+  const dayOpts = days.map((d) => `<option value="${d.date}">${esc(dayHead(d.date))}</option>`).join("");
+  const yn = (id) => `<div class="seg" id="${id}"><button type="button" data-v="no" aria-pressed="true">לא</button><button type="button" data-v="yes" aria-pressed="false">כן</button></div>`;
+  const inner = `<div class="sub">${esc(wcRange(week))}. מסמנים רק מה ששונה מהרגיל, ולוחצים "שלחתי" בסוף.</div>
+    <div class="wc-sec"><span class="lbl">1. הפעילויות הקבועות</span>
+    ${fixed.length ? fixed.map((i, n) => `<div class="wc-it${i.status === "בוטל" ? " off" : ""}" data-n="${n}">
+      <div class="wc-h"><b>${esc(i.name)}</b><span class="sub">${esc(dayHead(i.date))} · <bdi dir="ltr">${esc(i.time)}</bdi></span></div>
+      <div class="seg"><button type="button" data-v="מתקיים" aria-pressed="${i.status !== "בוטל"}">✓ מתקיים</button><button type="button" data-v="בוטל" aria-pressed="${i.status === "בוטל"}">✗ לא מתקיים</button></div>
+      ${i.detailLabel || i.detail ? `<input class="txtin wc-det" value="${esc(i.detail)}" placeholder="${esc(i.detailLabel ? i.detailLabel + "?" : "משהו מיוחד השבוע?")}" aria-label="${esc((i.detailLabel || "פרט") + " · " + i.name + " " + dayHead(i.date))}">`
+        : `<button type="button" class="wc-more">＋ משהו מיוחד השבוע?</button>`}</div>`).join("") : `<div class="sub">אין פעילויות קבועות בימים שנשארו בשבוע הזה.</div>`}</div>
+    <div class="wc-sec"><span class="lbl">2. יש שינוי בשעות הפתיחה או יום סגור?</span>${yn("wcHq")}
+      ${hoursHave.length ? `<div class="wc-have">כבר בלו״ז: ${hoursHave.map((i) => esc(dayHead(i.date) + " · " + i.name)).join(" | ")}</div>` : ""}
+      <div id="wcHours" hidden><div id="wcHrows"></div><button type="button" class="wc-more" id="wcHadd">＋ עוד יום</button></div></div>
+    <div class="wc-sec"><span class="lbl">3. יש פעילות מיוחדת השבוע?</span>${yn("wcXq")}
+      ${extraHave.length ? `<div class="wc-have">כבר בלו״ז: ${extraHave.map((i) => esc(dayHead(i.date) + " · " + i.name)).join(" | ")}</div>` : ""}
+      <div id="wcExtra" hidden>
+        <div style="margin-top:8px"><label class="lbl" for="wcXname">מה קורה?</label><input class="txtin" id="wcXname" placeholder="למשל: סדנת עוגיות"></div>
+        <div class="wc-hr"><select id="wcXday" aria-label="באיזה יום">${dayOpts}</select><span class="wc-lb">בשעה</span><input dir="ltr" class="ltr" type="time" id="wcXtime" aria-label="באיזו שעה"></div>
+        <div style="margin-top:8px"><label class="lbl" for="wcXages">לאילו גילאים? (לא חובה)</label><input class="txtin" id="wcXages" placeholder="1-3"></div>
+        <div style="margin-top:8px"><label class="lbl" for="wcXdet">פרטים לסטורי (לא חובה)</label><input class="txtin" id="wcXdet"></div></div></div>`;
+  openSheet("בדיקת השבוע", inner, null);
+  const save = $("lzSave"); save.type = "button"; save.textContent = "שלחתי ✓";
+  const F = $("lzForm");
+  F.querySelectorAll(".wc-it").forEach((el) => {
+    el.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { el.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); el.classList.toggle("off", b.dataset.v === "בוטל"); }));
+    const more = el.querySelector(".wc-more");
+    if (more) more.onclick = () => { more.outerHTML = `<input class="txtin wc-det" placeholder="משהו מיוחד השבוע?" aria-label="משהו מיוחד">`; el.querySelector(".wc-det").focus(); };
+  });
+  const addHrow = () => {
+    const r = document.createElement("div"); r.className = "wc-hr";
+    r.innerHTML = `<select class="wc-hd" aria-label="באיזה יום">${dayOpts}</select>
+      <select class="wc-hk" aria-label="מה משתנה"><option value="closed">יום סגור</option><option value="close_at">נסגרים מוקדם, ב-</option><option value="range">שעות אחרות</option></select>
+      <input dir="ltr" class="ltr wc-ha" type="time" aria-label="משעה" hidden><span class="wc-dash wc-lb" hidden>עד</span><input dir="ltr" class="ltr wc-hb" type="time" aria-label="עד שעה" hidden>
+      <button type="button" class="x" aria-label="להסיר">×</button>`;
+    const k = r.querySelector(".wc-hk"), sync = () => { const v = k.value; r.querySelector(".wc-ha").hidden = v === "closed"; r.querySelector(".wc-ha").setAttribute("aria-label", v === "close_at" ? "נסגרים בשעה" : "משעה"); r.querySelector(".wc-dash").hidden = r.querySelector(".wc-hb").hidden = v !== "range"; };
+    k.onchange = sync; r.querySelector(".x").onclick = () => r.remove();
+    $("wcHrows").appendChild(r);
+  };
+  const bindYn = (id, box, onYes) => $(id).querySelectorAll("button").forEach((b) => (b.onclick = () => {
+    $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); $(box).hidden = b.dataset.v !== "yes"; if (b.dataset.v === "yes" && onYes) onYes(); }));
+  bindYn("wcHq", "wcHours", () => { if (!$("wcHrows").children.length) addHrow(); });
+  bindYn("wcXq", "wcExtra");
+  $("wcHadd").onclick = addHrow;
+  const fail = (m) => { $("lzErr").textContent = m; $("lzErr").hidden = false; };
+  save.onclick = async () => {
+    if (lzBusy) return;
+    // מה לשלוח. כל פעולה נשלחת פעם אחת: אם אחת נכשלת ומנסים שוב, מה שכבר נשמר לא נשלח שוב
+    const ops = [];
+    F.querySelectorAll(".wc-it").forEach((el) => {
+      const i = fixed[+el.dataset.n], st = el.querySelector('.seg [aria-pressed="true"]').dataset.v, det = el.querySelector(".wc-det");
+      const body = { templateId: i.templateId, date: i.date };
+      if (st !== i.status) body.status = st;
+      if (det && det.value.trim() !== (i.detail || "").trim()) body.detail = det.value.trim();
+      if (!el.dataset.sent && (body.status !== undefined || body.detail !== undefined)) ops.push({ el, path: "/api/appr/sched-set", body, what: i.name + " " + dayHead(i.date) });
+    });
+    if ($("wcHq").querySelector('[aria-pressed="true"]').dataset.v === "yes") for (const r of $("wcHrows").children) {
+      if (r.dataset.sent) continue;
+      const k = r.querySelector(".wc-hk").value, a = r.querySelector(".wc-ha").value, b = r.querySelector(".wc-hb").value, date = r.querySelector(".wc-hd").value;
+      if (k !== "closed" && !a) return fail("חסרה שעה בשינוי השעות של " + dayHead(date));
+      if (k === "range" && (!b || b <= a)) return fail("בשעות האחרות של " + dayHead(date) + " שעת הסיום צריכה להיות אחרי שעת ההתחלה");
+      const name = k === "closed" ? "יום סגור" : k === "close_at" ? "נסגרים ב-" + wcT(a) : `שעות מיוחדות: ${wcT(a)}-${wcT(b)}`;
+      ops.push({ el: r, path: "/api/appr/sched-var", body: { date, time: k === "closed" ? "08:00" : a, name, guide: "", ages: "", detail: "", notes: "" }, what: name + " " + dayHead(date) });
+    }
+    const X = $("wcExtra");
+    if ($("wcXq").querySelector('[aria-pressed="true"]').dataset.v === "yes" && !X.dataset.sent) {
+      const name = $("wcXname").value.trim(), time = $("wcXtime").value;
+      if (!name) return fail("חסר שם לפעילות המיוחדת");
+      if (!time) return fail("חסרה שעה לפעילות המיוחדת");
+      ops.push({ el: X, path: "/api/appr/sched-var", body: { date: $("wcXday").value, time, name, guide: "", ages: $("wcXages").value.trim(), detail: $("wcXdet").value.trim(), notes: "" }, what: name });
+    }
+    lzBusy = true; save.disabled = true; $("lzErr").hidden = true;
+    let n = 0;
+    try {
+      for (const o of ops) { save.textContent = `שומרת ${++n} מתוך ${ops.length}…`; await call(o.path, { by: ME, ...o.body }); o.el.dataset.sent = "1"; }
+      n = ops.length + 1;
+      await call("/api/appr/sched-week-done", { by: ME, week });
+      closeSheet(); toast(ops.length ? `נשלח ✓ ${ops.length === 1 ? "שינוי אחד" : ops.length + " שינויים"}, ורדה מעדכנת את הסטוריז` : "נשלח ✓ הכול כרגיל השבוע");
+      lzBusy = false; await reloadAll().catch(() => {});
+    } catch (e) {
+      const o = ops[n - 1];
+      fail((n > 1 ? `נשמרו ${Math.min(n - 1, ops.length)} מתוך ${ops.length}. ` : "") + (o ? `לא נשמר: ${o.what}. ` : "") + lzErr(e) + ". מה שכבר נשמר לא יישלח פעמיים.");
+      save.disabled = false; save.textContent = "שלחתי ✓"; lzBusy = false;
+      if (e.code === "approver") APPR_OK = false;
+    }
+  };
 }
 
 // חלון עריכה אחד: פעילות קבועה בתאריך, סטורי ליום (פעילות משתנה, חדשה או קיימת), או שינוי של הרגע האחרון בפריט

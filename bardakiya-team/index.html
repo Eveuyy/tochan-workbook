@@ -417,7 +417,7 @@ let KEY = null, ME = store.get("bt-me"), DATA = null, FILTER = store.get("bt-fil
 (function readKey() {
   // #reset clears what this phone remembered (stuck state from an older visit); the team code is asked again.
   const hash = location.hash; // read once: the reset below must not drop a code that came in the same link
-  if (/[#&]reset\b/.test(hash)) { ["bt-key", "bt-appr", "bt-me", "bt-tab", "bt-filter"].forEach((k) => store.del(k)); history.replaceState(null, "", location.pathname + location.search); }
+  if (/[#&]reset\b/.test(hash)) { ["bt-key", "bt-appr", "bt-dev", "bt-me", "bt-tab", "bt-filter"].forEach((k) => store.del(k)); history.replaceState(null, "", location.pathname + location.search); }
   const m = /[#&]k=([A-Za-z0-9]+)/.exec(hash);
   if (m) { store.set("bt-key", m[1]); history.replaceState(null, "", location.pathname + location.search); }
   // קוד אישי של מאשרת (איב / דור): מגיע בקישור נפרד (#a=...), נשמר בטלפון ונמחק מהכתובת
@@ -431,6 +431,7 @@ async function call(path, body = {}, opt = {}) {
   // opt.ms: a longer cap (Varda's chat). opt.once: never resend to the other address (a chat message must not run twice).
   const headers = { "Content-Type": "application/json", "X-Team-Key": KEY || "" };
   if (store.get("bt-appr")) headers["X-Approver-Key"] = store.get("bt-appr");
+  if (store.get("bt-dev")) headers["X-Device"] = store.get("bt-dev"); // מכשיר שכבר נכנס עם הקוד האישי: לא נחסם בגלל ניחושים של אחרים
   const send = async (base, ms) => {
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), ms);
     try { return await fetch(base + path, { method: "POST", headers, body: JSON.stringify(body), signal: ctrl.signal }); }
@@ -475,10 +476,10 @@ $("keyGo").onclick = async () => {
   if (!v) return;
   // בקשה אחת עם הקוד בשני התפקידים, כדי שקוד שגוי ייספר פעם אחת בנעילה. השרת עונה איזה תפקיד הקוד ממלא, ורק הוא נשמר
   KEY = v; store.set("bt-appr", v);
-  try { const j = await call("/api/check"); if (j.team) store.set("bt-key", KEY); else { KEY = null; store.del("bt-key"); } if (!j.appr) store.del("bt-appr"); if (j.me) { ME = j.me; store.set("bt-me", ME); } return boot(); }
+  try { const j = await call("/api/check"); if (j.team) store.set("bt-key", KEY); else { KEY = null; store.del("bt-key"); } if (!j.appr) store.del("bt-appr"); if (j.dev) store.set("bt-dev", j.dev); if (j.me) { ME = j.me; store.set("bt-me", ME); } return boot(); }
   catch (e) { KEY = null; store.del("bt-appr"); $("keyErr").textContent = e.code === "locked" ? LOCKED_MSG : KEY_ERR_MSG; $("keyErr").hidden = false; }
 };
-const KEY_ERR_MSG = $("keyErr").textContent, LOCKED_MSG = "יותר מדי ניסיונות שגויים. אפשר לנסות שוב בעוד 15 דקות.";
+const KEY_ERR_MSG = $("keyErr").textContent, LOCKED_MSG = "יותר מדי קודים שגויים, והכניסה נחסמה לזמן מה. בפעם הראשונה ל-15 דקות.";
 // נעילה (5 קודים שגויים): מסך הכניסה עם ההודעה, גם למי שהקוד שלה שמור ונכון
 function showLocked() { $("app").hidden = true; $("fab").hidden = true; $("gate").hidden = false; $("gateKey").hidden = false; $("gateWho").hidden = true; $("keyErr").textContent = LOCKED_MSG; $("keyErr").hidden = false; }
 $("keyIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("keyGo").click(); });
@@ -491,7 +492,7 @@ $("switchMe").onclick = () => { ME = null; store.del("bt-me"); boot(); };
 async function boot() {
   if (!KEY && !store.get("bt-appr")) return showGate();
   // הקוד האישי מכניס בלי קוד צוות, ויודע מי נכנסה
-  if (!KEY) { try { const j = await call("/api/check"); if (j.me) { ME = j.me; store.set("bt-me", ME); } } catch (e) { if (e.code === "auth") { store.del("bt-appr"); return showGate(); } if (e.code === "locked") return showLocked(); } }
+  if (!KEY) { try { const j = await call("/api/check"); if (j.dev) store.set("bt-dev", j.dev); if (j.me) { ME = j.me; store.set("bt-me", ME); } } catch (e) { if (e.code === "auth") { store.del("bt-appr"); return showGate(); } if (e.code === "locked") return showLocked(); } }
   let loading = null;
   if (!DATA) { loading = document.createElement("div"); loading.id = "loadingNote"; loading.style.cssText = "text-align:center;padding:48px 16px;color:#7E5E56;font:16px Heebo,Arial,sans-serif"; loading.textContent = "טוען את הלוח…"; document.body.appendChild(loading); }
   try {
@@ -1413,7 +1414,7 @@ function stuck(err) {
   box.style.cssText = "position:fixed;inset:auto 16px 16px 16px;z-index:99;background:#fff;border:1px solid #e3c9bd;border-radius:16px;padding:16px;font:16px/1.6 Heebo,Arial,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12)";
   box.innerHTML = '<div style="font-weight:800">הלוח נתקע בטעינה</div><div style="color:#7E5E56;font-size:14px">אפשר לאפס את מה שנשמר בטלפון ולהתחיל מחדש. אחרי האיפוס יבקשו את קוד הצוות.</div><button id="stuckReset" style="margin-top:10px;padding:10px 22px;border-radius:999px;border:0;background:#F2207A;color:#fff;font-weight:800">איפוס</button><div style="margin-top:8px;color:#b9a39b;font-size:11px;direction:ltr">' + esc(String(err && (err.message || err)).slice(0, 120)) + "</div>";
   document.body.appendChild(box);
-  document.getElementById("stuckReset").onclick = () => { ["bt-key", "bt-appr", "bt-me", "bt-tab", "bt-filter"].forEach((k) => store.del(k)); location.replace(location.pathname); };
+  document.getElementById("stuckReset").onclick = () => { ["bt-key", "bt-appr", "bt-dev", "bt-me", "bt-tab", "bt-filter"].forEach((k) => store.del(k)); location.replace(location.pathname); };
 }
 window.addEventListener("error", (e) => stuck(e.error || e.message));
 window.addEventListener("unhandledrejection", (e) => stuck(e.reason));

@@ -134,20 +134,57 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
 .bar-top{background:rgba(10,13,18,.85)!important}
 .q .n{color:#C8FF3E!important;border-color:rgba(200,255,62,.45)!important;background:rgba(200,255,62,.08)!important;box-shadow:none!important}
 .practice{padding:16px;border-radius:16px;background:rgba(200,255,62,.07);border:1px solid rgba(200,255,62,.35)}.practice b{display:block;font:800 17px var(--f);color:#C8FF3E;margin-bottom:4px}.practice span{font:500 15.5px/1.6 var(--f);color:var(--soft)}
+
+.info{margin:8px max(4vw,12px) 40px;padding:24px max(4vw,16px) 28px;background:rgba(10,13,18,.8);border-radius:24px;border:1px solid #222A35}
+.info .kicker{display:block;font:700 13px var(--f);color:#C8FF3E;letter-spacing:.4px;margin-bottom:4px}
+.info h2{margin:0 0 16px}
+.info h3{font:800 19px var(--f);margin:24px 0 10px}
+.rows{display:grid;gap:10px}
+.rw{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#10151C;border:1px solid #222A35}
+.rw>i{flex:none;font-style:normal;font-size:22px;line-height:1.3}
+.rw b{display:block;font:800 16.5px/1.35 var(--f)}
+.rw span{display:block;font:500 15.5px/1.55 var(--f);color:var(--soft)}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.nav a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font:800 16px var(--f);text-decoration:none;color:#0A0D12;background:#C8FF3E}
+.nav a.alt{color:#C8FF3E;background:transparent;border:1.5px solid rgba(200,255,62,.55)}
+.nav a:focus-visible,.again:focus-visible{outline:3px solid #C8FF3E;outline-offset:3px}
+.slot{padding:12px 14px;border-radius:14px;background:#10151C;border:1px solid #222A35}
+.slot time{display:block;font:700 14px var(--f);color:#C8FF3E}
+.slot b{display:block;font:800 16.5px var(--f)}
+.slot p{margin:2px 0 0;font:500 15px/1.5 var(--f);color:var(--soft)}
+.info .note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.info .cta{margin-top:22px}
+.saved{font:500 14px var(--f);color:#C8FF3E;text-align:center;margin:-12px 0 18px}
+.again{display:inline-block;margin-top:6px;background:none!important;box-shadow:none!important;color:#C8FF3E!important;font:700 16px var(--f);text-decoration:underline;width:auto;min-height:44px;padding:0 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px max(4vw,12px) 22px}
+.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:12px 6px;border-radius:18px;background:#10151C;border:1px solid rgba(200,255,62,.35);color:var(--ink);text-decoration:none;text-align:center}
+.tiles a i{font-style:normal;font-size:26px;line-height:1}
+.tiles a b{font:800 14.5px/1.25 var(--f)}
+.tiles a:focus-visible{outline:3px solid #C8FF3E;outline-offset:3px}
+.anc,#where,#bring{scroll-margin-top:70px}
+.nav.one{grid-template-columns:minmax(0,1fr)}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
 <main>
   <nav class="bar-top"><b>סדנה פרונטלית · איב × קסם</b></nav>
   <section class="welcome">
-    <h1>מתכוננים ל-<span class="wd">4.1</span> 🧠</h1>
+    <h1>מתכוננים ל-4.1 🧠</h1>
     <p>לפני שנפגשים, נשמח שתקדישו כמה דקות לשאלון הזה. הוא לא מבחן, ואין בו תשובות נכונות.</p>
     <p>המטרה שלו היא שתגיעו כבר עם מחשבה על מה הייתם רוצים להעביר בתוכן שלכם, כדי שכשנתחיל לפתח יחד רעיונות, לא תצטרכו להתחיל מאפס. את עבודת העומק נעשה ביחד בסדנה. וכדי שנוכל להכיר אתכם קצת טוב יותר לפני שניפגש.</p>
   </section>
+  <nav class="tiles" aria-label="מה יש בדף">
+    <a href="#q"><i>📝</i><b>למילוי השאלון</b></a>
+    <a href="#where"><i>📍</i><b>לאן מגיעים</b></a>
+    <a href="#bring"><i>💻</i><b>מה צריך להביא</b></a>
+  </nav>
+  <span id="q" class="anc"></span>
   <form id="lead" novalidate>
     <div class="prog" aria-live="polite"><div class="row"><span>שאלות חובה</span><b id="pc">0 מתוך 9</b></div><div class="bar"><i id="pb"></i></div></div>
     <h2>קצת עליכם</h2>
     <p class="hint">זה לוקח בערך 5 דקות.</p>
+    <p class="saved" id="saved">התשובות נשמרות לבד במכשיר הזה. אפשר לצאת ולחזור מתי שנוח.</p>
     <div class="grid">
       <div class="f" id="w-first"><label for="first">שם פרטי <span class="req">*</span></label><input type="text" id="first" placeholder=" " autocomplete="given-name"></div>
       <div class="f" id="w-last"><label for="last">שם משפחה <span class="req">*</span></label><input type="text" id="last" placeholder=" " autocomplete="family-name"></div>
@@ -183,17 +220,50 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
   <section class="thanks" id="thanks" hidden>
     <div class="big">🧠</div>
     <h2>תודה, קיבלנו!</h2>
-    <p>נתראה ב-<span class="wd">4.1</span>.</p>
-    <div class="practice" style="text-align:right;max-width:30em;margin:18px auto 0"><b>מה להביא</b><span>💻 מחשב נייד<br>מומלץ: מנוי ל-Claude או ל-ChatGPT, ולאתר מנועים כמו כולבו AI או Higgsfield</span></div>
+    <p>נתראה ב-4.1. כל הפרטים ליום עצמו מחכים לכם כאן למטה.</p>
+    <button type="button" class="again" id="again">רוצים לעדכן את התשובות?</button>
+  </section>
+  <section class="info" id="info">
+    <span class="kicker">כל הפרטים במקום אחד</span>
+    <h2>היום עצמו</h2>
+    <div class="rows">
+      <div class="rw"><i>📅</i><div><b>יום שני, 4.1.27</b><span><bdi dir="ltr">9:30–15:00</bdi>. ייתכן שנתארך עד <bdi dir="ltr">16:00</bdi>, לפי קצב הלימוד.</span></div></div>
+      <div class="rw"><i>🕘</i><div><b>מתי להגיע</b><span>מתחילים ב-<bdi dir="ltr">9:30</bdi> בדיוק, אז כדאי להגיע ב-<bdi dir="ltr">9:15</bdi> ולהתמקם עם קפה.</span></div></div>
+      <div class="rw"><i>🍽</i><div><b>ארוחת צהריים</b><span>קייטרינג חלבי ומושקע, עלינו.</span></div></div>
+    </div>
+    <h3 id="where">לאן מגיעים</h3>
+    <div class="rows">
+      <div class="rw"><i>📍</i><div style="flex:1"><b>ROOMS, מתחם BSR City, פתח תקווה</b><span>רחוב השחם 3, בניין Y, קומה 3.</span>
+        <div class="nav"><a href="https://waze.com/ul?ll=32.0906884%2C34.8601228&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a><a class="alt" href="https://www.google.com/maps/search/?api=1&query=%D7%A8%D7%95%D7%9E%D7%A1%20%D7%91%D7%A1%D7%A8%20%D7%A1%D7%99%D7%98%D7%99%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener">Google Maps</a></div></div></div>
+      <div class="rw"><i>🚶</i><div><b>איך מוצאים אותנו בפנים</b><span>מכל כניסה עולים לקומת המסחר, הקומה של החנויות, ומתקדמים לבניין Y. הוא נמצא ליד המקדונלדס. משם עולים לקומה 3.</span></div></div>
+      <div class="rw"><i>🚗</i><div><b>חניה</b><span>חניון BSR City, חניון ציבורי בתשלום. יש עוד חניונים ציבוריים בתשלום ממש בסמוך.</span></div></div>
+      <div class="rw"><i>🚈</i><div style="flex:1"><b>רכבת קלה ואוטובוס</b><span>תחנת שחם של הקו האדום נמצאת ממש ליד המתחם, כמה דקות הליכה. לאוטובוסים, הכפתור כאן יראה לכם את המסלול מהמקום שבו אתם נמצאים.</span>
+        <div class="nav one"><a class="alt" href="https://www.google.com/maps/dir/?api=1&destination=%D7%A8%D7%95%D7%9E%D7%A1%20%D7%91%D7%A1%D7%A8%20%D7%A1%D7%99%D7%98%D7%99%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94&travelmode=transit" target="_blank" rel="noopener">מסלול בתחבורה ציבורית</a></div></div></div>
+    </div>
+    <h3>איך נראה היום</h3>
+    <div class="rows">
+      <div class="slot"><time><bdi dir="ltr">9:30–12:00</bdi></time><b>חלק א׳: הקריאייטיב</b><p>איך מפצחים רעיון ומחדדים מסר. לומדים, ואז עובדים על זה במקום, על העסק או התוכן שלכם.</p></div>
+      <div class="slot"><time>12:00</time><b>הפסקת צהריים</b><p>קייטרינג וארוחת צהריים, עלינו.</p></div>
+      <div class="slot"><time style="direction:rtl">אחרי ההפסקה, עד <bdi dir="ltr">15:00</bdi></time><b>חלק ב׳: מהרעיון לסרטון</b><p>לומדים לכתוב פרומפטים לתמונה ולווידאו, ואז יש זמן עבודה עצמית על הלפטופ, איתנו לידכם.</p></div>
+      <div class="slot"><time>15:00</time><b>יוצאים עם סרטון ראשון ביד</b></div>
+    </div>
+    <h3 id="bring">מה להביא</h3>
+    <div class="rows">
+      <div class="rw"><i>💻</i><div><b>מחשב נייד</b><span>עובדים עליו לאורך כל היום.</span></div></div>
+    </div>
+    <h3>אם יש לכם, מעולה</h3>
+    <div class="rows">
+      <div class="rw"><i>💬</i><div><b>מנוי ל־Claude או ל־ChatGPT</b><span>ההדגמות בסדנה ייעשו על Claude.</span></div></div>
+      <div class="rw"><i>🎬</i><div><b>מנוי לאתר מנועים</b><span>אתר כמו כולבו AI או Higgsfield, שנותן גישה למגוון מנועים.</span></div></div>
+    </div>
+    <p class="note">אין לכם מנוי? לא נלחצים. נעבור על הכול יחד בסדנה, ותקבלו גם קודי הנחה לאתר קולבו.</p>
+    <a class="cta" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%A1%D7%93%D7%A0%D7%94%20%D7%A2%D7%9D%20%D7%90%D7%99%D7%91%20%D7%95%D7%A7%D7%A1%D7%9D&dates=20270104T093000/20270104T150000&ctz=Asia/Jerusalem&location=ROOMS%20%D7%91%D7%A1%D7%A8%20%D7%A1%D7%99%D7%98%D7%99%2C%20%D7%94%D7%A9%D7%97%D7%9D%203%2C%20%D7%91%D7%A0%D7%99%D7%99%D7%9F%20Y%20%D7%A7%D7%95%D7%9E%D7%94%203%2C%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener">הוספה ליומן</a>
   </section>
 </main>
 <script>
 {
   // שולח לגיליון "תשובות לשאלונים - איסוף דאטה" (לשונית "אחר", page=/leave-contact/prep/) דרך הוובהוק הקיים
   const SEND_URL='https://script.google.com/macros/s/AKfycby0ApueKVQ40xIi4gaedy57BhY2LomNuW9t5e1jpVQS6PzM1icu_zgei-Tl_BVtN-IY/exec';
-  // שאלון לנרשמי 14.1: prep/?d=14.1
-  const WDATE=new URLSearchParams(location.search).get('d')==='14.1'?'14.1':'4.1';
-  document.querySelectorAll('.wd').forEach(e=>e.textContent=WDATE);
   const form=document.getElementById('lead'),err=document.getElementById('err');
   const val=id=>document.getElementById(id).value.trim();
   const picked=n=>form.querySelector('input[name='+n+']:checked');
@@ -208,11 +278,17 @@ input[type=text],input[type=tel],input[type=email],textarea,.chip span{backgroun
     const bad=c.filter(x=>x[1]);
     if(bad.length){err.textContent='חסרים עוד כמה פרטים, סימנו לכם באדום.';document.getElementById(bad[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
     err.textContent='';
-    const data={first:val('first'),last:val('last'),phone:val('phone'),ig:val('ig'),field:val('field'),ai:picked('ai').value,posting:picked('posting').value,market:picked('market').value,message:val('message'),hard:val('who'),best:val('stuck'),idea:val('idea'),wish_video:val('o2'),worth_it:val('o3'),'תאריך הסדנה':WDATE};
+    const data={first:val('first'),last:val('last'),phone:val('phone'),ig:val('ig'),field:val('field'),ai:picked('ai').value,posting:picked('posting').value,market:picked('market').value,message:val('message'),hard:val('who'),best:val('stuck'),idea:val('idea'),wish_video:val('o2'),worth_it:val('o3')};
     if(SEND_URL){fetch(SEND_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({page:'/leave-contact/prep/',gender:'',answers:Object.assign({type:'שאלון הכנה'},data)})}).catch(()=>{})}
-    form.reset();
+    sent=true;save();
     form.hidden=true;const t=document.getElementById('thanks');t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  const KEY='prep-4-1',TXT=['first','last','phone','ig','field','message','idea','who','stuck','o2','o3'],RAD=['ai','posting','market'];
+  let sent=false;
+  const save=()=>{try{const d={sent};TXT.forEach(i=>d[i]=document.getElementById(i).value);RAD.forEach(n=>{const r=picked(n);d[n]=r?r.value:''});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){TXT.forEach(i=>{if(typeof d[i]==='string')document.getElementById(i).value=d[i]});RAD.forEach(n=>{form.querySelectorAll('input[name='+n+']').forEach(r=>{r.checked=r.value===d[n]})});if(d.sent){sent=true;form.hidden=true;document.getElementById('thanks').hidden=false}}}catch(e){}
+  document.getElementById('again').addEventListener('click',()=>{document.getElementById('thanks').hidden=true;form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'})});
+  form.addEventListener('input',save);form.addEventListener('change',save);
   const prog=()=>{const d=req().filter(x=>!x[1]).length;document.getElementById('pc').textContent=d===9?'מוכן לשליחה ✓':d+' מתוך 9';document.getElementById('pb').style.width=(d/9*100)+'%';if(d===9)err.textContent=''};
   form.addEventListener('input',e=>{const w=e.target.closest('.f,.chips');if(w)w.classList.remove('bad');prog()});
   form.addEventListener('change',e=>{const w=e.target.closest('.chips');if(w)w.classList.remove('bad');prog()});prog();

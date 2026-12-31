@@ -312,10 +312,10 @@ input.txtin, input[type=time] { width: 100%; border: 1.5px solid var(--line); bo
     <svg class="shapes" style="margin:0 auto" width="74" height="22" viewBox="0 0 74 22" aria-hidden="true"><rect x="52" y="2" width="18" height="18" rx="3" fill="#F7A892" transform="rotate(-8 61 11)"/><circle cx="35" cy="11" r="9.5" fill="#B1E7EA"/><path d="M4 20 L13 2 L22 20 Z" fill="#CAEEC9"/></svg>
     <h1>לוח הבקרה של הברדקיה</h1>
     <div id="gateKey">
-      <label class="lbl" for="keyIn">קוד הצוות או הקוד האישי שלך</label>
-      <input id="keyIn" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label class="lbl" for="keyIn">קוד הכניסה</label>
+      <input id="keyIn" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" id="keyGo">כניסה</button></div>
-      <div class="err" id="keyErr" hidden>הקוד לא נכון. כדאי לפתוח שוב את הקישור שקיבלת.</div>
+      <div class="err" id="keyErr" hidden>הקוד לא נכון. כדאי לנסות שוב.</div>
     </div>
     <div id="gateWho" hidden>
       <div class="lbl" style="font-size:17px">מי את/ה?</div>
@@ -472,12 +472,14 @@ $("keyGo").onclick = async () => {
   // קוד הצוות, או הקוד האישי של איב / דור
   const v = $("keyIn").value.trim(); $("keyErr").hidden = true;
   if (!v) return;
-  KEY = v;
-  try { await call("/api/check"); store.set("bt-key", KEY); return boot(); } catch (e) { KEY = null; }
-  store.set("bt-appr", v);
-  try { const j = await call("/api/check"); if (j.me) { ME = j.me; store.set("bt-me", ME); } return boot(); }
-  catch (e) { store.del("bt-appr"); $("keyErr").hidden = false; }
+  // בקשה אחת עם הקוד בשני התפקידים, כדי שקוד שגוי ייספר פעם אחת בנעילה
+  KEY = v; store.set("bt-appr", v);
+  try { const j = await call("/api/check"); store.set("bt-key", KEY); if (j.me) { ME = j.me; store.set("bt-me", ME); } return boot(); }
+  catch (e) { KEY = null; store.del("bt-appr"); $("keyErr").textContent = e.code === "locked" ? LOCKED_MSG : KEY_ERR_MSG; $("keyErr").hidden = false; }
 };
+const KEY_ERR_MSG = $("keyErr").textContent, LOCKED_MSG = "יותר מדי ניסיונות שגויים. אפשר לנסות שוב בעוד 15 דקות.";
+// נעילה (5 קודים שגויים): מסך הכניסה עם ההודעה, גם למי שהקוד שלה שמור ונכון
+function showLocked() { $("app").hidden = true; $("fab").hidden = true; $("gate").hidden = false; $("gateKey").hidden = false; $("gateWho").hidden = true; $("keyErr").textContent = LOCKED_MSG; $("keyErr").hidden = false; }
 $("keyIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("keyGo").click(); });
 function renderPeople(people) {
   $("peopleBtns").innerHTML = people.map((p) => `<button type="button" data-p="${esc(p)}">${esc(p)}</button>`).join("");
@@ -488,14 +490,15 @@ $("switchMe").onclick = () => { ME = null; store.del("bt-me"); boot(); };
 async function boot() {
   if (!KEY && !store.get("bt-appr")) return showGate();
   // הקוד האישי מכניס בלי קוד צוות, ויודע מי נכנסה
-  if (!KEY) { try { const j = await call("/api/check"); if (j.me) { ME = j.me; store.set("bt-me", ME); } } catch (e) { if (e.code === "auth") { store.del("bt-appr"); return showGate(); } } }
+  if (!KEY) { try { const j = await call("/api/check"); if (j.me) { ME = j.me; store.set("bt-me", ME); } } catch (e) { if (e.code === "auth") { store.del("bt-appr"); return showGate(); } if (e.code === "locked") return showLocked(); } }
   let loading = null;
   if (!DATA) { loading = document.createElement("div"); loading.id = "loadingNote"; loading.style.cssText = "text-align:center;padding:48px 16px;color:#7E5E56;font:16px Heebo,Arial,sans-serif"; loading.textContent = "טוען את הלוח…"; document.body.appendChild(loading); }
   try {
     if (!DATA) await load(true);
   } catch (e) {
     loading?.remove();
-    if (e.code === "auth") { store.del("bt-key"); store.del("bt-appr"); KEY = null; $("keyErr").hidden = false; return showGate(); }
+    if (e.code === "locked") return showLocked();
+    if (e.code === "auth") { store.del("bt-key"); store.del("bt-appr"); KEY = null; $("keyErr").textContent = KEY_ERR_MSG; $("keyErr").hidden = false; return showGate(); }
     $("gate").hidden = false; $("gateKey").hidden = true; $("gateWho").hidden = true;
     $("gate").insertAdjacentHTML("beforeend", `<div class="err">הלוח לא נטען${e.code === "timeout" ? " (השרת לא ענה תוך 15 שניות)" : ""}. כדאי לבדוק חיבור לאינטרנט ולרענן.<br><small style="direction:ltr;display:inline-block">${esc(e.code || "")}</small></div>`);
     return;
@@ -1063,7 +1066,7 @@ function setAct(a, status, btn) {
 
 // קוד אישי: נבדק פעם אחת בכל טעינה
 async function checkAppr() {
-  if (!APPROVERS.includes(ME) || !store.get("bt-appr")) { APPR_OK = false; return; }
+  if (!APPROVERS.includes(ME) || (!store.get("bt-appr") && !KEY)) { APPR_OK = false; return; } // אותו קוד לכניסה ולאישור: נבדק גם בלי קוד אישי שמור
   try { const j = await call("/api/appr/check", { by: ME }); APPR_OK = true; if (Array.isArray(j.storyApprovers)) STORY_APPR = j.storyApprovers; }
   catch (e) { APPR_OK = e.code === "approver" ? false : null; }
 }

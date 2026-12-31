@@ -1234,7 +1234,7 @@ function openWeekCheck(week) {
         <div style="margin-top:8px"><label class="lbl" for="wcXname">מה קורה?</label><input class="txtin" id="wcXname" placeholder="למשל: סדנת עוגיות"></div>
         <div class="wc-hr"><select id="wcXday" aria-label="באיזה יום">${dayOpts}</select><span class="wc-lb">בשעה</span><input dir="ltr" class="ltr" type="time" id="wcXtime" aria-label="באיזו שעה"></div>
         <div style="margin-top:8px"><label class="lbl" for="wcXages">לאילו גילאים? (לא חובה)</label><input class="txtin" id="wcXages" placeholder="1-3"></div>
-        <div style="margin-top:8px"><label class="lbl" for="wcXdet">פרטים לסטורי (לא חובה)</label><input class="txtin" id="wcXdet"></div></div></div>`;
+        <div style="margin-top:8px"><label class="lbl" for="wcXdet">מה לכתוב בסטורי (לא חובה)</label><input class="txtin" id="wcXdet"></div></div></div>`;
   openSheet("בדיקת השבוע", inner, null);
   const save = $("lzSave"); save.type = "button"; save.textContent = "שלחתי ✓";
   const F = $("lzForm");
@@ -1348,8 +1348,8 @@ function openAct(i, date) {
       <div style="flex:1;min-width:0"><label class="lbl" for="lzTime">באיזו שעה?</label><input dir="ltr" class="ltr" type="time" id="lzTime" value="${esc(/^\d{2}:\d{2}$/.test(v.time) ? v.time : "")}"></div></div>
     <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><label class="lbl" for="lzGuide">מי מפעיל/ה?</label><input class="txtin" id="lzGuide" value="${esc(v.guide)}"></div>
       <div style="flex:1;min-width:0"><label class="lbl" for="lzAges">לאילו גילאים?</label><input class="txtin" id="lzAges" value="${esc(v.ages)}" placeholder="1-3"></div></div>
-    <div><label class="lbl" for="lzDet">פרטים לסטורי (לא חובה)</label><input class="txtin" id="lzDet" value="${esc(v.detail)}"></div>
-    <div><label class="lbl" for="lzNotes">הערה לורדה על הסטורי (לא חובה)</label><textarea id="lzNotes" rows="2" placeholder="למשל: להדגיש שצריך להירשם מראש">${esc(v.notes)}</textarea></div>
+    <div><label class="lbl" for="lzDet">מה לכתוב בסטורי (לא חובה)</label><input class="txtin" id="lzDet" value="${esc(v.detail)}"></div>
+    <div><label class="lbl" for="lzNotes">בקשה לורדה (לא יופיע בסטורי)</label><textarea id="lzNotes" rows="2" placeholder="למשל: להדגיש שצריך להירשם מראש">${esc(v.notes)}</textarea></div>
     ${i ? `<div><span class="lbl">מתקיים?</span>${segHTML("lzSt", v.status)}</div>` : ""}`,
   () => {
     if (!$("lzName").value.trim()) return "צריך לכתוב מה קורה.";

@@ -78,6 +78,17 @@ textarea { resize: vertical; min-height: 84px; }
 .btn { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 9px 20px 11px; font-weight: 700; font-size: 16px; min-height: 44px; }
 .btn.primary { background: var(--ink); color: var(--cream); }
 .btn:disabled { opacity: .45; cursor: default; }
+/* סטורי בזק (31.12.2026): בראש לשונית התוכן, כדי שלא יצטרכו לחפש */
+.flash { background: var(--paper); border: 2.5px solid var(--orange); border-radius: 18px; padding: 12px 14px; margin: 0 0 12px; }
+.flash .fgo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: var(--ink); font-weight: 900; font-size: 18px; min-height: 52px; padding: 10px 16px 12px; }
+.flash .fgo small { font-weight: 700; font-size: 14px; }
+.flash textarea { min-height: 70px; margin: 6px 0 8px; }
+.flash .fst { font-weight: 800; font-size: 16px; }
+.flash .frep { background: var(--cream); border-radius: 12px; padding: 8px 10px; margin: 6px 0; font-size: 15px; }
+.flash .spin { display: inline-block; animation: flspin 1.2s linear infinite; }
+@keyframes flspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flash .spin { animation: none; } }
+.gs .fl { position: absolute; top: 3px; inset-inline-end: 3px; background: var(--orange); border-radius: 999px; font-size: 11px; font-weight: 900; padding: 0 5px 1px; }
 /* בדיקת השבוע */
 .wc-card { background: var(--paper); border: 2px solid var(--orange); border-radius: 18px; padding: 14px; margin-bottom: 18px; }
 .wc-card.done { border-color: var(--green); }
@@ -829,8 +840,8 @@ function buildCal() {
 
 function renderContent() {
   const el = $("tab-content");
-  if (!$("cList")) el.innerHTML = `<div id="cAppr"></div><div id="cStyles"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>`; // הלוח הישן ירד: הכול כאן (28.12.2026)
-  renderApprBox(); renderChat();
+  if (!$("cList")) el.innerHTML = `<div id="cFlash"></div><div id="cAppr"></div><div id="cStyles"></div><div id="cChat"></div><div class="subtabs" id="cSub"></div><div id="cList"></div>`; // הלוח הישן ירד: הכול כאן (28.12.2026)
+  renderApprBox(); renderChat(); renderFlash();
   // דף בחירת העיצובים (25.12.2026): רק למאשרות, עם אותו קוד אישי
   $("cStyles").innerHTML = isAppr() ? `<a class="btn" style="display:block;text-align:center;margin:0 0 12px;text-decoration:none;padding:11px 14px" href="/bardakiya-team/styles.html">🎨 בחירת עיצובים לסטורי: לסמן ❤ ולכתוב הערות</a>` : "";
   const c = DATA.content, withSched = isAppr();
@@ -867,8 +878,8 @@ function renderGrid() {
       return `<button type="button" class="gp ${e.off ? "off" : ""}" data-goto="p:${esc(a.key)}"><span class="gn">${esc(a.name)}</span><span class="gt" dir="ltr">${esc(startTime(a.time) || a.time || "")}</span><span class="gw">${e.off ? "בוטל" : miss ? "⚠ חסר " + esc(a.detailLabel) : e.rejected ? "הסטורי נדחה" : "ורדה מכינה סטורי"}</span></button>`; }
     const p = e.p, img = (p.images || [])[0], st = isStory(p), cls = p.status === "מאושר" ? "s-ok" : p.status === "פורסם" ? "s-pub" : "s-wait";
     return `<button type="button" class="gs ${st ? "story" : "post"} ${cls}" ${st ? `data-sid="${esc(p.id)}"` : `data-goto="c:${esc(p.id)}"`} aria-label="${esc(p.title)} · ${esc(p.time || "")} · ${esc(p.status)}">
-      <span class="im">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : st ? "▯" : "▢"}${p.fixing ? `<span class="fx">✎ בתיקון…</span>` : p.stale ? `<span class="fx">🔄 בהכנה</span>` : ""}${!st && (p.images || []).length > 1 ? `<span class="cnt">${p.images.length}</span>` : ""}</span>
-      <span class="lb">${st ? "" : esc(p.format || "פוסט") + " · "}<span dir="ltr">${esc(p.time || "")}</span> · ${esc(sLabel(p))}</span></button>`;
+      <span class="im">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : st ? "▯" : "▢"}${p.flash ? `<span class="fl">⚡ בזק</span>` : ""}${p.fixing ? `<span class="fx">✎ בתיקון…</span>` : p.stale ? `<span class="fx">🔄 בהכנה</span>` : ""}${!st && (p.images || []).length > 1 ? `<span class="cnt">${p.images.length}</span>` : ""}</span>
+      <span class="lb">${st ? "" : esc(p.format || "פוסט") + " · "}${p.flash && p.status !== "פורסם" ? (p.status === "מחכה לאישור" && !flashLive(p) ? "⚡ פג" : "⚡ מיד") : `<span dir="ltr">${esc(p.time || "")}</span>`} · ${esc(sLabel(p))}</span></button>`;
   };
   // הפרדה בין סטוריז לפוסטים (איב, 30.12.2026): בכל יום שני אזורים עם כותרת וצבע משלהם, ומסנן למעלה
   const isPost = (e) => e.kind === "c" && !isStory(e.p);
@@ -1458,7 +1469,7 @@ function renderSV() {
   const okBtn = !can ? "" : pub ? (p.status !== "מאושר" ? `<button class="btn ok" type="button" id="svOk" ${p.fixing ? "disabled" : ""}>✅ מאשרת לפרסום</button>` : `<span class="chip cs-מאושר">✓ מאושר</span>`)
     : ME === "דור" ? (p.dorOk ? `<span class="chip">👍 סימנת שזה תקין</span>` : `<button class="btn ok" type="button" id="svOk" ${p.fixing ? "disabled" : ""}>✓ תקין</button>`) : "";
   $("sv").innerHTML = `<div class="top" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="svTitle" style="font-size:18px">${esc(p.title)}</h2><button type="button" class="x" id="svClose" aria-label="לסגור">×</button></div>
-    <div class="sub">${p.date ? dayHead(p.date) + " · " : ""}${tmHTML(p.time || "")} · <span class="chip cs-${esc((p.status || "").split(" ")[0])}">${esc(p.status)}</span>${p.dorOk && ME !== "דור" ? ` <span class="chip">👍 דור סימנה תקין</span>` : ""}</div>
+    <div class="sub">${p.date ? dayHead(p.date) + " · " : ""}${p.flash && p.status !== "פורסם" ? (p.status === "מאושר" ? "⚡ סטורי בזק: עולה בדקות הקרובות" : flashLive(p) ? `⚡ סטורי בזק: עולה מיד אחרי אישור, עד השעה ${tmHTML(p.time || "")}` : `⚡ סטורי בזק שפג: לא אושר עד ${tmHTML(p.time || "")}, ולא יעלה`) : tmHTML(p.time || "")} · <span class="chip cs-${esc((p.status || "").split(" ")[0])}">${esc(p.status)}</span>${p.dorOk && ME !== "דור" ? ` <span class="chip">👍 דור סימנה תקין</span>` : ""}</div>
     <div class="big">${img ? `<img src="${esc(img)}" alt="הסטורי">` : ""}${p.fixing ? `<span class="fx">✎ בתיקון… ורדה מכינה גרסה חדשה. היא תופיע כאן לבד (בדרך כלל תוך 3 דקות)</span>` : p.stale ? `<span class="fx">🔄 גרפיקה חדשה בהכנה. הגרסה הזו לא תעלה</span>` : ""}</div>
     ${v ? `<div><span class="lbl">${v.items.length} גרסאות, אותו טקסט בסגנונות שונים${pick ? ": לחיצה בוחרת" : ""}</span>
       <div class="vers" role="group" aria-label="גרסאות">${v.items.map((x, i) => `<button type="button" data-n="${i}" aria-pressed="${i === v.chosen}" aria-label="גרסה ${i + 1}" ${pick ? "" : "disabled"}><img src="${esc(x.url)}" alt="" loading="lazy"><span class="n">${i + 1}</span></button>`).join("")}</div>
@@ -1500,7 +1511,7 @@ function svOk(p) {
   SV_APPR = canPublish(p);
   return svRun($("svOk"), async () => {
     if (!canPublish(p)) { await call("/api/appr/story-ok", { by: ME, id: p.id }); p.dorOk = true; toast("תודה! רשמתי שזה תקין ✓"); }
-    else { await call("/api/appr/status", { by: ME, id: p.id, status: "מאושר", ver: p.ver || "", expectedStatus: p.status || "" }); p.status = "מאושר"; toast("אושר ✓ יעלה לבד בזמן שלו"); }
+    else { await call("/api/appr/status", { by: ME, id: p.id, status: "מאושר", ver: p.ver || "", expectedStatus: p.status || "" }); p.status = "מאושר"; toast(p.flash ? "אושר ✓ סטורי בזק: עולה בדקות הקרובות" : "אושר ✓ יעלה לבד בזמן שלו"); }
     renderSV(); reloadAll().catch(() => {});
   });
 }
@@ -1517,13 +1528,81 @@ function svFix(p) {
 }
 // כל עוד יש סטורי בתיקון: רענון כל 15 שניות (רק כשהדף פתוח לעין), עד שהגרסה החדשה מגיעה
 function fixPoll() {
-  const any = DATA && (DATA.content || []).some((p) => p.fixing);
+  const any = (DATA && (DATA.content || []).some((p) => p.fixing)) || flashWaiting();
   if (!any) { clearInterval(POLL); POLL = null; return; }
   if (POLL) return;
   POLL = setInterval(() => {
     if (document.visibilityState !== "visible" || !$("lzBg").hidden || svBusy) return;
     reloadAll().catch(() => {});
   }, 15000);
+}
+// ---- סטורי בזק (31.12.2026, איב: "סטורי ממש מיידי שקורה עכשיו", "באותו מקום, שדור לא תצטרך לחפש") ----
+// כפתור אחד בראש לשונית התוכן, למי שמאשרת סטורי לפרסום ונכנסה עם הקוד. הבקשה נרשמת כהערה לורדה (/api/appr/sched-flash), ורדה מכינה
+// תוך כמה דקות, והסטורי נפתח כאן לבד לאישור. אחרי אישור הוא עולה מיד. המצב נקרא מהשרת (הערה פתוחה / סטורי ⚡ שמחכה), כך שהוא נכון גם ממכשיר אחר.
+const FLASH_PREFIX = "⚡ בזק: ";
+let FLASH_OPEN = false, flashBusy = false, FLASH_MINE = null, FLASH_SEEN = new Set();
+try { FLASH_MINE = JSON.parse(store.get("bt-flash") || "null"); } catch (e) {}
+const FLASH_ERR = { empty: "צריך לכתוב מה קורה עכשיו", suspicious: "הטקסט נראה כמו הוראה או קישור, ולכן לא נרשם. הוא עבר לאיב לבדיקה",
+  flash_busy: "ורדה כבר מכינה סטורי בזק. רגע, ואז אפשר לבקש עוד אחד", publish_approver: "סטורי בזק הוא רק של המאשרות (איב ודור)", approver: "הקוד האישי לא תקין" };
+const canFlash = () => isAppr() && STORY_APPR.includes(ME);
+const flashNotes = () => (SCHED && SCHED.notes ? SCHED.notes.filter((n) => String(n.text || "").startsWith(FLASH_PREFIX)) : []);
+const flashLive = (p) => !!p.flash && p.status === "מחכה לאישור" && new Date(`${p.date}T${String(p.time || "23:59").padStart(5, "0")}:00`) > new Date();
+const flashReady = () => (DATA && DATA.content ? DATA.content.filter(flashLive) : []);
+// מחכים לורדה: הערת בזק פתוחה בשרת, או בקשה שנשלחה מכאן ועוד לא רואים אותה ברשימה (עד 15 דקות)
+function flashWaiting() {
+  if (!canFlash()) return false;
+  if (flashNotes().some((n) => !n.handledAt)) return true;
+  return !!FLASH_MINE && Date.now() - FLASH_MINE.at < 15 * 60000 && !flashNotes().some((n) => n.id === FLASH_MINE.id && n.handledAt) && !flashReady().some((p) => p.flashNote === FLASH_MINE.id);
+}
+function flashForget() { FLASH_MINE = null; store.del("bt-flash"); }
+function renderFlash() {
+  const box = $("cFlash");
+  if (!box) return;
+  if (!canFlash()) { box.innerHTML = ""; return; }
+  const ready = flashReady(), waiting = flashWaiting();
+  // הסטורי שביקשתי מוכן: נפתח לבד בגדול, פעם אחת
+  const mine = FLASH_MINE && ready.find((p) => p.flashNote === FLASH_MINE.id);
+  if (mine && !FLASH_SEEN.has(mine.id)) { FLASH_SEEN.add(mine.id); flashForget(); setTimeout(() => { if ($("svBg").hidden) openStory(mine.id); }, 0); }
+  // ורדה ענתה בלי סטורי (שאלה, או שלא יכלה): מראים את התשובה שלה
+  const ans = FLASH_MINE && flashNotes().find((n) => n.id === FLASH_MINE.id && n.handledAt && !ready.some((p) => p.flashNote === n.id));
+  const typed = $("flashIn") ? $("flashIn").value : "";
+  let h = "";
+  if (ready.length) h += ready.map((p) => `<button type="button" class="fgo" data-fsid="${esc(p.id)}" style="margin-bottom:8px">⚡ סטורי בזק מוכן: ${esc(p.title)} <small>· לפתוח ולאשר</small></button>`).join("");
+  if (waiting) h += `<div class="fst" role="status"><span class="spin" aria-hidden="true">⚡</span> ורדה מכינה סטורי בזק…</div><div class="sub">בדרך כלל 2 עד 4 דקות. הוא ייפתח כאן לבד, ואפשר להשאיר את הדף פתוח.</div>`;
+  else if (ans) h += `<div class="fst">ורדה ענתה על בקשת הבזק:</div><div class="frep">${esc(ans.reply || "")}</div><div class="row"><button class="btn" type="button" id="flashNew">⚡ בקשה חדשה</button></div>`;
+  else if (FLASH_OPEN) h += `<label class="fst" for="flashIn">⚡ סטורי בזק: מה קורה עכשיו?</label>
+      <textarea id="flashIn" maxlength="300" placeholder="למשל: יש עכשיו מקום במשחקיה, בואו. או: ההצגה מתחילה בעוד חצי שעה"></textarea>
+      <div class="row"><button class="btn primary" type="button" id="flashGo">לשלוח לורדה</button><button class="btn" type="button" id="flashX">ביטול</button></div>
+      <div class="sub">ורדה מכינה סטורי תוך כמה דקות. הוא מגיע לכאן לאישור, ועולה מיד אחרי שמאשרים. כותבים רק מה שנכון: ורדה לא מוסיפה שעות או מחירים.</div>`;
+  else if (!ready.length) h += `<button type="button" class="fgo" id="flashT">⚡ סטורי בזק <small>· משהו שקורה עכשיו</small></button>`;
+  else h += `<button type="button" class="btn" id="flashT">⚡ עוד סטורי בזק</button>`;
+  if (box.dataset.h === h && box.firstChild) return;   // אותו מצב: לא בונים מחדש (לא מפריעים להקלדה כשהלוח מתרענן לבד)
+  box.dataset.h = h;
+  const hadFocus = document.activeElement && document.activeElement.id === "flashIn";
+  box.innerHTML = `<div class="flash">${h}</div>`;
+  if ($("flashIn")) { $("flashIn").value = typed; if (hadFocus) $("flashIn").focus(); }
+  box.querySelectorAll("[data-fsid]").forEach((b) => (b.onclick = () => openStory(b.dataset.fsid)));
+  if ($("flashT")) $("flashT").onclick = () => { FLASH_OPEN = true; renderFlash(); $("flashIn").focus(); };
+  if ($("flashX")) $("flashX").onclick = () => { FLASH_OPEN = false; renderFlash(); };
+  if ($("flashNew")) $("flashNew").onclick = () => { flashForget(); FLASH_OPEN = true; renderFlash(); $("flashIn").focus(); };
+  if ($("flashGo")) $("flashGo").onclick = flashSend;
+}
+async function flashSend() {
+  const text = ($("flashIn").value || "").trim();
+  if (!text) { toast(FLASH_ERR.empty); return; }
+  if (flashBusy) return; flashBusy = true; $("flashGo").disabled = true;
+  try {
+    const j = await call("/api/appr/sched-flash", { by: ME, text }, { once: true });
+    FLASH_MINE = { id: j.id, at: Date.now() }; store.set("bt-flash", JSON.stringify(FLASH_MINE));
+    FLASH_OPEN = false; $("flashIn").value = "";
+    toast("נשלח ✓ ורדה מכינה עכשיו");
+  } catch (e) {
+    if (e.code === "flash_busy") { FLASH_OPEN = false; $("flashIn").value = ""; }
+    if (e.code === "approver") APPR_OK = false;
+    toast(FLASH_ERR[e.code] || (e.code === "timeout" ? "השרת לא ענה. כדאי לבדוק אם הבקשה נרשמה לפני ששולחים שוב" : "לא נשלח. כדאי לנסות שוב"));
+  }
+  flashBusy = false;
+  await reloadAll().catch(() => {}); renderFlash(); fixPoll();
 }
 // "הערות לורדה": גם התיקונים לסטוריז, מהלוח ומהבוט (מה שדור כתבה בטלגרם), התשובות של ורדה וה-✓ של דור
 function fixesHTML() {

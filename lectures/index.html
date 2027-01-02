@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>איב כהן | מומחית AI · מרצה · יוצרת תוכן</title>
+<meta name="description" content="איב כהן, מומחית AI, מרצה ויוצרת תוכן. מלמדת אנשים בלי רקע טכני לעבוד עם AI בביטחון. תפריט הרצאות פרונטליות לארגונים ולעובדים.">
+<meta property="og:title" content="איב כהן | מומחית AI · מרצה · יוצרת תוכן">
+<meta property="og:description" content="מלמדת אנשים בלי רקע טכני לעבוד עם AI בביטחון: בגובה העיניים, עם דוגמאות מהחיים, ועם משהו שעושים כבר באותו יום.">
+<meta name="theme-color" content="#0F0608">
+<link rel="stylesheet" href="https://school.evecontent.co.il/fonts/eve/eve-fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0F0608; --band:#170A0D; --card:#1C0D11; --text:#FFF1E8; --soft:#D2A797;
+  --line:rgba(255,226,210,.12);
+  --pink:#FF2E88; --orange:#FF6A3D; --amber:#FFC23D;
+  --grad:linear-gradient(90deg,var(--amber),var(--orange),var(--pink));
+  --grad2:linear-gradient(135deg,var(--pink),var(--orange));
+  --he:'Eve7He','EveNum','Eve7En','Heebo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --wrap:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--he);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+
+/* nav */
+.nav{position:fixed;top:0;inset-inline:0;z-index:40;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(15,6,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font-family:'Heebo',sans-serif;font-weight:900;font-size:26px;letter-spacing:-1px;text-decoration:none}
+.mark i{font-style:normal;color:var(--pink);text-shadow:0 0 12px rgba(255,46,136,.8)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--soft);transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+.rec{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--soft);display:flex;align-items:center;gap:8px}
+.rec b{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 80px}
+#orb{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(rgba(255,226,210,.045) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,226,210,.045) 1px,transparent 1px) 0 0/48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;z-index:2}
+.tc{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.tc span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(28,13,17,.5);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(64px,13vw,168px);font-weight:800;line-height:.92;letter-spacing:-.02em}
+.hero h1 .glow{color:#fff;text-shadow:0 0 18px rgba(255,106,61,.55),0 0 48px rgba(255,46,136,.5),0 0 90px rgba(255,46,136,.35)}
+.role{margin-top:22px;font-size:clamp(20px,2.6vw,30px);font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-bottom:4px}
+.lede{margin-top:18px;max-width:620px;font-size:clamp(17px,1.6vw,20px);color:var(--soft);line-height:1.7}
+.hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:var(--grad2);color:#fff;box-shadow:0 10px 30px -8px rgba(255,46,136,.6)}
+.btn.primary::before,.btn.primary::after{content:"";position:absolute;width:10px;height:10px;border:2px solid #fff;opacity:.9}
+.btn.primary::before{top:6px;right:6px;border-left:0;border-bottom:0}
+.btn.primary::after{bottom:6px;left:6px;border-right:0;border-top:0}
+.btn.ghost{border:1px solid var(--line);background:rgba(28,13,17,.55);backdrop-filter:blur(6px)}
+.btn:hover{transform:translateY(-2px)}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--pink),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sections */
+section{position:relative;padding:110px 0}
+.band{background:var(--band)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--orange);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:16px;color:var(--soft);font-size:18px;max-width:720px}
+
+/* logos marquee */
+.trust{padding:70px 0 80px;border-block:1px solid var(--line);background:var(--band);overflow:hidden}
+.trust .label{text-align:center;font-size:clamp(18px,2vw,22px);font-weight:700;margin-bottom:34px}
+.trust .label small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--soft);font-weight:400;margin-bottom:8px}
+.marquee{direction:ltr;position:relative;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee+.marquee{margin-top:18px}
+.track{display:flex;gap:18px;width:max-content;animation:slide 38s linear infinite}
+.marquee.rev .track{animation-direction:reverse;animation-duration:44s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.logo{flex:none;width:176px;height:92px;border-radius:18px;background:#FFF8F3;display:flex;align-items:center;justify-content:center;padding:14px 22px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.7);position:relative;transition:transform .3s}
+.logo:hover{transform:translateY(-4px) rotate(-1deg)}
+.logo img{max-height:56px;max-width:130px;width:auto;height:auto;object-fit:contain}
+.logo.sq img{max-height:64px;border-radius:8px}
+.logo.zoom img{transform:scale(1.9)}
+
+/* about + stats */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+.about p.big{font-size:clamp(19px,1.9vw,23px);line-height:1.75;margin-top:22px}
+.stats{display:grid;gap:16px}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;overflow:hidden}
+.stat .n{font-family:'Heebo',sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);line-height:1;direction:ltr;text-align:right;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{margin-top:8px;color:var(--soft);font-size:16px}
+.stat .idx{position:absolute;top:18px;left:20px;font-family:var(--mono);font-size:11px;color:rgba(255,241,232,.35);letter-spacing:.1em}
+
+/* LED running border */
+.led{position:relative;isolation:isolate}
+.led::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;
+  background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--amber) 78%,var(--orange) 84%,var(--pink) 90%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+
+/* what I do */
+.do-grid{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.do{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 30px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.do:hover{border-color:rgba(255,106,61,.45);transform:translateY(-3px)}
+.do .ic{font-family:var(--mono);font-size:12px;color:var(--orange);letter-spacing:.15em}
+.do h3{font-size:22px;font-weight:800;margin-top:10px;line-height:1.3}
+.do p{color:var(--soft);margin-top:8px;font-size:16.5px}
+.do::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-80px;bottom:-120px;background:radial-gradient(circle,rgba(255,46,136,.18),transparent 70%);pointer-events:none}
+
+/* how I teach */
+.teach{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.teach .t{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(180deg,rgba(28,13,17,.9),rgba(28,13,17,.5));border:1px solid var(--line);border-radius:22px;padding:28px}
+.teach .t b{flex:none;width:46px;height:46px;border-radius:14px;background:var(--grad2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;color:#fff;box-shadow:0 0 24px rgba(255,46,136,.45)}
+.teach .t p{font-size:18px;line-height:1.65}
+
+/* lectures */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font-size:14.5px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(28,13,17,.7)}
+.chip.hot{border-color:rgba(255,194,61,.45);color:var(--amber);box-shadow:0 0 18px -4px rgba(255,194,61,.45)}
+.lecs{margin-top:48px;display:grid;gap:18px}
+.lec{display:grid;grid-template-columns:90px 1fr 1fr;gap:28px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;transition:transform .35s,border-color .35s}
+.lec:hover{transform:translateY(-3px);border-color:rgba(255,46,136,.4)}
+.lec .num{font-family:'Heebo',sans-serif;font-weight:900;font-size:64px;line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lec h3{font-size:24px;font-weight:800;line-height:1.3}
+.lec .vibe{margin-top:10px;color:var(--soft);font-size:17px;line-height:1.7}
+.lec .meta{display:grid;gap:14px;border-inline-start:1px solid var(--line);padding-inline-start:28px}
+.lec .meta div{font-size:16px;line-height:1.6}
+.lec .meta span{display:block;font-size:13.5px;font-weight:800;color:var(--pink);margin-bottom:3px}
+.expand{margin-top:26px;color:var(--soft);font-size:16px}
+.svc-label{font-size:18px;font-weight:700;color:var(--soft);margin:-6px 0 6px}
+.fmt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fmt span{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,106,61,.45);color:#FFD9C8;background:rgba(255,106,61,.08)}
+
+/* tools / personal */
+.mini-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.panel h3{font-size:20px;font-weight:800;margin-bottom:16px}
+.panel .chips{margin-top:0}
+
+/* contact */
+.contact{text-align:center;overflow:hidden}
+.contact .halo{position:absolute;inset:auto 0 -40% 0;height:80%;background:radial-gradient(ellipse at 50% 100%,rgba(255,46,136,.32),rgba(255,106,61,.14) 40%,transparent 70%);pointer-events:none}
+.contact h2{font-size:clamp(38px,6vw,76px)}
+.contact .sub{margin-inline:auto}
+.cards{margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1080px;position:relative}
+.cc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.cc:hover{transform:translateY(-3px);border-color:rgba(255,106,61,.5)}
+.cc small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--orange);margin-bottom:8px}
+.cc span{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}.cc{padding:18px 14px}.cc span{font-size:15px}.cc:nth-child(3){grid-column:1/-1}}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:900px){
+  .nav ul{display:none}
+  section{padding:80px 0}
+  .about-grid,.mini-grid{grid-template-columns:1fr;gap:32px}
+  .do-grid,.teach{grid-template-columns:1fr}
+  .lec{grid-template-columns:1fr;gap:14px;padding:26px}
+  .lec .num{font-size:48px}
+  .lec .meta{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:16px}
+  .cards{grid-template-columns:1fr}
+  .logo{width:140px;height:76px;padding:12px 16px}
+  .logo img{max-height:44px;max-width:104px}
+  .logo.sq img{max-height:52px}
+  .stats{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .track{flex-wrap:wrap;width:auto;justify-content:center}
+  .track [aria-hidden="true"]{display:none}
+  .marquee{mask-image:none;-webkit-mask-image:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="איב כהן">e<i>.</i></a>
+    <ul>
+      <li><a href="#about">קצת עליי</a></li>
+      <li><a href="#what">מה אני עושה</a></li>
+      <li><a href="#services">שירותים</a></li>
+      <li><a href="#contact">יצירת קשר</a></li>
+    </ul>
+    <div class="rec"><b></b><span class="ltr">AI · LIVE</span></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="orb" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="tc rv"><span class="ltr">EVE COHEN</span><span class="ltr">AI EXPERT · SPEAKER · CREATOR</span></div>
+    <h1 class="rv"><span class="glow">איב כהן</span></h1>
+    <div class="role rv">מומחית AI · מרצה · יוצרת תוכן</div>
+    <p class="lede rv">מלמדת אנשים בלי רקע טכני לעבוד עם AI בביטחון: בגובה העיניים, עם דוגמאות מהחיים, ועם משהו שעושים כבר באותו יום.</p>
+    <div class="hero-cta rv">
+      <a class="btn primary" href="#services">השירותים שלי</a>
+      <a class="btn ghost" href="#contact">יצירת קשר</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="ltr">SCROLL</span><i></i></div>
+</header>
+
+<div class="trust" aria-label="חברות שכבר סמכו עליי בעבודה משותפת">
+  <div class="label rv"><small class="ltr">TRUSTED BY</small>חברות שכבר סמכו עליי בעבודה משותפת</div>
+  <div class="marquee"><div class="track" id="t1"></div></div>
+  <div class="marquee rev"><div class="track" id="t2"></div></div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about rv">
+      <div class="kicker ltr">01 · ABOUT</div>
+      <h2>קצת <em>עליי</em></h2>
+      <p class="big">בת 31, נשואה לתמיר ואמא לנועם ורומי. בשנתיים האחרונות אני חיה את עולם ה-AI: זה התחיל ביצירת תוכן, והמשיך להטמעת מערכות AI אצל אנשים ועסקים סביבי. לא באתי מההייטק, ובגלל זה אני יודעת להסביר את זה לכל אחד, צעד אחר צעד, עד שזה עובד גם אצלו.</p>
+    </div>
+    <div class="stats">
+      <div class="stat led rv"><span class="idx ltr">STUDENTS</span><div class="n" data-count="1700" data-suffix="+">1,700+</div><div class="l">תלמידים בקורסים הדיגיטליים שלי</div></div>
+      <div class="stat led rv"><span class="idx ltr">COMMUNITY</span><div class="n" data-count="35" data-suffix="K">35K</div><div class="l">קהילה באינסטגרם</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="what" class="band">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker ltr">02 · WHAT I DO</div>
+      <h2>מה אני <em>עושה היום</em></h2>
+    </div>
+    <div class="do-grid">
+      <div class="do rv"><div class="ic ltr">CONTENT</div><h3>יוצרת תוכן ואסטרטגיית תוכן לחברות מובילות</h3><p>קוקה-קולה, נסטלה, אל על, ESET ועוד. זו הפרנסה היומיומית שלי.</p></div>
+      <div class="do rv"><div class="ic ltr">COURSES</div><h3>מעל 1,700 תלמידים בקורסים הדיגיטליים שלי</h3><p>יצירת תוכן ב-AI, העברת מסר והעמקת הבנת הצופה, ועריכה.</p></div>
+      <div class="do rv"><div class="ic ltr">STAGE</div><h3>מרצה ומעבירה סדנאות פרונטליות</h3><p>לקבוצות ולארגונים.</p></div>
+      <div class="do rv"><div class="ic ltr">SYSTEMS</div><h3>מטמיעה מערכות AI בעסקים</h3><p>ומנהלת את העסק שלי עם צוות סוכני AI שבניתי.</p></div>
+    </div>
+    <div class="teach">
+      <div class="t rv"><b class="ltr">01</b><p>מתחילה ממה שהאדם כבר עושה בעבודה, לא מהטכנולוגיה.</p></div>
+      <div class="t rv"><b class="ltr">02</b><p>כל מפגש נגמר בתוצר שהמשתתפים יצרו בעצמם, ובכלי דיגיטלי שהם מקבלים במתנה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker ltr">03 · SERVICES</div>
+      <p class="svc-label">השירותים שלי</p>
+      <h2>קורסים דיגיטליים <em>והרצאות פרונטליות</em></h2>
+      <p class="sub">5 נושאים לאנשים שעוד לא מחוברים לעולם ה-AI, בלי שום ידע קודם. כל נושא זמין כקורס דיגיטלי או כהרצאה פרונטלית, ובנוי מטיפים קטנים שמשדרגים את היום.</p>
+      <div class="chips">
+        <span class="chip">בטלפון של כל משתתף</span><span class="chip">רק כלים חינמיים</span><span class="chip">בלי ידע קודם</span><span class="chip">כל אחד יוצא עם משהו שעשה בעצמו</span><span class="chip hot">כלי דיגיטלי במתנה בסוף כל מפגש</span>
+      </div>
+    </div>
+    <div class="lecs">
+      <article class="lec rv"><div class="num ltr">01</div><div><h3>מתחילים מאפס: מה זה בכלל AI</h3><div class="fmt"><span>קורס דיגיטלי</span><span>הרצאה פרונטלית</span></div><p class="vibe">מפגש רגוע ומחבק, בלי מונחים ובלי לחץ. מתחילים ממש מההתחלה, ומגלים ביחד כמה זה פשוט יותר ממה שחשבנו.</p></div><div class="meta"><div><span>למי זה מתאים</span>מי שמעולם לא ניסה, או שניסה ונבהל, ומרגיש שהרכבת של ה-AI עברה לידו.</div><div><span>יוצאים עם</span>ביטחון, ו-AI שכבר עובד להם בטלפון.</div></div></article>
+      <article class="lec rv"><div class="num ltr">02</div><div><h3>היום־יום החכם: הטלפון כעוזר אישי</h3><div class="fmt"><span>קורס דיגיטלי</span><span>הרצאה פרונטלית</span></div><p class="vibe">מפגש קליל ומלא ברגעי "וואו" קטנים, על כל הדרכים שבהן הטלפון יכול לחסוך זמן, כסף וכאב ראש בסידורים של הבית.</p></div><div class="meta"><div><span>למי זה מתאים</span>מי שמנהל בית, משפחה ועבודה, ורוצה שהכל יהיה קצת יותר קל.</div><div><span>יוצאים עם</span>הרגלים חדשים שחוסכים זמן וכסף, כבר מהשבוע הבא.</div></div></article>
+      <article class="lec rv"><div class="num ltr">03</div><div><h3>מוגנים ברשת: אני, הילדים וההורים</h3><div class="fmt"><span>קורס דיגיטלי</span><span>הרצאה פרונטלית</span></div><p class="vibe">מפגש מעורר ואפילו קצת מטלטל, עם הדגמות חיות שמראות מה אפשר לזייף היום, ואיך שומרים על עצמנו ועל מי שאנחנו אוהבים.</p></div><div class="meta"><div><span>למי זה מתאים</span>כל אחד, ובמיוחד מי שדואג להורים, לסבים ולסבתות ולילדים.</div><div><span>יוצאים עם</span>עין חדה יותר, ושקט נפשי לגבי המשפחה.</div></div></article>
+      <article class="lec rv"><div class="num ltr">04</div><div><h3>AI בעבודה</h3><div class="fmt"><span>קורס דיגיטלי</span><span>הרצאה פרונטלית</span></div><p class="vibe">מפגש פרקטי שמראה איך ה-AI הופך לעמית לעבודה, שעוזר להתנסח, להתארגן ולהספיק, כדי שיישאר יותר זמן למה שחשוב.</p></div><div class="meta"><div><span>למי זה מתאים</span>עובדים בכל תפקיד, גם מי שלא יושב מול מחשב כל היום.</div><div><span>יוצאים עם</span>עוזר אישי לעבודה, ותחושה שאפשר להספיק יותר.</div></div></article>
+      <article class="lec rv"><div class="num ltr">05</div><div><h3>זמן לעצמי ולמשפחה</h3><div class="fmt"><span>קורס דיגיטלי</span><span>הרצאה פרונטלית</span></div><p class="vibe">המפגש הכי מרגש בסדרה: יוצרים, משחקים ומתרגשים, ומגלים איך ה-AI יכול להיות גם מקור להנאה, ללמידה ולרגעים משפחתיים.</p></div><div class="meta"><div><span>למי זה מתאים</span>מי שרוצה ליהנות מה-AI, ולא רק להתייעל איתו.</div><div><span>יוצאים עם</span>משהו מרגש שיצרו בעצמם, והמון השראה לזמן הפנוי.</div></div></article>
+    </div>
+    <p class="expand rv">אפשר לבחור נושא אחד או כמה, ולכל נושא יש גם גרסה מורחבת עם סילבוס מפורט.</p>
+  </div>
+</section>
+
+<section class="band" style="padding:80px 0">
+  <div class="wrap mini-grid">
+    <div class="panel rv"><h3>כלים שאני עובדת איתם</h3><div class="chips"><span class="chip ltr">ChatGPT</span><span class="chip ltr">Claude</span><span class="chip">מחוללי תמונה</span><span class="chip">מחוללי וידאו</span><span class="chip">אוואטר דיגיטלי</span><span class="chip">סוכני AI</span><span class="chip">אוטומציות</span></div></div>
+    <div class="panel rv"><h3>קצת עליי מחוץ לעבודה</h3><div class="chips"><span class="chip">בוגרת תנועת הצופים</span></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="halo"></div>
+  <div class="wrap" style="position:relative">
+    <div class="rv">
+      <div class="kicker ltr" style="justify-content:center">04 · CONTACT</div>
+      <h2>רוצים לראות <em>איך אני מדריכה?</em></h2>
+      <p class="sub">אשמח לפתוח לכם גישה לקורסים שלי.</p>
+    </div>
+    <div class="cards">
+      <a class="cc rv" href="tel:+972548108481"><small class="ltr">PHONE</small><span class="ltr">054-810-8481</span></a>
+      <a class="cc rv" href="https://wa.me/972548108481" target="_blank" rel="noopener"><small class="ltr">WHATSAPP</small><span>שלחו הודעה</span></a>
+      <a class="cc rv" href="mailto:coheneve95@gmail.com"><small class="ltr">EMAIL</small><span class="ltr">coheneve95@gmail.com</span></a>
+      <a class="cc rv" href="https://www.evecontent.co.il/"><small class="ltr">WEBSITE</small><span class="ltr">evecontent.co.il</span></a>
+      <a class="cc rv" href="https://www.instagram.com/eve.harosh/" target="_blank" rel="noopener"><small class="ltr">INSTAGRAM</small><span class="ltr">@eve.harosh</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>איב כהן · מומחית AI · מרצה · יוצרת תוכן</span><span class="mono ltr">EVECONTENT.CO.IL</span></div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* logos: build two rows, each duplicated for a seamless loop */
+const L=[["coca-cola.svg","Coca-Cola"],["nestle.svg","Nestlé"],["el-al.svg","El Al"],["eset.svg","ESET"],["huggies.svg","Huggies"],["ben-jerrys.svg","Ben & Jerry's"],["sapporo.png","Sapporo",2],["skingard.png","Skingard",1],["biamba.jpg","Biamba",1],["mayven.jpg","Mayven",1],["etz-yasha.png","העץ של יאשה",1],["mol-hachof.jpg","מול החוף",1],["nia-noach.png","ניה נוח",1]];
+function row(el,list){
+  const k=Math.ceil(14/list.length); list=Array.from({length:k},()=>list).flat();
+  const one=list.map(([f,a,sq])=>`<div class="logo${sq?' sq':''}${sq==2?' zoom':''}"><img src="logos/${f}" alt="${a}" loading="lazy"></div>`).join('');
+  const dup=list.map(([f,a,sq])=>`<div class="logo${sq?' sq':''}${sq==2?' zoom':''}" aria-hidden="true"><img src="logos/${f}" alt="" loading="lazy"></div>`).join('');
+  el.innerHTML=one+dup;
+}
+row(document.getElementById('t1'),L);
+row(document.getElementById('t2'),L.slice(6).concat(L.slice(0,6)).reverse());
+
+/* nav */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* reveal + counters */
+function count(el){
+  const to=+el.dataset.count, suf=el.dataset.suffix||'';
+  if(reduce){return}
+  const t0=performance.now(), d=1600;
+  (function step(t){const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(to*e).toLocaleString('en-US')+suf; if(p<1) requestAnimationFrame(step)})(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* living neon orb */
+const c=document.getElementById('orb'), x=c.getContext('2d');
+let W,H,dpr;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+size(); addEventListener('resize',size);
+const blobs=[
+  {c:'255,46,136',r:.34,sx:.13,sy:.17,ph:0},
+  {c:'255,106,61',r:.30,sx:.11,sy:.09,ph:2},
+  {c:'255,194,61',r:.20,sx:.17,sy:.13,ph:4},
+  {c:'255,46,136',r:.22,sx:.07,sy:.19,ph:5.5}
+];
+let mx=.5,my=.5;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+function draw(t){
+  t/=1000; x.clearRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  const m=Math.min(W,H), cx=W*(W>900?.28:.5), cy=H*(W>900?.48:.36);
+  blobs.forEach((b,i)=>{
+    const px=cx+Math.sin(t*b.sx*2+b.ph)*m*.16+(mx-.5)*40*(i+1);
+    const py=cy+Math.cos(t*b.sy*2+b.ph)*m*.12+(my-.5)*30*(i+1);
+    const r=m*b.r*(1+Math.sin(t*.6+b.ph)*.06);
+    const g=x.createRadialGradient(px,py,0,px,py,r);
+    g.addColorStop(0,`rgba(${b.c},.55)`);g.addColorStop(.45,`rgba(${b.c},.18)`);g.addColorStop(1,`rgba(${b.c},0)`);
+    x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill();
+  });
+  x.globalCompositeOperation='source-over';
+  if(!reduce) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

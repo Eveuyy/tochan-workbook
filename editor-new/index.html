@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>העורך של איב</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="עורך וידאו בעברית שחי בתוך המיוז שלכם: כתוביות, עריכה חכמה ויצירת וידאו AI, מהנייד.">
+<!-- טיוטה: להסיר את השורה הבאה רק כשהדף עולה באישור של איב -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://school.evecontent.co.il/fonts/eve/eve-fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#0A0D12;--bg2:#10151C;--teal:#0d3f5f;--lit:#3fd0ff;--hot:#FF3B4A;--ink:#eef3f8;--mute:#a9b4c0;--line:#26303d;--f:'Eve7He','EveNum','Eve7En',Heebo,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+img,video{display:block}
+h1,h2{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,9.4vw,76px);line-height:1.08}
+h1 .glow{display:block;font-size:1.66em;line-height:1.02;letter-spacing:-.035em;white-space:nowrap}
+h2{font-size:clamp(40px,10.4vw,84px)}
+.glow{color:var(--lit);text-shadow:0 0 26px rgba(63,208,255,.55),0 0 70px rgba(63,208,255,.35)}
+.sub{margin:16px auto 0;max-width:27em;color:var(--mute);font-size:clamp(17px,2vw,21px);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{position:relative;padding:clamp(76px,11vw,140px) 0;text-align:center;overflow:clip}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border:0;border-radius:16px;background:var(--lit);color:#04141d;font:800 19px/1.2 var(--f);text-decoration:none;cursor:pointer;box-shadow:0 0 34px rgba(63,208,255,.45)}
+.btn:hover{background:#8fe4ff}
+.btn.cta{background:#C8FF3E;color:#0A0D12;box-shadow:0 0 34px rgba(200,255,62,.28)}
+.btn.cta:hover{background:#d8ff7a}
+header .btn.cta{box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fine{color:var(--mute);font-size:15px}
+
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:#0A0D12;border-bottom:1px solid var(--line)}
+header b{font-size:19px;font-weight:900}
+header .btn{min-height:44px;padding:0 18px;border-radius:12px;font-size:16px;box-shadow:none}
+.draft{padding:7px 16px;background:var(--teal);color:#dff6ff;text-align:center;font-size:14px}
+
+/* 1. פתיחה */
+.hero{padding:46px 0 64px;background:radial-gradient(90% 46% at 50% 74%,rgba(18,104,168,.75),transparent 72%),radial-gradient(60% 30% at 50% 100%,rgba(63,208,255,.14),transparent 70%)}
+.hero .btn{margin-top:24px}
+.hero .fine{margin-top:12px}
+.acc{display:flex;gap:6px;height:min(118vw,600px);max-width:1160px;margin:34px auto 0;padding:0 10px}
+.acc button{position:relative;flex:1 1 0;padding:0;border:0;border-radius:16px;overflow:hidden;background:#10151C;cursor:pointer;transition:flex-grow .55s cubic-bezier(.3,.8,.3,1)}
+.acc button[aria-pressed=true]{flex-grow:9;box-shadow:0 0 0 2px var(--lit),0 0 60px rgba(63,208,255,.45)}
+.acc img,.acc video{position:absolute;left:50%;top:0;height:100%;width:100%;min-width:min(66.4vw,338px);transform:translateX(-50%);object-fit:cover}
+.acc video{opacity:0}.acc video.on{opacity:1}
+.acc span{position:absolute;right:12px;bottom:12px;padding:5px 14px;border-radius:10px;background:#04141d;color:var(--lit);font:800 19px/1.35 var(--f);white-space:nowrap;opacity:0}
+.acc button[aria-pressed=true] span{opacity:1;transition:opacity .3s .3s}
+.acc+p{margin-top:18px;font-size:19px;font-weight:700}
+
+/* 2. הרגע */
+.night{background:linear-gradient(#0A0D12,#0d1622 40%,#0A0D12)}
+.msgs{max-width:520px;margin:38px auto 0;text-align:right}
+.msgs li{width:fit-content;max-width:86%;margin-top:12px;padding:13px 18px 10px;border-radius:20px 20px 5px 20px;background:#182433;font-size:20px;font-weight:500;line-height:1.4}
+.msgs li:nth-child(even){background:#1d2c3e}
+.msgs small{display:block;margin-top:2px;color:#93a6ba;font-size:13px;font-weight:400;direction:ltr;text-align:left}
+.msgs li:last-child{background:var(--lit);color:#04141d;font-weight:800}.msgs li:last-child small{color:#0d3f5f}
+.night .turn{margin:44px auto 0;max-width:13em;font-size:clamp(28px,6.6vw,48px);font-weight:900;line-height:1.15;text-wrap:balance}
+
+/* 3. לוחצים פעם אחת */
+.cut{background:radial-gradient(70% 50% at 50% 48%,rgba(13,63,95,.9),transparent 75%)}
+.shot{position:relative;width:min(74vw,310px);aspect-ratio:9/16;margin:36px auto 0;border-radius:34px;border:7px solid #020407;overflow:hidden;background:#caa98a;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.shot img{width:100%;height:100%;object-fit:cover;transform-origin:52% 24%;transition:transform .7s cubic-bezier(.3,.8,.3,1);filter:saturate(.72) brightness(.9)}
+.done .shot img{transform:scale(1.32);filter:none}
+.done .shot{box-shadow:0 0 0 3px var(--lit),0 0 90px rgba(63,208,255,.5)}
+.shot p{position:absolute;left:10px;right:10px;bottom:19%;color:#fff;font-size:33px;font-weight:900;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.75);opacity:0}
+.done .shot p{opacity:1}
+.shot p span{display:inline-block;margin:0 4px;opacity:0}.shot p span.v{opacity:1}.shot p span.n{color:var(--lit)}
+.shot b{position:absolute;top:16px;left:16px;padding:3px 11px;border-radius:9px;background:rgba(2,4,7,.72);font-size:17px;direction:ltr;font-variant-numeric:tabular-nums}
+.tl{display:flex;height:58px;max-width:640px;margin:22px auto 0;direction:ltr;justify-content:center}
+.tl i{display:block;flex:0 0 auto;height:100%;margin:0 1px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--lit) 0 3px,transparent 3px 7px) center/100% 62% no-repeat,#0d3f5f;transition:width .6s cubic-bezier(.3,.8,.3,1),margin .6s,opacity .4s}
+.tl i.g{background:repeating-linear-gradient(135deg,#4a1a22 0 6px,#2c1218 6px 12px);box-shadow:inset 0 0 0 1px rgba(255,59,74,.6)}
+.done .tl i.g{width:0!important;margin:0;opacity:0}
+.cut .state{margin-top:12px;min-height:1.6em;color:var(--mute);font-size:16px}
+.cut .btn{margin-top:14px;min-width:210px}
+
+/* 4. שלוש דרכים */
+.ways{display:flex;gap:14px;margin-top:38px;padding:0 max(20px,calc((100vw - 1040px)/2)) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ways::-webkit-scrollbar{display:none}
+.ways li{position:relative;flex:0 0 min(76vw,336px);aspect-ratio:9/14.5;scroll-snap-align:center;border-radius:26px;overflow:hidden;background:var(--teal);text-align:right}
+.ways img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ways .t{position:absolute;right:0;left:0;bottom:0;padding:80px 20px 22px;background:linear-gradient(transparent,rgb(6,9,14) 52%)}
+.ways h3{font-size:34px;font-weight:900;line-height:1.05}
+.ways p{margin-top:8px;color:#d4dce5;font-size:17px;line-height:1.4}
+.ways .cc{position:absolute;right:0;left:0;top:47%;text-align:center;color:#fff;font-size:30px;font-weight:900;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.ways .cc em{font-style:normal;color:var(--lit)}
+.jump{position:absolute;inset:0}.jump div{position:absolute;left:0;right:0;height:25%;overflow:hidden}
+.jump div+div{border-top:4px solid #0A0D12}
+.jump img{height:auto}
+.voice{position:absolute;right:20px;left:20px;top:22px;height:76px;padding:0 16px;display:flex;align-items:center;gap:4px;border-radius:20px;background:#04141d;direction:ltr}
+.voice i{flex:1;border-radius:3px;background:var(--lit)}
+.hint{margin-top:10px}
+
+/* 5. התאומה */
+.twin{background:radial-gradient(80% 46% at 50% 56%,rgba(18,104,168,.6),transparent 74%)}
+.twin h2{font-size:clamp(62px,18vw,150px)}
+.twin video{width:min(82vw,400px);aspect-ratio:9/16;margin:34px auto 0;border-radius:30px;object-fit:cover;background:#05070b;box-shadow:0 0 0 2px rgba(63,208,255,.8),0 0 110px rgba(63,208,255,.4)}
+.twin .say{margin:28px auto 0;max-width:15em;font-size:clamp(23px,5vw,34px);font-weight:800;line-height:1.25}
+.twin .fine{margin:12px auto 0;max-width:27em}
+
+/* 6. הניסיון שלי */
+.me{padding-bottom:0;background:linear-gradient(transparent,rgba(13,63,95,.55))}
+.talk{display:grid;gap:12px;max-width:600px;margin:36px auto 0;text-align:right}
+.talk p{padding:16px 20px;border-radius:20px;font-size:19px;line-height:1.45}
+.talk small{display:block;margin-bottom:3px;font-size:14px;font-weight:700}
+.talk .you{background:#182433;border-bottom-right-radius:5px;margin-left:12%}.talk .you small{color:#93a6ba}
+.talk .he{margin-right:6%;border-bottom-left-radius:5px;background:var(--lit);color:#04141d}
+.talk .he span{display:block;direction:ltr;text-align:left;font:500 15.5px/1.5 Heebo,system-ui,sans-serif}
+.me img{width:min(100%,430px);height:min(118vw,560px);object-fit:cover;object-position:50% 12%;margin:26px auto 0;-webkit-mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent)}
+
+/* 7. כסף */
+.free{background:var(--lit);color:#04141d}
+.free .sub{color:#0d3f5f;font-weight:500}
+.free ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:30px auto 0}
+.free li{padding:10px 20px;border-radius:14px;background:#04141d;color:#e9f8ff;font-size:clamp(19px,4.6vw,25px);font-weight:800;line-height:1.3}
+.free .extra{margin:34px auto 0;max-width:34em;font-size:17px;line-height:1.6}
+.free .extra b{font-weight:800}
+
+/* 8. מחיר */
+.buy{background:radial-gradient(80% 60% at 50% 30%,rgba(13,63,95,.95),transparent 76%)}
+.ticket{max-width:480px;margin:0 auto;padding:40px 24px 28px;border-radius:30px;background:#10151C;box-shadow:0 0 0 2px var(--lit),0 0 100px rgba(63,208,255,.34)}
+.ticket h2{font-size:clamp(34px,8.6vw,46px)}
+.sum{margin-top:18px;font-size:clamp(84px,25vw,124px);font-weight:900;line-height:.95;letter-spacing:-.04em}
+.sum small{font-size:.42em;letter-spacing:0}
+.ticket ul{display:grid;gap:9px;margin:24px 0 26px;text-align:right;font-size:18px;line-height:1.4}
+.ticket li{position:relative;padding-right:30px}
+.ticket li::before{content:"";position:absolute;right:2px;top:7px;width:14px;height:7px;border-left:3px solid var(--lit);border-bottom:3px solid var(--lit);transform:rotate(-45deg)}
+.ticket form{text-align:right}
+.ticket label{display:block;font-weight:700}
+.ticket input[type=email]{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;border:1px solid #6c7a8b;border-radius:12px;background:#0A0D12;color:#fff;font:400 17px var(--f);direction:ltr;text-align:right}
+.ticket .chk{display:flex;gap:12px;margin-top:14px;font-weight:400;font-size:15.5px;line-height:1.45;color:#c5ccd5}
+.chk input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--lit)}
+.cancel{margin:18px 0 16px;font-size:16px;line-height:1.5}.cancel a,.more a,footer a{color:var(--lit)}
+.ticket .btn{width:100%}
+.ticket output{display:block;margin-top:12px;color:#c9e6f4;font-size:16px}
+
+/* 9. שאלות ופרטים */
+.more .in{max-width:740px;margin:0 auto;padding:0 20px;text-align:right}
+.more h2{text-align:center;margin-bottom:34px}
+.more details{border-top:1px solid var(--line)}
+.more details:last-of-type{border-bottom:1px solid var(--line)}
+.more summary{padding:18px 0;font-size:20px;font-weight:800;line-height:1.35;cursor:pointer}
+.more details p,.more details dd{color:var(--mute)}
+.more details>p,.more details>div>p{padding-bottom:18px}
+.big{margin-top:44px}
+.big>details{margin-bottom:12px;padding:0 20px;border:1px solid var(--line)!important;border-radius:20px;background:var(--bg2)}
+.big>details>summary{font-size:21px}
+.big dl,.big .terms{padding-bottom:20px}
+.big dt{margin-top:14px;font-weight:700;font-size:18px}
+.terms h3{margin-top:20px;font-size:18px}.terms p{margin-top:5px;font-size:16px}
+.todo{border:2px dashed #3f7ea0;border-radius:12px;padding:12px 16px;color:#c9e6f4!important;font-size:15px!important;line-height:1.5}
+
+.end{padding-bottom:110px;background:radial-gradient(80% 70% at 50% 100%,rgba(18,104,168,.8),transparent 76%)}
+.end .btn{margin-top:30px}
+footer{padding:30px 20px 46px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;text-align:center}
+@media(min-width:820px){
+ .hero{padding-top:70px}
+ .acc{gap:10px}.acc button{border-radius:22px}.acc button[aria-pressed=true]{flex-grow:3.4}
+ .ways{justify-content:center}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="draft">טיוטת עיצוב. התשלום עוד לא מחובר.</p>
+<header><b>העורך של איב</b><a class="btn cta" href="#price">לקבל את העורך</a></header>
+<main>
+
+<section class="hero">
+ <div class="wrap">
+  <h1>בניתי למיוז שלכם <span class="glow">מפלצת עריכה</span> שעובדת בשבילכם</h1>
+  <p class="sub">מצלמים או מקריינים, והוא עושה מזה סרטון. בעברית, מהנייד.</p>
+  <a class="btn cta" href="#price">אני רוצה את העורך</a>
+  <p class="fine">319 ₪, פעם אחת. אין מנוי לעורך.</p>
+ </div>
+ <div class="acc" id="acc" role="group" aria-label="אותו סיפור בוקר בשישה סגנונות">
+  <button type="button" data-v="real" aria-pressed="false"><img src="media/real.jpg" alt=""><span>ריאליזם</span></button>
+  <button type="button" data-v="three" aria-pressed="true"><img src="media/three.jpg" alt=""><span>אנימציה תלת ממדית</span></button>
+  <button type="button" data-v="paper" aria-pressed="false"><img src="media/paper.jpg" alt=""><span>קולאז' נייר</span></button>
+  <button type="button" data-v="clay" aria-pressed="false"><img src="media/clay.jpg" alt=""><span>פלסטלינה</span></button>
+  <button type="button" data-v="water" aria-pressed="false"><img src="media/water.jpg" alt=""><span>צבעי מים</span></button>
+  <button type="button" data-v="flat" aria-pressed="false"><img src="media/flat.jpg" alt=""><span>איור שטוח</span></button>
+ </div>
+ <p>אותו בוקר, שישה סגנונות. נוגעים כדי להחליף.</p>
+</section>
+
+<section class="night"><div class="wrap">
+ <h2>רק כתוביות, וזהו.</h2>
+ <ol class="msgs">
+  <li>רק מוסיפים כתוביות ומעלים<small>22:40</small></li>
+  <li>למה כתוב "שלום לקולם"<small>23:10</small></li>
+  <li>עוד שתיקה אחת לחתוך<small>23:55</small></li>
+  <li>טוב, נעלה מחר<small>00:30</small></li>
+ </ol>
+ <p class="turn">מהיום את הלילה הזה הוא עושה במקומכם.</p>
+</div></section>
+
+<section class="cut" id="cut"><div class="wrap">
+ <h2>לוחצים. זה ערוך.</h2>
+ <div class="shot"><img src="media/raw.jpg" alt="איב מול המצלמה"><b id="clock">0:41</b><p id="cap"><span>צילמתי.</span> <span>עכשיו</span> <span>מישהו</span> <span>עורך</span> <span>את זה.</span></p></div>
+ <div class="tl" id="tl" aria-hidden="true"></div>
+ <p class="state" id="state" aria-live="polite">הפסים האדומים הם שתיקות</p>
+ <button class="btn" type="button" id="go">לערוך</button>
+ <p class="fine" style="margin-top:14px">הדמיה. זמן העריכה האמיתי משתנה מסרטון לסרטון.</p>
+</div></section>
+
+<section>
+ <div class="wrap"><h2>כמה אתם רוצים לעשות לבד?</h2></div>
+ <ul class="ways" tabindex="0" aria-label="שלושה מסלולים, אפשר להחליק">
+  <li><img src="media/twin.jpg" alt="" style="top:-22%;height:110%"><div class="t"><h3>רק כתוביות</h3><p>הסרטון שלכם נשאר כמו שהוא, עם כתוביות בעברית שמופיעות כשהמילה נאמרת.</p></div></li>
+  <li><div class="jump"><div style="top:0"><img src="media/raw.jpg" alt="" style="top:-12%"></div><div style="top:25%"><img src="media/raw.jpg" alt="" style="top:-40%;width:150%;right:-25%;left:auto;max-width:none"></div><div style="top:50%;height:50%"><img src="media/raw.jpg" alt="" style="top:-10%"></div></div><div class="t"><h3>עריכה חכמה</h3><p>זורקים קליפ אחד או עשרה. הוא בוחר את הטייקים, חותך, מוסיף זום וכותרת.</p></div></li>
+  <li><img src="media/paper.jpg" alt=""><div class="voice" aria-hidden="true"><i style="height:62%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:36%"></i><i style="height:74%"></i><i style="height:18%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:18%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:36%"></i></div><div class="t"><h3>רק הקול שלכם</h3><p>מקריינים, והוא יוצר את כל הסרטון ב-AI לפי מה שאמרתם.</p></div></li>
+ </ul>
+ <p class="fine hint">מחליקים הצידה</p>
+</section>
+
+<section class="twin"><div class="wrap">
+ <h2>זו לא אני.</h2>
+ <video id="twin" poster="media/twin.jpg" data-v="twin" muted loop playsinline aria-label="התאומה הדיגיטלית של איב מדברת למצלמה, עם כתוביות"></video>
+ <p class="say">זו התאומה הדיגיטלית שלי. נתתי לה 5 שניות של קול, והיא דיברה במקומי.</p>
+ <p class="fine">גם לכם יכולה להיות אחת, מתוך העורך. צריך בשביל זה מנוי HeyGen, והוא לא כלול במחיר.</p>
+</div></section>
+
+<section class="me"><div class="wrap">
+ <h2>אתם כותבים משפט. <span class="glow">הניסיון שלי</span> כותב את הפרומפט.</h2>
+ <div class="talk">
+  <p class="you"><small>אתם</small>היא מוזגת קפה, בוקר שקט, אור מהחלון</p>
+  <p class="he"><small>הסקיל שלי, בתוך העורך</small><span>Vertical 9:16. A woman in a cream sweater pours coffee by a kitchen window. Soft morning light from the left, thin steam rising. Locked camera, natural pace. No music, no text on screen.</span></p>
+ </div>
+ <p class="sub">כל מה שלמדתי על יצירת וידאו AI, מה עבד ומה לא, יושב בפנים. לא צריך לדעת לכתוב פרומפט.</p>
+ <img src="media/eve.jpg" alt="איב הרוש">
+</div></section>
+
+<section class="free"><div class="wrap">
+ <h2>אחרי הקנייה, זה עובד בחינם.</h2>
+ <p class="sub">בתוך המיוז שלכם, בלי לחבר כלום:</p>
+ <ul><li>כתוביות בעברית</li><li>חיתוך שתיקות</li><li>זום וכותרות</li><li>קיצור ואיחוד סרטונים</li><li>וידאו AI, עד המכסה של מיוז</li></ul>
+ <p class="extra"><b>רוצים יותר?</b> אפשר לחבר מנוי משלכם: קולבו או Higgsfield לעוד וידאו, HeyGen לתאום, Cartesia לקול משובט. רואים מה העלות לפני כל ייצור, ומאשרים.</p>
+</div></section>
+
+<section class="buy" id="price"><div class="wrap"><div class="ticket">
+ <h2>קונים פעם אחת, והוא שלכם</h2>
+ <p class="sum">319<small> ₪</small></p>
+ <ul>
+  <li>העורך המלא, נבנה במיוז שלכם בהדבקה אחת</li>
+  <li>סקיל הפרומפטים שלי בפנים</li>
+  <li>שישה סגנונות וידאו, או כל סגנון שתתארו</li>
+  <li>לומד את הפונט, הצבעים והלוגו שלכם</li>
+  <li>משנים בו מה שרוצים, ותמיד אפשר לחזור למקור</li>
+ </ul>
+ <form id="form" novalidate>
+  <label for="email">המייל שאליו נשלח את העורך</label>
+  <input type="email" id="email" name="email" autocomplete="email" required>
+  <label class="chk"><input type="checkbox" id="news"><span>אשמח לקבל במייל גם עדכונים והצעות. לא חובה, ואפשר להסיר בכל רגע.</span></label>
+  <p class="cancel"><strong>שימו לב: אחרי שהפרומפט נשלח אי אפשר לבטל את הקנייה.</strong> הוא נשלח מיד אחרי התשלום. אם יש בו פגם או שהוא לא מתאים למה שכתוב כאן, ההחזר מלא. <a href="#terms">לתקנון</a></p>
+  <button class="btn cta" type="submit">לקבל את העורך</button>
+  <output id="msg" for="email"></output>
+ </form>
+</div></div></section>
+
+<section class="more"><div class="in">
+ <h2>רגע, שאלה</h2>
+ <details><summary>מה זה מיוז?</summary><p>הסוכן האישי של Meta. מדברים איתו בצ׳אט, והוא עושה דברים בשבילכם על מחשב ענן ששייך לחשבון שלכם. אפשר להשתמש בו באייפון, באנדרואיד ובמחשב.</p></details> <details><summary>צריך לדעת לערוך?</summary><p>לא. מעלים סרטון, בוחרים סגנון ומקבלים אותו ערוך. מי שרוצה לדייק, יכול לתקן כל מילה ולהזיז כל כתובית.</p></details> <details><summary>צריך מחשב?</summary><p>לא. העורך בנוי לנייד. מחשב יכול לעזור למי שרוצה, אבל לא חובה.</p></details> <details><summary>זה עובד על הסרטונים שלי, או רק מייצר AI?</summary><p>גם וגם. אפשר כתוביות בלבד, עריכה חכמה של החומר שלכם, חיבור של כמה קליפים, או קריינות שהופכת לסרטון AI שלם. אפשר גם לשלב: הקבצים שלכם, ו-AI רק לרגעים החסרים.</p></details> <details><summary>כמה זמן לוקח לערוך סרטון?</summary><p>זה תלוי בסרטון ובמה שבוחרים לעשות: האורך שלו, גודל הקובץ, כמה חיתוכים ותיקונים מבקשים, ואם מייצרים וידאו ב-AI. כשיש עומס או מגבלת ייצור זה לוקח יותר. אנחנו לא מבטיחים זמן קבוע.</p></details> <details><summary>ואם אתחרט?</summary><p>אפשר לבטל רק כל עוד הפרומפט לא נשלח אליכם, והוא נשלח מיד אחרי התשלום. אחרי השליחה אי אפשר לבטל, כי הפרומפט כבר אצלכם. אם יש בעורך פגם או שהוא לא עובד כמו שכתוב כאן, ההחזר מלא גם אחרי השליחה. <a href="#terms">כל הפרטים בתקנון</a></p></details>
+ <div class="big">
+  <details><summary>כל מה שהוא יודע לעשות</summary><dl><dt>לקצר סרטון ארוך</dt><dd>יש לכם 5 דקות? אומרים מה הפואנטה ובאיזה אורך רוצים, והוא מקצר.</dd><dt>לאחד כמה סרטונים</dt><dd>מעלים כמה קליפים ומקבלים סרטון אחד. אפשר כמובן גם לערוך סרטון בודד.</dd><dt>לערוך בסגנון אנימציה</dt><dd>בוחרים סגנון, והסרטון נערך לפיו.</dd><dt>כתוביות אוטומטיות בעברית</dt><dd>תמלול חזק בעברית, מובנה ובחינם.</dd><dt>ליצור וידאו בחינם</dt><dd>במחולל הווידאו של מיוז, עד מגבלת הייצור שלו.</dd><dt>מתאימים אותו אליכם</dt><dd>מבקשים במילים פשוטות להוסיף, לשנות או להוריד משהו, והעורך משתנה לפי הצרכים, הסגנון והטעם שלכם. לא צריך ידע טכני.</dd><dt>מתלבטים? שואלים קודם</dt><dd>בצ'אט העזרה שבתוך האפליקציה אפשר לבדוק אם שינוי כדאי, לפני שעושים אותו.</dd><dt>תמיד אפשר לחזור למקור</dt><dd>הסתבכתם או התחרטתם? משחזרים את הגרסה המקורית שעבדה. אפשר לנסות בלי פחד להרוס.</dd><dt>הוא זוכר את התיקונים שלכם</dt><dd>כל תיקון ודיוק נשמרים בתוך האפליקציה, כך שבפעם הבאה היא מתחילה קרוב יותר לטעם ולהרגלים שלכם.</dd><dt>לתקן מילה או פסקה</dt><dd>נוגעים בטקסט ומתקנים. הכתובית מתעדכנת בסרטון.</dd><dt>להזיז תזמון לפי גל הקול</dt><dd>רואים את הקול כגל, ומזיזים כל כתובית למקום המדויק שלה.</dd><dt>לעצב על המסך עצמו</dt><dd>גוררים את הכתובית באצבע לאיפה שרוצים.</dd><dt>להחליף את הסרטון, לא את העריכה</dt><dd>צילמתם טייק טוב יותר? מחליפים את חומר הגלם, והעריכה נשארת.</dd><dt>לעבוד ברקע</dt><dd>העריכה ממשיכה גם כשאתם בדברים אחרים.</dd><dt>לשמור הקלטות קריינות</dt><dd>הקלטה שעשיתם נשארת, ואפשר להשתמש בה שוב.</dd><dt>לתמלל בעברית בלי לשלם</dt><dd>תמלול מובנה, והקלטה שתומללה לא מתומללת שוב.</dd><dt>לתקן בלי לצאת מהאפליקציה</dt><dd>כותבים או מקליטים הערה, ומאשרים את התוכנית לפני שמשהו משתנה.</dd><dt>להראות מה מוכן</dt><dd>פרויקט בעבודה זוהר בכתום, פרויקט מוכן בירוק, עם כפתור צפייה.</dd><dt>לשמור עליכם מטעויות</dt><dd>פרויקט נמחק רק אחרי שכותבים "מחיקה", כדי שלא תמחקו בטעות.</dd><dt>להסביר את עצמו</dt><dd>סיור קצר בשפה פשוטה, שאפשר לדלג עליו.</dd><dt>לשמור על אותה דמות</dt><dd>גיליון דמות קבוע נשמר ונכנס אוטומטית לכל ייצור AI.</dd><dt>להחליף סצנה אחת</dt><dd>לא מתחילים מהתחלה. מתקנים רק את מה שלא יצא.</dd></dl></details>
+  <details><summary>מה כדאי לדעת לפני שקונים</summary><dl><dt>יצירת הווידאו חינמית, עד המגבלה של מיוז</dt><dd>במחולל של מיוז יש מגבלת ייצור. כשמגיעים אליה אפשר לחכות שהיא תתאפס, או לחבר מחולל נוסף ולשלם לו בקרדיטים, בהנחה. לא חייבים.</dd><dt>AI לא מושלם</dt><dd>דמות יכולה לצאת פחות דומה, יד או חפץ יכולים להשתנות, ודיבור בעברית בתוך וידאו מיוצר לא תמיד יציב. לכן מאשרים תוכנית לפני הייצור, ומתקנים סצנה אחת בלי לייצר הכול מחדש.</dd><dt>העורך חי במיוז שלכם, לא אצלנו</dt><dd>הסרטונים נמצאים בחשבון המיוז שלכם, ולנו אין גישה אליהם. הם נמחקים אוטומטית אחרי 4 ימים, ואפשר לכבות את זה בהגדרות. בכל מקרה כדאי לשמור לגלריה כל סרטון שמוכן.</dd><dt>העריכה לא מיידית</dt><dd>אין זמן עריכה קבוע, והוא משתנה מסרטון לסרטון. כתוביות בלבד הן בדרך כלל הכי מהירות. עריכה חכמה לוקחת יותר, וקריינות שהופכת לסרטון AI או תאום דיגיטלי לוקחים הכי הרבה, כי מחכים גם לייצור. רואים התקדמות, והפרויקט מסומן "בעבודה" או "מוכן", כדי שלא תנחשו אם זה נתקע. ההתקנה הראשונה לוקחת יותר.</dd><dt>התצוגה בדף קלה יותר מהסרטון עצמו</dt><dd>בתוך הדף רואים גרסה קלה, כדי שהיא תיטען מהר. לגלריה יורד הסרטון באיכות מלאה.</dd><dt>אפשר לשנות אותו, ותמיד לחזור למקור</dt><dd>רוצים משהו אחרת? מבקשים מהמיוז שלכם לשדרג את העורך. לא אהבתם? חוזרים לגרסה המקורית.</dd><dt>מנויים וקרדיטים חיצוניים לא כלולים</dt><dd>המחיר של העורך לא כולל מנוי או קרדיטים של קולבו, Higgsfield, HeyGen או Cartesia. הם רשות.</dd><dt>מוזיקה מוכרת מוסיפים באינסטגרם</dt><dd>העורך מוציא את הסרטון ערוך, ואת השיר מוסיפים בזמן ההעלאה.</dd></dl></details>
+  <details><summary>עוד שאלות</summary><div><details><summary>צריך לשלם על מיוז?</summary><p>יש למיוז מסלול חינמי, והעורך עובד גם בו. במסלול החינמי יש מכסת שימוש, אז מי שעורך הרבה יכול להגיע אליה ולחכות שהיא תתחדש.</p></details> <details><summary>מה ההבדל בין כתוביות בלבד לעריכה חכמה?</summary><p>כתוביות בלבד זה רק כתוביות, בלי שום חיתוך. חיתוך שתיקות, בחירת טייקים, זום, חיתוכים דינמיים, כותרת ומילות מפתח נמצאים בעריכה החכמה.</p></details> <details><summary>מה אם סצנה יצאה לא טוב?</summary><p>לא מייצרים הכול מחדש. נכנסים לשורה של הסצנה, כותבים הערה או מחליפים רק אותה, רואים תוכנית ועלות, ומאשרים.</p></details> <details><summary>איך עובד התאום הדיגיטלי?</summary><p>מגדירים פעם אחת תמונה קבועה וסרטון אימון טוב, עם קשר עין למצלמה. אחר כך מכניסים קריינות ומקבלים סרטון עם התאום, לשמירה או להמשך עריכה. צריך חשבון HeyGen פעיל, עם קרדיטים ומקום פנוי לתאום.</p></details> <details><summary>חייבים חשבון בקולבו, ב-Higgsfield או ב-HeyGen?</summary><p>לא כדי להתחיל. יצירת הווידאו חינמית במחולל של מיוז. קולבו ו-Higgsfield הם למי שהייצור החינמי נגמר לו ורוצה להמשיך, ויש לקונים הנחה. HeyGen הוא רק למי שרוצה תאום דיגיטלי, ו-Cartesia רק למי שרוצה שהקול המשובט שלו יקרא טקסט.</p></details> <details><summary>כמה עולים המנויים הנוספים?</summary><div><p style="padding-bottom:10px">קודם כול: לא חייבים אף אחד מהם. את העריכות של היום-יום עושים בחינם בתוך מיוז. למי שרוצה את התוספות, אלה מחירי הבסיס לחודש נכון לינואר 2027. <strong>המחירים משוערים ויכולים להשתנות.</strong></p><p style="padding-bottom:10px">HeyGen, לתאום דיגיטלי: כ-29 דולר.<br>קולבו, למחוללי וידאו נוספים: כ-27 דולר, ולקונים יש הנחה.<br>Higgsfield, למחוללי וידאו נוספים: כ-19 דולר.<br>Cartesia, לקול משובט: כ-5 דולר.</p><p>את המחירים קובעות החברות עצמן, לא אנחנו. לפני שנרשמים, בודקים את המחיר העדכני באתר של כל אחת.</p></div></details> <details><summary>מה מקבלים, ומה לא כלול?</summary><p>מקבלים את העורך להתקנה במיוז שלכם, עם סקיל כתיבת הפרומפטים שלי בפנים. לא כלולים מנויים וקרדיטים של קולבו, Higgsfield, HeyGen או Cartesia.</p></details> <details><summary>מה זה קולבו?</summary><p>קולבו זה כמו קניון, ומחוללי הווידאו הם כמו החנויות בפנים: כל חנות מייצרת משהו אחר, ובמחיר אחר.</p></details> <details><summary>יש הגבלה על גודל הסרטון?</summary><p>כן, והיא של מיוז. בדפדפן אפשר להעלות בערך 100MB לסרטון, ובאפליקציה הגבול יכול להיות אחר. סרטון גדול יותר אפשר לחלק.</p></details> <details><summary>מי רואה את הסרטונים שלי?</summary><p>אנחנו לא. הם נשמרים במיוז שלכם, בשרתים של Meta ולפי מדיניות הפרטיות שלה. אם מחברים את קולבו או Higgsfield, מה ששולחים לייצור מגיע גם אליהם, לפי המדיניות שלהם.</p></details> <details><summary>מה קורה כשיוצאת גרסה חדשה?</summary><p>מי שנמצא ברשימת הדיוור יקבל הצעה לשדרג בתשלום קטן. אין התחייבות, והגרסה שקניתם נשארת אצלכם.</p></details></div></details>
+  <details id="terms"><summary>תקנון וביטולים</summary><div class="terms"><p class="todo">טיוטה לאישור של איב. לא בתוקף, ועוד לא עברה בדיקה משפטית.</p>
+ <h3>1. מה קונים</h3>
+ <p>"העורך של איב" הוא פרומפט, כלומר טקסט שמדביקים במיוז והוא בונה שם עורך וידאו. קונים פעם אחת, בלי מנוי לעורך. המחיר ואמצעי התשלום הם מה שמוצג בעמוד התשלום. הרכישה היא מגיל 18, או באישור הורה.</p>
+ <h3>2. איך מקבלים</h3>
+ <p>הפרומפט נשלח למייל שמסרתם, מיד אחרי התשלום. לא הגיע בתוך 24 שעות? כתבו לנו.</p>
+ <h3>3. ביטול והחזר</h3>
+ <p>אפשר לבטל בתוך 14 ימים מהקנייה, כל עוד הפרומפט לא נשלח אליכם. נחזיר את הכסף בתוך 14 ימים מהודעת הביטול, בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם.</p>
+ <p><strong>אחרי שהפרומפט נשלח אי אפשר לבטל.</strong> הוא נשלח מיד אחרי התשלום, ומרגע שהגיע אליכם אי אפשר להחזיר אותו.</p>
+ <p>אם יש בעורך פגם, אם הוא לא מתאים למה שכתוב בדף או אם לא קיבלתם אותו בזמן, ההחזר מלא ובלי דמי ביטול, גם אחרי שהפרומפט נשלח. נשמח קודם לנסות לתקן, אבל לא חייבים לחכות לתיקון.</p>
+ <p>זכויות ביטול מיוחדות שהחוק נותן לאזרחים ותיקים, לאנשים עם מוגבלות ולעולים חדשים נשמרות.</p>
+ <p>אחרי ביטול מפסיקים להשתמש בעורך ומוחקים את הפרומפט.</p>
+ <h3>4. איך מבטלים</h3>
+ <p>בטלפון, במייל, בדואר רשום או בקישור "ביטול עסקה" שבאתר. כותבים שם מלא ואת המייל שאיתו קניתם.</p>
+ <h3>5. מה מותר לעשות עם העורך</h3>
+ <p>הפרומפט הוא לשימוש של מי שקנה אותו. מותר לשנות אותו, ומותר לערוך איתו גם סרטונים ללקוחות. אסור להעביר, למכור או לפרסם את הפרומפט, גם לא בגרסה ששיניתם. הסרטונים שאתם עורכים הם שלכם.</p>
+ <h3>6. מיוז ושירותים אחרים</h3>
+ <p>החיבור לקולבו, ל-Higgsfield, ל-HeyGen ול-Cartesia הוא רשות. אלה שירותים של חברות אחרות, עם מחירים ותנאים משלהן, והקרדיטים שלהם לא כלולים ברכישה.</p>
+ <p>צריך חשבון מיוז משלכם. מיוז הוא שירות של Meta, עם תנאים, מכסות ומחירים משלה, והם לא כלולים ברכישה. Meta יכולה לשנות את מיוז, ושינוי כזה יכול להשפיע על העורך.</p>
+ <h3>7. גרסאות חדשות</h3>
+ <p>מדי פעם נציע גרסה משודרגת בתשלום. לא חייבים לקנות אותה, והגרסה שלכם נשארת אצלכם.</p>
+ <h3>8. פרטיות</h3>
+ <p>הסרטונים שלכם לא מגיעים אלינו. המייל משמש אותנו לשלוח את העורך ולתת שירות. עדכונים והצעות נשלח רק למי שסימן שהוא רוצה, ואפשר להסיר בכל רגע.</p>
+ <h3>9. מה קודם למה</h3>
+ <p>אם משהו בתקנון סותר זכות שהחוק נותן לכם, החוק קובע.</p>
+ <h3>10. פרטי העסק</h3>
+ <p class="todo">יתווסף לפני ההשקה: שם העסק, מספר העוסק, כתובת, טלפון ומייל, כמו בתקנון של קורס ה-AI.</p>
+</div></details>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>הסרטון הבא כבר אצלכם בגלריה.</h2>
+ <p class="sub">הוא רק מחכה שמישהו יערוך אותו.</p>
+ <a class="btn cta" href="#price">אני רוצה את העורך</a>
+</div></section>
+</main>
+<footer><p>העורך של איב. נבנה על ידי איב הרוש. <a href="#terms">תקנון וביטולים</a> · <a href="https://evecontent.co.il/privacy/">מדיניות פרטיות</a></p><p>מיוז הוא מוצר של Meta. העורך הוא מוצר עצמאי, ו-Meta לא קשורה אליו.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// סרטונים: קובץ רגיל באתר, או מתוך הדף עצמו כשהכול בקובץ אחד
+const urls={};
+function src(n){
+  const e=$('m-'+n); if(!e)return 'media/'+n+'.mp4';
+  if(!urls[n]){const b=atob(e.textContent.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);urls[n]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}))}
+  return urls[n];
+}
+const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+
+// פתיחה: אותו בוקר ממשיך, והסגנון מתחלף
+const tabs=[...$('acc').children]; let cur=1, seen=false, auto=!still, timer=0;
+function video(b){
+  let v=b.querySelector('video');
+  if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(b.dataset.v);b.insertBefore(v,b.querySelector('span'))}
+  return v;
+}
+function show(i){
+  const old=tabs[cur].querySelector('video'), t=old?old.currentTime:0;
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  cur=i; if(!seen||still)return;
+  const v=video(tabs[i]); if(old&&old!==v)old.pause();
+  const start=()=>{try{v.currentTime=t%(v.duration||10)}catch(e){}play(v)};
+  v.onplaying=()=>v.classList.add('on');
+  v.readyState>0?start():v.addEventListener('loadedmetadata',start,{once:true});
+  const n=tabs[(i+1)%tabs.length]; setTimeout(()=>video(n),300);
+}
+function loop(){clearInterval(timer);if(auto&&seen)timer=setInterval(()=>show((cur+1)%tabs.length),2600)}
+tabs.forEach((b,i)=>b.onclick=()=>{auto=false;loop();show(i)});
+
+// עריכה בלחיצה
+const parts=[[9],[7,1],[12],[5,1],[8],[10,1],[13],[4,1],[9],[8,1],[11],[4,1]];
+$('tl').innerHTML=parts.map(([w,g])=>`<i${g?' class="g"':''} style="width:${w*.84}%"></i>`).join('');
+const words=[...$('cap').children]; let busy=0;
+function clock(a,b){if(still){$('clock').textContent='0:'+b;return}clearInterval(clock.id);let n=a;const s=a>b?-1:1,id=clock.id=setInterval(()=>{n+=s;$('clock').textContent='0:'+String(n).padStart(2,'0');if(n===b)clearInterval(id)},26)}
+function edit(){
+  const me=++busy, on=$('cut').classList.toggle('done');
+  words.forEach(w=>w.className='');
+  $('go').textContent=on?'להחזיר למקור':'לערוך';
+  $('state').textContent=on?'בלי שתיקות, עם זום וכתוביות':'הפסים האדומים הם שתיקות';
+  clock(on?41:25,on?25:41);
+  if(on)words.forEach((w,i)=>setTimeout(()=>{if(me===busy)words.forEach((x,k)=>x.className=k<i?'v':k===i?'v n':'')},still?0:700+i*420));
+}
+$('go').onclick=edit;
+
+// סרטונים רצים רק כשרואים אותם
+const tw=$('twin');
+const eye=new IntersectionObserver(es=>{for(const e of es){
+  if(e.target===tw){if(still)continue;if(e.isIntersecting){if(!tw.src)tw.src=src('twin');play(tw)}else tw.pause()}
+  else{seen=e.isIntersecting;if(seen)show(cur);else{const v=tabs[cur].querySelector('video');if(v)v.pause()}loop()}
+}},{threshold:.15});
+eye.observe(tw); eye.observe($('acc'));
+tw.onclick=()=>{if(!tw.src)tw.src=src('twin');tw.paused?play(tw):tw.pause()};
+
+// קישור לתקנון פותח אותו
+const terms=()=>{if(location.hash==='#terms')$('terms').open=true};
+addEventListener('hashchange',terms);terms();
+for(const a of document.querySelectorAll('a[href="#terms"]'))a.addEventListener('click',()=>{$('terms').open=true});
+
+// רכישה: כאן ייכנס קישור התשלום. כל עוד הוא ריק, שום דבר לא נשלח ולא נשמר
+const PAY_URL='';
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!$('email').checkValidity()){$('msg').textContent='חסרה כתובת מייל תקינה.';$('email').focus();return}
+  if(PAY_URL)location.href=PAY_URL;
+  else $('msg').textContent='זו טיוטה. התשלום עוד לא מחובר, והמייל לא נשמר.';
+});
+}
+</script>
+</body>
+</html>

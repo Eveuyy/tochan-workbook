@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://school.evecontent.co.il/fonts/eve/eve-fonts.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@900&family=Suez+One&display=swap">
 <style>
 :root{--bg:#0A0D12;--bg2:#10151C;--teal:#0d3f5f;--lit:#3fd0ff;--hot:#FF3B4A;--ink:#eef3f8;--mute:#a9b4c0;--line:#26303d;--f:'Eve7He','EveNum','Eve7En',Heebo,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -163,120 +163,388 @@ footer{padding:30px 20px 46px;border-top:1px solid var(--line);color:var(--mute)
  .hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2{font-size:clamp(33px,8.8vw,64px);line-height:1.08}
+section{padding:clamp(64px,9vw,120px) 0}
+h3{line-height:1.25}
+.sub b{color:var(--ink)}
+.hero{padding:34px 0 60px}
+.hero .btn{margin-top:20px}
+.styles{margin-top:44px}
+.styles h2{padding:0 20px}
+.styles .sub{padding:0 20px;margin-top:10px}
+.reel{display:flex;gap:16px;margin-top:24px;padding:4px max(20px,calc(50vw - 560px)) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:right}
+.reel::-webkit-scrollbar{display:none}
+.reel li{flex:0 0 min(78vw,330px);scroll-snap-align:center}
+.reel div{position:relative;aspect-ratio:9/15;border-radius:26px;overflow:hidden;background:#10151C;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.reel .on div{box-shadow:0 0 0 3px var(--lit),0 0 60px rgba(63,208,255,.4)}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .25s}.reel video.play{opacity:1}
+.reel h3{margin-top:14px;font-size:27px;font-weight:900}
+.reel p{margin-top:2px;color:var(--mute);font-size:17px;line-height:1.4}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.dots i{width:9px;height:9px;border-radius:9px;background:#33404f;transition:.25s}.dots i.on{width:28px;background:var(--lit)}
+.own{margin-top:14px;font-size:19px;font-weight:700}
+
+.msgs li:last-child{background:#1d2c3e;color:inherit;font-weight:500}
+.tried{background:#0d1219}
+.qa{display:grid;gap:26px;max-width:620px;margin:40px auto 0;text-align:right}
+.qa h3{width:fit-content;max-width:92%;padding:13px 18px;border-radius:20px 20px 5px 20px;background:#182433;font-size:20px;font-weight:800}
+.qa p{width:fit-content;max-width:92%;margin:8px auto 0 0;padding:13px 18px;border-radius:20px 20px 20px 5px;background:var(--lit);color:#04141d;font-size:18px;font-weight:500;line-height:1.45}
+
+.fit{background:radial-gradient(80% 50% at 50% 30%,rgba(18,104,168,.5),transparent 76%)}
+.who{display:grid;gap:12px;max-width:620px;margin:36px auto 0;text-align:right}
+.who li{display:flex;align-items:center;gap:16px;border-radius:24px;overflow:hidden;background:#10151C;box-shadow:inset 0 0 0 1px var(--line)}
+.who img{flex:0 0 104px;width:104px;height:136px;object-fit:cover;object-position:50% 20%}
+.who p{padding:14px 0 14px 16px;font-size:20px;line-height:1.35}.who b{color:var(--lit);font-weight:800}
+.checks{display:grid;gap:12px;max-width:600px;margin:26px auto 0;text-align:right;font-size:19px;line-height:1.4}
+.checks li{position:relative;padding-right:36px}
+.checks li::before{content:"";position:absolute;right:4px;top:6px;width:16px;height:8px;border-left:3px solid var(--lit);border-bottom:3px solid var(--lit);transform:rotate(-45deg)}
+.fit .btn{margin-top:34px}
+
+.track{display:grid;gap:16px;max-width:760px;margin:38px auto 0;text-align:right}
+.track li{display:grid;grid-template-columns:minmax(0,38%) 1fr;border-radius:26px;overflow:hidden;background:#10151C;box-shadow:inset 0 0 0 1px var(--line)}
+.track .pic{position:relative;min-height:230px}
+.track .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.track li>div+div{padding:22px 18px}
+.track h3{font-size:25px;font-weight:900}
+.track em{display:inline-block;padding:2px 10px;border-radius:8px;background:#C8FF3E;color:#0A0D12;font:800 14px/1.5 var(--f);vertical-align:3px}
+.track p{margin-top:8px;color:#c5ccd5;font-size:17px;line-height:1.45}
+.track .voice{top:auto;bottom:12px;right:10px;left:10px;height:52px;padding:0 10px;gap:2px;border-radius:14px}
+
+.trio{display:grid;gap:12px;max-width:620px;margin:38px auto 0;text-align:right}
+.trio li,.mini li{padding:18px 20px;border-radius:20px;background:#10151C;box-shadow:inset 0 0 0 1px var(--line)}
+.trio h3{font-size:22px;font-weight:800}
+.trio p,.mini p{margin-top:4px;color:#b6c0cb;font-size:17px;line-height:1.45}
+.mid{margin-top:52px;font-size:27px;font-weight:900}
+.mid+.trio,.mid+.cost{margin-top:18px}
+.note{max-width:620px;margin:26px auto 0;padding:16px 20px;border-right:3px solid var(--lit);color:#d4dce5;text-align:right;font-size:17px;line-height:1.5}
+
+.caps{background:#0d1219}
+.caps .shot img,.brand .shot img{filter:none}
+.caps .shot{touch-action:pan-y}
+#ccap{opacity:1;bottom:auto;top:66%;padding:8px 4px;cursor:grab;touch-action:none;border:2px dashed rgba(255,255,255,.55);border-radius:14px;user-select:none;-webkit-user-select:none}
+#ccap span{opacity:1;color:#fff}#ccap span.n{color:var(--lit)}
+.seg{display:inline-flex;gap:4px;margin:22px auto 12px;padding:5px;border-radius:16px;background:#182433}
+.seg button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:none;color:var(--ink);font:700 17px var(--f);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lit);color:#04141d}
+
+.flow{background:linear-gradient(#0A0D12,#0d1622 50%,#0A0D12)}
+.steps{max-width:600px;margin:40px auto 0;text-align:right;counter-reset:s}
+.steps li{position:relative;padding:0 62px 30px 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;right:0;top:-3px;width:42px;height:42px;border-radius:50%;background:var(--lit);color:#04141d;font-size:21px;font-weight:900;line-height:42px;text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:20px;top:46px;bottom:10px;width:2px;background:#26455e}
+.steps h3{font-size:23px;font-weight:900}.steps p{margin-top:3px;color:#b6c0cb;font-size:18px;line-height:1.45}
+.wave{display:flex;align-items:center;gap:3px;height:54px;margin-top:12px;padding:0 14px;border-radius:16px;background:#10202e;direction:ltr}
+.wave i{flex:1;border-radius:3px;background:var(--lit)}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.scenes img{width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:12px}
+
+.me .sub{max-width:33em}.me .talk+.sub{margin-top:28px}
+.twin .sub{margin-top:14px}
+.shelf{background:#0d1219}
+.brand .shot{width:min(66vw,270px)}
+.brand .shot p{opacity:1;bottom:16%;font-size:29px;--c:#3fd0ff}.brand em{font-style:normal;color:var(--c)}
+.brand .shot i{position:absolute;top:16px;right:14px;padding:4px 12px;border-radius:9px;background:var(--c,#3fd0ff);color:#04141d;font:800 15px/1.5 inherit;font-style:normal}
+.pick{display:grid;gap:14px;justify-content:center;margin-top:24px}
+.pick div{display:flex;align-items:center;justify-content:center;gap:10px}.pick span{font-weight:700;margin-left:4px}
+.pick button{min-width:48px;height:48px;border:0;border-radius:14px;cursor:pointer;color:var(--ink)}
+.pick [data-c]{border-radius:50%}.pick [data-f]{padding:0 16px;background:#182433;font-size:19px}
+.pick button[aria-pressed=true]{box-shadow:0 0 0 3px #0d1219,0 0 0 6px var(--lit)}
+
+.open{background:radial-gradient(80% 60% at 50% 40%,rgba(13,63,95,.9),transparent 76%)}
+.swap{max-width:620px;margin:36px auto 0;padding:24px 20px;border-radius:26px;background:#10151C;box-shadow:inset 0 0 0 1px var(--line)}
+.swap h3{font-size:26px;font-weight:900}.swap p{margin-top:4px;color:#b6c0cb;font-size:17px}
+.swap .btn{margin:20px 0 4px}
+#bad{box-shadow:0 0 0 3px var(--hot)}#bad.ok{box-shadow:0 0 0 3px #C8FF3E}
+.mini{display:grid;gap:12px;max-width:620px;margin:16px auto 0;text-align:right}
+.mini h3{font-size:20px;font-weight:800}
+.know .mini{margin-top:34px}
+.how{background:#0d1219}
+.note b{color:var(--ink)}
+
+.free .sub{max-width:31em}
+.free .cost{display:grid;gap:8px;max-width:620px;margin:30px auto 0}
+.free .cost li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;text-align:right;font-size:18px;font-weight:700;line-height:1.35}
+.cost b{flex:none;max-width:52%;text-align:left;color:#C8FF3E;font-weight:800}
+.paid b{color:#9fe3ff;font-size:16px;font-weight:700}
+.xtra{max-width:620px;margin:22px auto 0;text-align:right;font-size:17px;line-height:1.5;font-weight:500}
+.ticket .fine{margin-top:8px}.ticket form+.fine{margin-top:20px;line-height:1.45}
+@media(min-width:820px){
+ .hero{padding-top:60px}
+ .reel li{flex-basis:300px}
+ .trio,.mini{max-width:1000px;grid-template-columns:repeat(3,1fr)}
+ .know .mini,.qa{max-width:900px;grid-template-columns:1fr 1fr}
+ .who{max-width:1000px;grid-template-columns:repeat(3,1fr)}.who li{flex-direction:column;align-items:stretch;gap:0}.who img{width:100%;height:250px;flex:none}.who p{padding:18px 20px 24px}
+ .track p,.track h3{max-width:30em}
+ .dots{display:none}
+}
 </style>
 </head>
 <body>
-<p class="draft">טיוטת עיצוב. התשלום עוד לא מחובר.</p>
+<p class="draft">טיוטה לאישור. התשלום עוד לא מחובר.</p>
 <header><b>העורך של איב</b><a class="btn cta" href="#price">לקבל את העורך</a></header>
 <main>
 
 <section class="hero">
  <div class="wrap">
   <h1>בניתי למיוז שלכם <span class="glow">מפלצת עריכה</span> שעובדת בשבילכם</h1>
-  <p class="sub">מצלמים או מקריינים, והוא עושה מזה סרטון. בעברית, מהנייד.</p>
+  <p class="sub">עורך AI בעברית שחי בתוך המיוז שלכם. הוא עורך את הסרטונים שלכם וגם יוצר לכם וידאו AI, עם סקיל כתיבת הפרומפטים שלי בפנים.</p>
   <a class="btn cta" href="#price">אני רוצה את העורך</a>
-  <p class="fine">319 ₪, פעם אחת. אין מנוי לעורך.</p>
+  <p class="fine">319 ₪, קנייה חד פעמית. אין מנוי לעורך.</p>
  </div>
- <div class="acc" id="acc" role="group" aria-label="אותו סיפור בוקר בשישה סגנונות">
-  <button type="button" data-v="real" aria-pressed="false"><img src="media/real.jpg" alt=""><span>ריאליזם</span></button>
-  <button type="button" data-v="three" aria-pressed="true"><img src="media/three.jpg" alt=""><span>אנימציה תלת ממדית</span></button>
-  <button type="button" data-v="paper" aria-pressed="false"><img src="media/paper.jpg" alt=""><span>קולאז' נייר</span></button>
-  <button type="button" data-v="clay" aria-pressed="false"><img src="media/clay.jpg" alt=""><span>פלסטלינה</span></button>
-  <button type="button" data-v="water" aria-pressed="false"><img src="media/water.jpg" alt=""><span>צבעי מים</span></button>
-  <button type="button" data-v="flat" aria-pressed="false"><img src="media/flat.jpg" alt=""><span>איור שטוח</span></button>
+ <div class="styles">
+  <h2>ניתן לערוך במגוון סגנונות</h2>
+  <p class="sub">אותו סיפור בוקר, בשישה סגנונות של וידאו AI. מחליקים הצידה כדי לראות את כולם.</p>
+  <ul class="reel" id="reel" tabindex="0" aria-label="שישה סגנונות וידאו, אפשר להחליק הצידה">
+   <li data-v="three"><div><img src="media/three.jpg" alt=""></div><h3>אנימציה תלת ממדית</h3><p>דמויות תלת-ממד חמודות ומלאות הבעה.</p></li>
+   <li data-v="real"><div><img src="media/real.jpg" alt=""></div><h3>ריאליזם</h3><p>כמו צילום אמיתי, באור טבעי.</p></li>
+   <li data-v="paper"><div><img src="media/paper.jpg" alt=""></div><h3>קולאז' נייר</h3><p>נייר גזור, צבעוני ומלא חיים.</p></li>
+   <li data-v="clay"><div><img src="media/clay.jpg" alt=""></div><h3>פלסטלינה</h3></li>
+   <li data-v="water"><div><img src="media/water.jpg" alt=""></div><h3>צבעי מים</h3></li>
+   <li data-v="flat"><div><img src="media/flat.jpg" alt=""></div><h3>איור שטוח</h3></li>
+  </ul>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <p class="own">או כל סגנון שתתארו במילים.</p>
  </div>
- <p>אותו בוקר, שישה סגנונות. נוגעים כדי להחליף.</p>
 </section>
 
 <section class="night"><div class="wrap">
- <h2>רק כתוביות, וזהו.</h2>
- <ol class="msgs">
-  <li>רק מוסיפים כתוביות ומעלים<small>22:40</small></li>
-  <li>למה כתוב "שלום לקולם"<small>23:10</small></li>
-  <li>עוד שתיקה אחת לחתוך<small>23:55</small></li>
-  <li>טוב, נעלה מחר<small>00:30</small></li>
- </ol>
- <p class="turn">מהיום את הלילה הזה הוא עושה במקומכם.</p>
+ <h2>מכירים את הרגע הזה?</h2>
+ <p class="sub">צילמתם סרטון טוב. אמרתם בדיוק מה שרציתם. ואז פתחתם אפליקציית עריכה, והלך הערב.</p>
+ <ul class="msgs">
+  <li>מתקנים כתוביות מילה אחרי מילה, כי העברית יצאה עקומה.</li>
+  <li>חותכים שתיקות אחת אחת, ובסוף נשארות עוד שלוש.</li>
+  <li>מחפשים איזה פונט היה בסרטון הקודם.</li>
+  <li>מחליפים טייק, וכל העריכה מתחילה מההתחלה.</li>
+ </ul>
+ <p class="turn">הסרטון כבר מצולם. חסר רק מי שיערוך אותו.</p>
+</div></section>
+
+<section class="tried"><div class="wrap">
+ <h2>ניסיתם וזה יצא גרוע?</h2>
+ <p class="sub">בניתי את העורך כדי שכל העבודה הזו תהיה פשוטה, ותצא טוב.</p>
+ <ul class="qa">
+  <li><h3>ניסיתם לתמלל והעברית יצאה עקומה?</h3><p>תמלול בעברית מובנה ובחינם. מילה שגויה מתקנים בנגיעה.</p></li>
+  <li><h3>כתבתם פרומפט וקיבלתם סרטון מוזר?</h3><p>כותבים במילים פשוטות מה רוצים שיקרה. סקיל הפרומפטים שלי כותב את הפרומפט.</p></li>
+  <li><h3>חותכים שתיקות אחת אחת?</h3><p>הוא חותך שתיקות, בוחר את הטייקים הטובים, מקצר ומוסיף זום, כותרת ומילות מפתח.</p></li>
+  <li><h3>ראיתם סגנון ולא ידעתם איך עושים אותו?</h3><p>שמים את הסרטון במדף ההשראה, והוא לומד ממנו. מדייקים אותו בכמה סבבי תיקון.</p></li>
+ </ul>
+</div></section>
+
+<section class="fit" id="fit"><div class="wrap">
+ <h2>זה מתאים לכם אם</h2>
+ <ul class="who">
+  <li><img src="media/raw.jpg" alt=""><p>אתם מצלמים סרטוני דיבור, ורוצים שהם ייצאו <b>ערוכים ומוצלחים</b>.</p></li>
+  <li><img src="media/paper.jpg" alt=""><p>אתם רוצים רק לכתוב קריינות ולהקליט אותה, ולתת ל-AI <b>לייצר את הסרטון במקומכם</b>.</p></li>
+  <li><img src="media/twin.jpg" alt=""><p>אתם רוצים <b>תאום דיגיטלי</b> שנראה כמוכם ומדבר במקומכם מול המצלמה.</p></li>
+ </ul>
+ <ul class="checks">
+  <li>אתם צריכים רק כתוביות בעברית, בלי שום חיתוך.</li>
+  <li>יש לכם סרטון ארוך או הרבה קליפים, ואתם רוצים סרטון אחד קצר.</li>
+  <li>ראיתם סגנון עריכה שאהבתם, ואתם רוצים כזה גם אצלכם.</li>
+  <li>אתם לא יודעים לערוך.</li>
+  <li>אתם עושים הכול מהנייד.</li>
+ </ul>
+ <a class="btn cta" href="#price">זה בשבילי</a>
+</div></section>
+
+<section class="tracks" id="doors"><div class="wrap">
+ <h2>שלושה מסלולים. בוחרים את מה שצריך עכשיו.</h2>
+ <ul class="track">
+  <li><div class="pic"><img src="media/twin.jpg" alt="" style="object-position:50% 78%"></div><div><h3>רק כתוביות בעברית</h3><p>מעלים סרטון ומקבלים אותו עם כתוביות בעברית, בלי שום חיתוך. מילה-מילה או שורה מלאה, בפונט שבוחרים ובמקום שגוררים אליו.</p></div></li>
+  <li><div class="pic"><img src="media/raw.jpg" alt="" style="object-position:50% 10%"></div><div><h3>עריכה חכמה ב-AI</h3><p>קליפ אחד או כמה. "עיצוב הבית" מוכן כברירת מחדל: חיתוך שתיקות, בחירת טייקים, זום, כותרת ומילות מפתח. ויש תיבה להערות במילים שלכם.</p></div></li>
+  <li><div class="pic"><img src="media/paper.jpg" alt=""><span class="voice" aria-hidden="true"><i style="height:62%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:36%"></i><i style="height:74%"></i><i style="height:18%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:18%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:36%"></i></span></div><div><h3>עריכת קריינות <em>הכי חזק</em></h3><p>מקליטים עם טלפרומפטר או מעלים הקלטה, והסרטון כולו נבנה לפי מה שאמרתם.</p></div></li>
+ </ul>
+</div></section>
+
+<section class="caps" id="caps"><div class="wrap">
+ <h2>כתוביות אוטומטיות בעברית</h2>
+ <p class="sub">גררו את הכתובית למעלה ולמטה. ככה מזיזים אותה גם בעורך, עם האצבע.</p>
+ <div class="shot" id="cshot"><img src="media/raw.jpg" alt="איב מול המצלמה"><p id="ccap" tabindex="0" role="slider" aria-orientation="vertical" aria-label="מיקום הכתובית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24"></p></div>
+ <div class="seg" role="group" aria-label="איך הכתוביות מופיעות"><button type="button" id="byword" aria-pressed="true">מילה-מילה</button><button type="button" id="byline" aria-pressed="false">שורה מלאה</button></div>
+ <p class="fine">המסך כאן הוא הדמיה.</p>
+ <ul class="trio">
+  <li><h3>לתקן מילה או פסקה</h3><p>נוגעים בטקסט ומתקנים. הכתובית מתעדכנת בסרטון.</p></li>
+  <li><h3>להזיז תזמון לפי גל הקול</h3><p>רואים את הקול כגל, ומזיזים כל כתובית למקום שלה.</p></li>
+  <li><h3>לתמלל בעברית בלי לשלם</h3><p>תמלול מובנה, והקלטה שתומללה לא מתומללת שוב.</p></li>
+ </ul>
 </div></section>
 
 <section class="cut" id="cut"><div class="wrap">
- <h2>לוחצים. זה ערוך.</h2>
+ <h2>מהרבה חומר לסרטון אחד</h2>
+ <p class="sub">מדברים איתו בחופשיות, במילים שלכם, והוא עורך.</p>
  <div class="shot"><img src="media/raw.jpg" alt="איב מול המצלמה"><b id="clock">0:41</b><p id="cap"><span>צילמתי.</span> <span>עכשיו</span> <span>מישהו</span> <span>עורך</span> <span>את זה.</span></p></div>
  <div class="tl" id="tl" aria-hidden="true"></div>
  <p class="state" id="state" aria-live="polite">הפסים האדומים הם שתיקות</p>
  <button class="btn" type="button" id="go">לערוך</button>
  <p class="fine" style="margin-top:14px">הדמיה. זמן העריכה האמיתי משתנה מסרטון לסרטון.</p>
-</div></section>
-
-<section>
- <div class="wrap"><h2>כמה אתם רוצים לעשות לבד?</h2></div>
- <ul class="ways" tabindex="0" aria-label="שלושה מסלולים, אפשר להחליק">
-  <li><img src="media/twin.jpg" alt="" style="top:-22%;height:110%"><div class="t"><h3>רק כתוביות</h3><p>הסרטון שלכם נשאר כמו שהוא, עם כתוביות בעברית שמופיעות כשהמילה נאמרת.</p></div></li>
-  <li><div class="jump"><div style="top:0"><img src="media/raw.jpg" alt="" style="top:-12%"></div><div style="top:25%"><img src="media/raw.jpg" alt="" style="top:-40%;width:150%;right:-25%;left:auto;max-width:none"></div><div style="top:50%;height:50%"><img src="media/raw.jpg" alt="" style="top:-10%"></div></div><div class="t"><h3>עריכה חכמה</h3><p>זורקים קליפ אחד או עשרה. הוא בוחר את הטייקים, חותך, מוסיף זום וכותרת.</p></div></li>
-  <li><img src="media/paper.jpg" alt=""><div class="voice" aria-hidden="true"><i style="height:62%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:36%"></i><i style="height:74%"></i><i style="height:18%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:18%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:36%"></i></div><div class="t"><h3>רק הקול שלכם</h3><p>מקריינים, והוא יוצר את כל הסרטון ב-AI לפי מה שאמרתם.</p></div></li>
+ <ul class="trio">
+  <li><h3>לקצר סרטון ארוך</h3><p>יש לכם 5 דקות? אומרים מה הפואנטה ובאיזה אורך רוצים, והוא מקצר.</p></li>
+  <li><h3>לאחד כמה סרטונים</h3><p>מעלים כמה קליפים ומקבלים סרטון אחד.</p></li>
+  <li><h3>לבחור טייקים</h3><p>הוא חותך שתיקות, בוחר את הטייקים הטובים ומוסיף זום, כותרת ומילות מפתח.</p></li>
  </ul>
- <p class="fine hint">מחליקים הצידה</p>
-</section>
-
-<section class="twin"><div class="wrap">
- <h2>זו לא אני.</h2>
- <video id="twin" poster="media/twin.jpg" data-v="twin" muted loop playsinline aria-label="התאומה הדיגיטלית של איב מדברת למצלמה, עם כתוביות"></video>
- <p class="say">זו התאומה הדיגיטלית שלי. נתתי לה 5 שניות של קול, והיא דיברה במקומי.</p>
- <p class="fine">גם לכם יכולה להיות אחת, מתוך העורך. צריך בשביל זה מנוי HeyGen, והוא לא כלול במחיר.</p>
 </div></section>
 
-<section class="me"><div class="wrap">
- <h2>אתם כותבים משפט. <span class="glow">הניסיון שלי</span> כותב את הפרומפט.</h2>
+<section class="flow" id="flow"><div class="wrap">
+ <h2>מקריינים, ומקבלים סרטון מוגמר</h2>
+ <p class="sub">זה כל המסע, מתחילתו ועד סופו, בתוך האפליקציה.</p>
+ <ol class="steps">
+  <li><h3>מקריינים בתוך האפליקציה</h3><p>קוראים את הטקסט מטלפרומפטר שרץ על המסך, ומקליטים.</p><span class="wave" aria-hidden="true"><i style="height:62%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:36%"></i><i style="height:74%"></i><i style="height:18%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:18%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:46%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:36%"></i></span></li>
+  <li><h3>האפליקציה מתמללת</h3><p>הקריינות הופכת לטקסט בעברית, לבד.</p></li>
+  <li><h3>האפליקציה כותבת את הפרומפט</h3><p>לפי הסקיל שלי, עם כל הניסיון שלי ביצירת וידאו AI. אתם לא כותבים פרומפט בעצמכם.</p></li>
+  <li><h3>האפליקציה מייצרת את הסרטון</h3><p>סצנה אחרי סצנה, לפי מה שאמרתם.</p><span class="scenes"><img src="media/s1.jpg" alt=""><img src="media/s2.jpg" alt=""><img src="media/s3.jpg" alt=""><img src="media/s4.jpg" alt=""></span></li>
+  <li><h3>מקבלים סרטון מוגמר</h3><p>ערוך לפי הקריינות שלכם, מוכן לשמירה לגלריה.</p></li>
+ </ol>
+ <h3 class="mid">ומה יראו בסרטון? אתם בוחרים.</h3>
+ <ul class="trio">
+  <li><h3>הכול ב-AI</h3><p>האפליקציה מייצרת את הווידאו לכל הקריינות.</p></li>
+  <li><h3>רק מהחומרים שלכם</h3><p>מעלים תמונות וסרטונים, והוא רק עורך אותם לפי הקריינות.</p></li>
+  <li><h3>שילוב</h3><p>החומר שלכם, ו-AI רק לרגעים החסרים.</p></li>
+ </ul>
+ <p class="note">לפני הייצור כותבים מה רוצים שיקרה, ומקבלים תוכנית בעברית פשוטה. ייצור בתשלום מתחיל רק אחרי שלוחצים ומאשרים את הסכום.</p>
+</div></section>
+
+<section class="me" id="skill"><div class="wrap">
+ <h2>כל <span class="glow">הניסיון שלי</span> ביצירת וידאו AI, כבר בפנים</h2>
+ <p class="sub">בתוך העורך יושב הסקיל שלי לכתיבת פרומפטים וליצירת וידאו AI. הוא מכיל את כל מה שלמדתי, בדקתי ושיפרתי: מה עבד לי, מה לא, ואיך כותבים פרומפט שבאמת מוציא תוצאה טובה.</p>
  <div class="talk">
-  <p class="you"><small>אתם</small>היא מוזגת קפה, בוקר שקט, אור מהחלון</p>
-  <p class="he"><small>הסקיל שלי, בתוך העורך</small><span>Vertical 9:16. A woman in a cream sweater pours coffee by a kitchen window. Soft morning light from the left, thin steam rising. Locked camera, natural pace. No music, no text on screen.</span></p>
+  <p class="you"><small>אתם כותבים</small>היא מוזגת קפה, בוקר שקט, אור מהחלון</p>
+  <p class="he"><small>הסקיל שלי כותב</small><span>Vertical 9:16. A woman in a cream sweater pours coffee by a kitchen window. Soft morning light from the left, thin steam rising. Locked camera, natural pace. No music, no text on screen.</span></p>
  </div>
- <p class="sub">כל מה שלמדתי על יצירת וידאו AI, מה עבד ומה לא, יושב בפנים. לא צריך לדעת לכתוב פרומפט.</p>
+ <p class="sub">הסקיל עובד בכל ייצור וידאו בעורך: סצנה חדשה, תיקון, או ייצור מחדש. לא צריך לדעת לכתוב פרומפט.</p>
  <img src="media/eve.jpg" alt="איב הרוש">
 </div></section>
 
-<section class="free"><div class="wrap">
- <h2>אחרי הקנייה, זה עובד בחינם.</h2>
- <p class="sub">בתוך המיוז שלכם, בלי לחבר כלום:</p>
- <ul><li>כתוביות בעברית</li><li>חיתוך שתיקות</li><li>זום וכותרות</li><li>קיצור ואיחוד סרטונים</li><li>וידאו AI, עד המכסה של מיוז</li></ul>
- <p class="extra"><b>רוצים יותר?</b> אפשר לחבר מנוי משלכם: קולבו או Higgsfield לעוד וידאו, HeyGen לתאום, Cartesia לקול משובט. רואים מה העלות לפני כל ייצור, ומאשרים.</p>
+<section class="twin" id="twinbox"><div class="wrap">
+ <h2>זו לא אני.</h2>
+ <video id="twin" poster="media/twin.jpg" muted loop playsinline aria-label="התאומה הדיגיטלית של איב מדברת למצלמה, עם כתוביות"></video>
+ <p class="say">זו התאומה הדיגיטלית שלי, מהקלטת קול של 5 שניות.</p>
+ <p class="sub">תאום דיגיטלי נראה כמוכם ומדבר במקומכם מול המצלמה, עם הקול שלכם או עם קול משובט. מגדירים אותו פעם אחת, ואחר כך רק מקריינים.</p>
+ <ul class="trio">
+  <li><h3>מגדירים פעם אחת</h3><p>תמונה טובה שקובעת את הפריים, וסרטון אימון באיכות טובה, עם קשר עין למצלמה לכל האורך.</p></li>
+  <li><h3>מכניסים רק קריינות</h3><p>מקליטים בעצמכם, או נותנים לקול המשובט שלכם לקרוא טקסט.</p></li>
+  <li><h3>שומרים, או ממשיכים לערוך</h3><p>כתוביות, קיצור שתיקות, זום ועוד.</p></li>
+ </ul>
+ <p class="note">התאום עובד דרך חשבון HeyGen שלכם, והמנוי שלו לא כלול במחיר. לפני כל ייצור רואים כמה הוא עולה, ומאשרים בלחיצה.</p>
+</div></section>
+
+<section class="shelf" id="shelf"><div class="wrap">
+ <h2>מדף ההשראה: הוא לומד את הסגנון שלכם</h2>
+ <p class="sub">שמים סרטון שאהבתם ואת הסרטון שלכם. האפליקציה עורכת לפי מה שהבינה, ואתם מתקנים בכמה סבבים. זה לא קורה במכה אחת, אבל כשהסגנון מדויק שומרים אותו, עם הפונט, הכתוביות והלוגו, ומשתמשים בו שוב.</p>
+ <div class="brand" id="brand">
+  <div class="shot"><img src="media/raw.jpg" alt=""><i>הלוגו שלכם</i><p>ככה זה נראה <em>כשזה שלכם</em></p></div>
+  <div class="pick">
+   <div role="group" aria-label="צבע"><span>צבע</span><button type="button" data-c="#3fd0ff" aria-pressed="true" aria-label="כחול" style="background:#3fd0ff"></button><button type="button" data-c="#C8FF3E" aria-pressed="false" aria-label="ליים" style="background:#C8FF3E"></button><button type="button" data-c="#FFD23F" aria-pressed="false" aria-label="צהוב" style="background:#FFD23F"></button><button type="button" data-c="#ffffff" aria-pressed="false" aria-label="לבן" style="background:#fff"></button></div>
+   <div role="group" aria-label="פונט"><span>פונט</span><button type="button" data-f="Heebo" aria-pressed="true" style="font-family:Heebo">היבו</button><button type="button" data-f="Rubik" aria-pressed="false" style="font-family:Rubik">רוביק</button><button type="button" data-f="Suez One" aria-pressed="false" style="font-family:'Suez One'">סואץ</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="open" id="freedom"><div class="wrap">
+ <h2>האפליקציה שלכם, פתוחה לשינויים</h2>
+ <p class="sub">זה לא מוצר סגור שכולם מקבלים בדיוק אותו דבר. אני נותנת לכם את כל הפיתוח שלי, פתוח, והעורך נבנה אצלכם. מי שרוצה משתמש בו כמו שהוא, ומי שרוצה הופך למפתח קטן של האפליקציה שלו.</p>
+ <ul class="trio">
+  <li><h3>מתאימים אותו אליכם</h3><p>מבקשים במילים פשוטות להוסיף, לשנות או להוריד משהו. לא צריך ידע טכני.</p></li>
+  <li><h3>מתלבטים? שואלים קודם</h3><p>בצ'אט העזרה שבתוך האפליקציה אפשר לבדוק אם שינוי כדאי, לפני שעושים אותו.</p></li>
+  <li><h3>הסתבכתם?</h3><p>יש בעורך שחזור לגרסה המקורית. אפשר לנסות בלי פחד להרוס.</p></li>
+ </ul>
+</div></section>
+
+<section class="extra" id="also"><div class="wrap">
+ <h2>ומה עוד הוא יודע לעשות</h2>
+ <div class="swap" id="swap">
+  <h3>להחליף סצנה אחת</h3><p>לא מתחילים מהתחלה. מתקנים רק את מה שלא יצא.</p>
+  <div class="scenes"><img src="media/s1.jpg" alt=""><img src="media/s2.jpg" alt=""><img src="media/s3b.jpg" alt="" id="bad"><img src="media/s4.jpg" alt=""></div>
+  <button class="btn" type="button" id="fix">להחליף רק את השלישית</button>
+  <p class="fine">הדמיה</p>
+ </div>
+ <ul class="mini">
+  <li><h3>לשמור על אותה דמות</h3><p>גיליון דמות קבוע נשמר ונכנס אוטומטית לכל ייצור AI.</p></li>
+  <li><h3>לתקן בלי לצאת מהאפליקציה</h3><p>כותבים או מקליטים הערה, ומאשרים את התוכנית לפני שמשהו משתנה.</p></li>
+  <li><h3>לעבוד לפי תמונות שלכם</h3><p>מצרפים תמונות רפרנס, עם הערה מה כל תמונה צריכה לעשות.</p></li>
+  <li><h3>לשמור עליכם מטעויות</h3><p>פרויקט נמחק רק אחרי שכותבים "מחיקה".</p></li>
+  <li><h3>להראות מה מוכן</h3><p>פרויקט בעבודה זוהר בכתום, פרויקט מוכן בירוק, עם כפתור צפייה.</p></li>
+  <li><h3>להסביר את עצמו</h3><p>סיור קצר בשפה פשוטה, שאפשר לדלג עליו.</p></li>
+ </ul>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+ <h2>איך זה עובד</h2>
+ <ol class="steps big3">
+  <li><h3>קונים ומקבלים פרומפט</h3><p>הוא מגיע אליכם למייל. זה הטקסט שבונה את העורך.</p></li>
+  <li><h3>מדביקים אותו במיוז שלכם</h3><p>העורך נבנה אצלכם, בתוך המיוז. אין עוד אפליקציה להוריד ואין אתר נוסף להירשם אליו.</p></li>
+  <li><h3>מעלים סרטון ובוחרים מסלול</h3><p>כשהסרטון מוכן, שומרים אותו לגלריה.</p></li>
+ </ol>
+ <p class="note"><b>מה זה מיוז?</b> הסוכן האישי של Meta. מדברים איתו בצ׳אט, והוא עושה דברים בשבילכם. אפשר להשתמש בו באייפון, באנדרואיד ובמחשב, ויש לו מסלול חינמי.</p>
+</div></section>
+
+<section class="free" id="subs"><div class="wrap">
+ <h2>מה חינם, ומה דורש מנוי</h2>
+ <p class="sub">את העריכות של היום-יום עושים בתוך מיוז, בלי לחבר שום דבר ובלי תשלום נוסף. מנוי צריך רק מי שרוצה את התוספות.</p>
+ <ul class="cost">
+  <li><span>כתוביות בעברית</span><b>חינם</b></li>
+  <li><span>חיתוך שתיקות, זום, כותרות</span><b>חינם</b></li>
+  <li><span>קיצור ואיחוד של סרטונים</span><b>חינם</b></li>
+  <li><span>וידאו AI במחולל של מיוז</span><b>חינם, עד המכסה של מיוז</b></li>
+ </ul>
+ <h3 class="mid">תוספות, רק למי שרוצה</h3>
+ <ul class="cost paid">
+  <li><span>עוד וידאו AI, אחרי המכסה</span><b>קולבו, כ-27 דולר בחודש<br>או Higgsfield, כ-19 דולר</b></li>
+  <li><span>תאום דיגיטלי</span><b>HeyGen, כ-29 דולר בחודש</b></li>
+  <li><span>קול משובט שקורא טקסט</span><b>Cartesia, כ-5 דולר בחודש</b></li>
+ </ul>
+ <p class="xtra">לקונים יש הנחה בקולבו. המנויים לא כלולים במחיר של העורך. המחירים משוערים, נכון לינואר 2027, וקובעות אותם החברות עצמן. לפני כל ייצור בתשלום העורך עוצר, מראה כמה זה עולה, ומחכה לאישור שלכם בלחיצה.</p>
 </div></section>
 
 <section class="buy" id="price"><div class="wrap"><div class="ticket">
  <h2>קונים פעם אחת, והוא שלכם</h2>
  <p class="sum">319<small> ₪</small></p>
+ <p class="fine">תשלום אחד, בלי מנוי.</p>
  <ul>
-  <li>העורך המלא, נבנה במיוז שלכם בהדבקה אחת</li>
-  <li>סקיל הפרומפטים שלי בפנים</li>
-  <li>שישה סגנונות וידאו, או כל סגנון שתתארו</li>
-  <li>לומד את הפונט, הצבעים והלוגו שלכם</li>
-  <li>משנים בו מה שרוצים, ותמיד אפשר לחזור למקור</li>
+  <li>הפרומפט שבונה את העורך במיוז שלכם</li>
+  <li>הסקיל שלי לכתיבת פרומפטים וליצירת וידאו AI, עם כל הניסיון שלי</li>
+  <li>שלושת המסלולים: כתוביות, עריכה וקריינות</li>
+  <li>עריכה ויצירת וידאו AI באותו מקום, במגוון סגנונות</li>
+  <li>יצירת וידאו חינמית במחולל של מיוז, עד המכסה שלו</li>
+  <li>עיצוב הבית המוכן, ומדף ההשראה</li>
+  <li>סגנון אישי, עם הפונט, הצבעים והלוגו שלכם</li>
+  <li>תאום דיגיטלי, למי שיש לו חשבון HeyGen</li>
+  <li>הנחה בקולבו, למי שרוצה עוד ייצור</li>
+  <li>חופש לשנות ולהתאים</li>
  </ul>
  <form id="form" novalidate>
   <label for="email">המייל שאליו נשלח את העורך</label>
   <input type="email" id="email" name="email" autocomplete="email" required>
   <label class="chk"><input type="checkbox" id="news"><span>אשמח לקבל במייל גם עדכונים והצעות. לא חובה, ואפשר להסיר בכל רגע.</span></label>
-  <p class="cancel"><strong>שימו לב: אחרי שהפרומפט נשלח אי אפשר לבטל את הקנייה.</strong> הוא נשלח מיד אחרי התשלום. אם יש בו פגם או שהוא לא מתאים למה שכתוב כאן, ההחזר מלא. <a href="#terms">לתקנון</a></p>
+  <p class="cancel"><strong>שימו לב: אחרי שהפרומפט נשלח אי אפשר לבטל את הקנייה.</strong> אם יש בו פגם או שהוא לא מתאים למה שכתוב כאן, ההחזר מלא. <a href="#terms">לתקנון</a></p>
   <button class="btn cta" type="submit">לקבל את העורך</button>
   <output id="msg" for="email"></output>
  </form>
+ <p class="fine">מדי פעם תצא גרסה משודרגת, בתשלום קטן. מי שלא רוצה לשדרג פשוט נשאר עם הגרסה שלו.</p>
 </div></div></section>
 
+<section class="know" id="know"><div class="wrap">
+ <h2>מה כדאי לדעת לפני שקונים</h2>
+ <ul class="mini">
+  <li><h3>AI לא מושלם</h3><p>דמות יכולה לצאת פחות דומה, ויד או חפץ יכולים להשתנות. לכן מאשרים תוכנית לפני הייצור, ומתקנים סצנה אחת בלי לייצר הכול מחדש.</p></li>
+  <li><h3>העריכה לא מיידית</h3><p>אין זמן קבוע, והוא משתנה מסרטון לסרטון. רואים התקדמות לאורך הדרך. ההתקנה הראשונה לוקחת יותר.</p></li>
+  <li><h3>יש מכסה לייצור החינמי</h3><p>כשמגיעים אליה אפשר לחכות שהיא תתאפס, או לחבר מחולל נוסף. לא חייבים.</p></li>
+  <li><h3>העורך חי במיוז שלכם</h3><p>הסרטונים נמצאים בחשבון שלכם, ולנו אין גישה אליהם. יש בעורך מחיקה אוטומטית שאפשר לכבות, אז כל סרטון מוכן שומרים לגלריה.</p></li>
+  <li><h3>מוזיקה מוכרת מוסיפים באינסטגרם</h3><p>העורך מוציא את הסרטון ערוך, ואת השיר מוסיפים בזמן ההעלאה.</p></li>
+ </ul>
+</div></section>
+
 <section class="more"><div class="in">
- <h2>רגע, שאלה</h2>
- <details><summary>מה זה מיוז?</summary><p>הסוכן האישי של Meta. מדברים איתו בצ׳אט, והוא עושה דברים בשבילכם על מחשב ענן ששייך לחשבון שלכם. אפשר להשתמש בו באייפון, באנדרואיד ובמחשב.</p></details> <details><summary>צריך לדעת לערוך?</summary><p>לא. מעלים סרטון, בוחרים סגנון ומקבלים אותו ערוך. מי שרוצה לדייק, יכול לתקן כל מילה ולהזיז כל כתובית.</p></details> <details><summary>צריך מחשב?</summary><p>לא. העורך בנוי לנייד. מחשב יכול לעזור למי שרוצה, אבל לא חובה.</p></details> <details><summary>זה עובד על הסרטונים שלי, או רק מייצר AI?</summary><p>גם וגם. אפשר כתוביות בלבד, עריכה חכמה של החומר שלכם, חיבור של כמה קליפים, או קריינות שהופכת לסרטון AI שלם. אפשר גם לשלב: הקבצים שלכם, ו-AI רק לרגעים החסרים.</p></details> <details><summary>כמה זמן לוקח לערוך סרטון?</summary><p>זה תלוי בסרטון ובמה שבוחרים לעשות: האורך שלו, גודל הקובץ, כמה חיתוכים ותיקונים מבקשים, ואם מייצרים וידאו ב-AI. כשיש עומס או מגבלת ייצור זה לוקח יותר. אנחנו לא מבטיחים זמן קבוע.</p></details> <details><summary>ואם אתחרט?</summary><p>אפשר לבטל רק כל עוד הפרומפט לא נשלח אליכם, והוא נשלח מיד אחרי התשלום. אחרי השליחה אי אפשר לבטל, כי הפרומפט כבר אצלכם. אם יש בעורך פגם או שהוא לא עובד כמו שכתוב כאן, ההחזר מלא גם אחרי השליחה. <a href="#terms">כל הפרטים בתקנון</a></p></details>
- <div class="big">
-  <details><summary>כל מה שהוא יודע לעשות</summary><dl><dt>לקצר סרטון ארוך</dt><dd>יש לכם 5 דקות? אומרים מה הפואנטה ובאיזה אורך רוצים, והוא מקצר.</dd><dt>לאחד כמה סרטונים</dt><dd>מעלים כמה קליפים ומקבלים סרטון אחד. אפשר כמובן גם לערוך סרטון בודד.</dd><dt>לערוך בסגנון אנימציה</dt><dd>בוחרים סגנון, והסרטון נערך לפיו.</dd><dt>כתוביות אוטומטיות בעברית</dt><dd>תמלול חזק בעברית, מובנה ובחינם.</dd><dt>ליצור וידאו בחינם</dt><dd>במחולל הווידאו של מיוז, עד מגבלת הייצור שלו.</dd><dt>מתאימים אותו אליכם</dt><dd>מבקשים במילים פשוטות להוסיף, לשנות או להוריד משהו, והעורך משתנה לפי הצרכים, הסגנון והטעם שלכם. לא צריך ידע טכני.</dd><dt>מתלבטים? שואלים קודם</dt><dd>בצ'אט העזרה שבתוך האפליקציה אפשר לבדוק אם שינוי כדאי, לפני שעושים אותו.</dd><dt>תמיד אפשר לחזור למקור</dt><dd>הסתבכתם או התחרטתם? משחזרים את הגרסה המקורית שעבדה. אפשר לנסות בלי פחד להרוס.</dd><dt>הוא זוכר את התיקונים שלכם</dt><dd>כל תיקון ודיוק נשמרים בתוך האפליקציה, כך שבפעם הבאה היא מתחילה קרוב יותר לטעם ולהרגלים שלכם.</dd><dt>לתקן מילה או פסקה</dt><dd>נוגעים בטקסט ומתקנים. הכתובית מתעדכנת בסרטון.</dd><dt>להזיז תזמון לפי גל הקול</dt><dd>רואים את הקול כגל, ומזיזים כל כתובית למקום המדויק שלה.</dd><dt>לעצב על המסך עצמו</dt><dd>גוררים את הכתובית באצבע לאיפה שרוצים.</dd><dt>להחליף את הסרטון, לא את העריכה</dt><dd>צילמתם טייק טוב יותר? מחליפים את חומר הגלם, והעריכה נשארת.</dd><dt>לעבוד ברקע</dt><dd>העריכה ממשיכה גם כשאתם בדברים אחרים.</dd><dt>לשמור הקלטות קריינות</dt><dd>הקלטה שעשיתם נשארת, ואפשר להשתמש בה שוב.</dd><dt>לתמלל בעברית בלי לשלם</dt><dd>תמלול מובנה, והקלטה שתומללה לא מתומללת שוב.</dd><dt>לתקן בלי לצאת מהאפליקציה</dt><dd>כותבים או מקליטים הערה, ומאשרים את התוכנית לפני שמשהו משתנה.</dd><dt>להראות מה מוכן</dt><dd>פרויקט בעבודה זוהר בכתום, פרויקט מוכן בירוק, עם כפתור צפייה.</dd><dt>לשמור עליכם מטעויות</dt><dd>פרויקט נמחק רק אחרי שכותבים "מחיקה", כדי שלא תמחקו בטעות.</dd><dt>להסביר את עצמו</dt><dd>סיור קצר בשפה פשוטה, שאפשר לדלג עליו.</dd><dt>לשמור על אותה דמות</dt><dd>גיליון דמות קבוע נשמר ונכנס אוטומטית לכל ייצור AI.</dd><dt>להחליף סצנה אחת</dt><dd>לא מתחילים מהתחלה. מתקנים רק את מה שלא יצא.</dd></dl></details>
-  <details><summary>מה כדאי לדעת לפני שקונים</summary><dl><dt>יצירת הווידאו חינמית, עד המגבלה של מיוז</dt><dd>במחולל של מיוז יש מגבלת ייצור. כשמגיעים אליה אפשר לחכות שהיא תתאפס, או לחבר מחולל נוסף ולשלם לו בקרדיטים, בהנחה. לא חייבים.</dd><dt>AI לא מושלם</dt><dd>דמות יכולה לצאת פחות דומה, יד או חפץ יכולים להשתנות, ודיבור בעברית בתוך וידאו מיוצר לא תמיד יציב. לכן מאשרים תוכנית לפני הייצור, ומתקנים סצנה אחת בלי לייצר הכול מחדש.</dd><dt>העורך חי במיוז שלכם, לא אצלנו</dt><dd>הסרטונים נמצאים בחשבון המיוז שלכם, ולנו אין גישה אליהם. הם נמחקים אוטומטית אחרי 4 ימים, ואפשר לכבות את זה בהגדרות. בכל מקרה כדאי לשמור לגלריה כל סרטון שמוכן.</dd><dt>העריכה לא מיידית</dt><dd>אין זמן עריכה קבוע, והוא משתנה מסרטון לסרטון. כתוביות בלבד הן בדרך כלל הכי מהירות. עריכה חכמה לוקחת יותר, וקריינות שהופכת לסרטון AI או תאום דיגיטלי לוקחים הכי הרבה, כי מחכים גם לייצור. רואים התקדמות, והפרויקט מסומן "בעבודה" או "מוכן", כדי שלא תנחשו אם זה נתקע. ההתקנה הראשונה לוקחת יותר.</dd><dt>התצוגה בדף קלה יותר מהסרטון עצמו</dt><dd>בתוך הדף רואים גרסה קלה, כדי שהיא תיטען מהר. לגלריה יורד הסרטון באיכות מלאה.</dd><dt>אפשר לשנות אותו, ותמיד לחזור למקור</dt><dd>רוצים משהו אחרת? מבקשים מהמיוז שלכם לשדרג את העורך. לא אהבתם? חוזרים לגרסה המקורית.</dd><dt>מנויים וקרדיטים חיצוניים לא כלולים</dt><dd>המחיר של העורך לא כולל מנוי או קרדיטים של קולבו, Higgsfield, HeyGen או Cartesia. הם רשות.</dd><dt>מוזיקה מוכרת מוסיפים באינסטגרם</dt><dd>העורך מוציא את הסרטון ערוך, ואת השיר מוסיפים בזמן ההעלאה.</dd></dl></details>
-  <details><summary>עוד שאלות</summary><div><details><summary>צריך לשלם על מיוז?</summary><p>יש למיוז מסלול חינמי, והעורך עובד גם בו. במסלול החינמי יש מכסת שימוש, אז מי שעורך הרבה יכול להגיע אליה ולחכות שהיא תתחדש.</p></details> <details><summary>מה ההבדל בין כתוביות בלבד לעריכה חכמה?</summary><p>כתוביות בלבד זה רק כתוביות, בלי שום חיתוך. חיתוך שתיקות, בחירת טייקים, זום, חיתוכים דינמיים, כותרת ומילות מפתח נמצאים בעריכה החכמה.</p></details> <details><summary>מה אם סצנה יצאה לא טוב?</summary><p>לא מייצרים הכול מחדש. נכנסים לשורה של הסצנה, כותבים הערה או מחליפים רק אותה, רואים תוכנית ועלות, ומאשרים.</p></details> <details><summary>איך עובד התאום הדיגיטלי?</summary><p>מגדירים פעם אחת תמונה קבועה וסרטון אימון טוב, עם קשר עין למצלמה. אחר כך מכניסים קריינות ומקבלים סרטון עם התאום, לשמירה או להמשך עריכה. צריך חשבון HeyGen פעיל, עם קרדיטים ומקום פנוי לתאום.</p></details> <details><summary>חייבים חשבון בקולבו, ב-Higgsfield או ב-HeyGen?</summary><p>לא כדי להתחיל. יצירת הווידאו חינמית במחולל של מיוז. קולבו ו-Higgsfield הם למי שהייצור החינמי נגמר לו ורוצה להמשיך, ויש לקונים הנחה. HeyGen הוא רק למי שרוצה תאום דיגיטלי, ו-Cartesia רק למי שרוצה שהקול המשובט שלו יקרא טקסט.</p></details> <details><summary>כמה עולים המנויים הנוספים?</summary><div><p style="padding-bottom:10px">קודם כול: לא חייבים אף אחד מהם. את העריכות של היום-יום עושים בחינם בתוך מיוז. למי שרוצה את התוספות, אלה מחירי הבסיס לחודש נכון לינואר 2027. <strong>המחירים משוערים ויכולים להשתנות.</strong></p><p style="padding-bottom:10px">HeyGen, לתאום דיגיטלי: כ-29 דולר.<br>קולבו, למחוללי וידאו נוספים: כ-27 דולר, ולקונים יש הנחה.<br>Higgsfield, למחוללי וידאו נוספים: כ-19 דולר.<br>Cartesia, לקול משובט: כ-5 דולר.</p><p>את המחירים קובעות החברות עצמן, לא אנחנו. לפני שנרשמים, בודקים את המחיר העדכני באתר של כל אחת.</p></div></details> <details><summary>מה מקבלים, ומה לא כלול?</summary><p>מקבלים את העורך להתקנה במיוז שלכם, עם סקיל כתיבת הפרומפטים שלי בפנים. לא כלולים מנויים וקרדיטים של קולבו, Higgsfield, HeyGen או Cartesia.</p></details> <details><summary>מה זה קולבו?</summary><p>קולבו זה כמו קניון, ומחוללי הווידאו הם כמו החנויות בפנים: כל חנות מייצרת משהו אחר, ובמחיר אחר.</p></details> <details><summary>יש הגבלה על גודל הסרטון?</summary><p>כן, והיא של מיוז. בדפדפן אפשר להעלות בערך 100MB לסרטון, ובאפליקציה הגבול יכול להיות אחר. סרטון גדול יותר אפשר לחלק.</p></details> <details><summary>מי רואה את הסרטונים שלי?</summary><p>אנחנו לא. הם נשמרים במיוז שלכם, בשרתים של Meta ולפי מדיניות הפרטיות שלה. אם מחברים את קולבו או Higgsfield, מה ששולחים לייצור מגיע גם אליהם, לפי המדיניות שלהם.</p></details> <details><summary>מה קורה כשיוצאת גרסה חדשה?</summary><p>מי שנמצא ברשימת הדיוור יקבל הצעה לשדרג בתשלום קטן. אין התחייבות, והגרסה שקניתם נשארת אצלכם.</p></details></div></details>
-  <details id="terms"><summary>תקנון וביטולים</summary><div class="terms"><p class="todo">טיוטה לאישור של איב. לא בתוקף, ועוד לא עברה בדיקה משפטית.</p>
+ <h2>שאלות נפוצות</h2>
+ <details><summary>מה זה מיוז?</summary><p>הסוכן האישי של Meta. מדברים איתו בצ׳אט, והוא עושה דברים בשבילכם על מחשב ענן ששייך לחשבון שלכם. אפשר להשתמש בו באייפון, באנדרואיד ובמחשב.</p></details><details><summary>צריך לשלם על מיוז?</summary><p>יש למיוז מסלול חינמי, ויש בו מכסת שימוש. מי שעורך הרבה יכול להגיע אליה ולחכות שהיא תתחדש.</p></details><details><summary>צריך לדעת לערוך?</summary><p>לא. מעלים סרטון, בוחרים סגנון ומקבלים אותו ערוך. מי שרוצה לדייק, יכול לתקן כל מילה ולהזיז כל כתובית.</p></details><details><summary>צריך מחשב?</summary><p>לא. העורך בנוי לנייד. מחשב יכול לעזור למי שרוצה, אבל לא חובה.</p></details><details><summary>זה עובד על הסרטונים שלי, או רק מייצר AI?</summary><p>גם וגם. אפשר כתוביות בלבד, עריכה חכמה של החומר שלכם, חיבור של כמה קליפים, או קריינות שהופכת לסרטון AI שלם. אפשר גם לשלב: הקבצים שלכם, ו-AI רק לרגעים החסרים.</p></details><details><summary>מה ההבדל בין כתוביות בלבד לעריכה חכמה?</summary><p>כתוביות בלבד זה רק כתוביות, בלי שום חיתוך. חיתוך שתיקות, בחירת טייקים, זום, חיתוכים דינמיים, כותרת ומילות מפתח נמצאים בעריכה החכמה.</p></details><details><summary>כמה זמן לוקח לערוך סרטון?</summary><p>זה תלוי בסרטון ובמה שבוחרים לעשות: האורך שלו, גודל הקובץ, כמה חיתוכים ותיקונים מבקשים, ואם מייצרים וידאו ב-AI. כשיש עומס או מגבלת ייצור זה לוקח יותר. אנחנו לא מבטיחים זמן קבוע.</p></details><details><summary>מה אם סצנה יצאה לא טוב?</summary><p>לא מייצרים הכול מחדש. נכנסים לשורה של הסצנה, כותבים הערה או מחליפים רק אותה, רואים תוכנית ועלות, ומאשרים.</p></details><details><summary>איך עובד התאום הדיגיטלי?</summary><p>מגדירים פעם אחת תמונה קבועה וסרטון אימון טוב, עם קשר עין למצלמה. אחר כך מכניסים קריינות ומקבלים סרטון עם התאום, לשמירה או להמשך עריכה. צריך חשבון HeyGen פעיל, עם קרדיטים ומקום פנוי לתאום.</p></details><details><summary>חייבים חשבון בקולבו, ב-Higgsfield או ב-HeyGen?</summary><p>לא כדי להתחיל. יצירת הווידאו חינמית במחולל של מיוז. קולבו ו-Higgsfield הם למי שהייצור החינמי נגמר לו ורוצה להמשיך, ויש לקונים הנחה. HeyGen הוא רק למי שרוצה תאום דיגיטלי, ו-Cartesia רק למי שרוצה שהקול המשובט שלו יקרא טקסט.</p></details><details><summary>כמה עולים המנויים הנוספים?</summary><div><p style="padding-bottom:10px">קודם כול: לא חייבים אף אחד מהם. את העריכות של היום-יום עושים בחינם בתוך מיוז. למי שרוצה את התוספות, אלה מחירי הבסיס לחודש נכון לינואר 2027. <strong>המחירים משוערים ויכולים להשתנות.</strong></p><p style="padding-bottom:10px">HeyGen, לתאום דיגיטלי: כ-29 דולר.<br>קולבו, למחוללי וידאו נוספים: כ-27 דולר, ולקונים יש הנחה.<br>Higgsfield, למחוללי וידאו נוספים: כ-19 דולר.<br>Cartesia, לקול משובט: כ-5 דולר.</p><p>את המחירים קובעות החברות עצמן, לא אנחנו. לפני שנרשמים, בודקים את המחיר העדכני באתר של כל אחת.</p></div></details><details><summary>מה מקבלים, ומה לא כלול?</summary><p>מקבלים את העורך להתקנה במיוז שלכם, עם סקיל כתיבת הפרומפטים שלי בפנים. לא כלולים מנויים וקרדיטים של קולבו, Higgsfield, HeyGen או Cartesia.</p></details><details><summary>מה זה קולבו?</summary><p>קולבו זה כמו קניון, ומחוללי הווידאו הם כמו החנויות בפנים: כל חנות מייצרת משהו אחר, ובמחיר אחר.</p></details><details><summary>יש הגבלה על גודל הסרטון?</summary><p>כן, והיא של מיוז. בדפדפן אפשר להעלות בערך 100MB לסרטון, ובאפליקציה הגבול יכול להיות אחר. סרטון גדול יותר אפשר לחלק.</p></details><details><summary>מי רואה את הסרטונים שלי?</summary><p>אנחנו לא. הם נשמרים במיוז שלכם, בשרתים של Meta ולפי מדיניות הפרטיות שלה. אם מחברים את קולבו או Higgsfield, מה ששולחים לייצור מגיע גם אליהם, לפי המדיניות שלהם.</p></details><details><summary>מה קורה כשיוצאת גרסה חדשה?</summary><p>מי שנמצא ברשימת הדיוור יקבל הצעה לשדרג בתשלום קטן. אין התחייבות, והגרסה שקניתם נשארת אצלכם.</p></details><details><summary>ואם אתחרט?</summary><p>אפשר לבטל רק כל עוד הפרומפט לא נשלח אליכם, והוא נשלח אחרי התשלום. אחרי השליחה אי אפשר לבטל, כי הפרומפט כבר אצלכם. אם יש בעורך פגם או שהוא לא עובד כמו שכתוב כאן, ההחזר מלא גם אחרי השליחה. <a href="#terms">כל הפרטים בתקנון</a></p></details>
+ <div class="big"><details id="terms"><summary>תקנון וביטולים</summary><div class="terms"><p>התקנון ייכנס לתוקף עם פתיחת המכירה.</p>
  <h3>1. מה קונים</h3>
  <p>"העורך של איב" הוא פרומפט, כלומר טקסט שמדביקים במיוז והוא בונה שם עורך וידאו. קונים פעם אחת, בלי מנוי לעורך. המחיר ואמצעי התשלום הם מה שמוצג בעמוד התשלום. הרכישה היא מגיל 18, או באישור הורה.</p>
  <h3>2. איך מקבלים</h3>
- <p>הפרומפט נשלח למייל שמסרתם, מיד אחרי התשלום. לא הגיע בתוך 24 שעות? כתבו לנו.</p>
+ <p>הפרומפט נשלח למייל שמסרתם, אחרי התשלום. לא הגיע בתוך 24 שעות? כתבו לנו.</p>
  <h3>3. ביטול והחזר</h3>
  <p>אפשר לבטל בתוך 14 ימים מהקנייה, כל עוד הפרומפט לא נשלח אליכם. נחזיר את הכסף בתוך 14 ימים מהודעת הביטול, בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם.</p>
- <p><strong>אחרי שהפרומפט נשלח אי אפשר לבטל.</strong> הוא נשלח מיד אחרי התשלום, ומרגע שהגיע אליכם אי אפשר להחזיר אותו.</p>
+ <p><strong>אחרי שהפרומפט נשלח אי אפשר לבטל.</strong> מרגע שהגיע אליכם אי אפשר להחזיר אותו.</p>
  <p>אם יש בעורך פגם, אם הוא לא מתאים למה שכתוב בדף או אם לא קיבלתם אותו בזמן, ההחזר מלא ובלי דמי ביטול, גם אחרי שהפרומפט נשלח. נשמח קודם לנסות לתקן, אבל לא חייבים לחכות לתיקון.</p>
  <p>זכויות ביטול מיוחדות שהחוק נותן לאזרחים ותיקים, לאנשים עם מוגבלות ולעולים חדשים נשמרות.</p>
  <p>אחרי ביטול מפסיקים להשתמש בעורך ומוחקים את הפרומפט.</p>
@@ -292,80 +560,96 @@ footer{padding:30px 20px 46px;border-top:1px solid var(--line);color:var(--mute)
  <h3>8. פרטיות</h3>
  <p>הסרטונים שלכם לא מגיעים אלינו. המייל משמש אותנו לשלוח את העורך ולתת שירות. עדכונים והצעות נשלח רק למי שסימן שהוא רוצה, ואפשר להסיר בכל רגע.</p>
  <h3>9. מה קודם למה</h3>
- <p>אם משהו בתקנון סותר זכות שהחוק נותן לכם, החוק קובע.</p>
- <h3>10. פרטי העסק</h3>
- <p class="todo">יתווסף לפני ההשקה: שם העסק, מספר העוסק, כתובת, טלפון ומייל, כמו בתקנון של קורס ה-AI.</p>
-</div></details>
- </div>
+ <p>אם משהו בתקנון סותר זכות שהחוק נותן לכם, החוק קובע.</p></div></details></div>
 </div></section>
 
 <section class="end"><div class="wrap">
- <h2>הסרטון הבא כבר אצלכם בגלריה.</h2>
- <p class="sub">הוא רק מחכה שמישהו יערוך אותו.</p>
+ <h2>צילמתם סרטון טוב.</h2>
+ <p class="sub">חסר רק מי שיערוך אותו.</p>
  <a class="btn cta" href="#price">אני רוצה את העורך</a>
 </div></section>
 </main>
 <footer><p>העורך של איב. נבנה על ידי איב הרוש. <a href="#terms">תקנון וביטולים</a> · <a href="https://evecontent.co.il/privacy/">מדיניות פרטיות</a></p><p>מיוז הוא מוצר של Meta. העורך הוא מוצר עצמאי, ו-Meta לא קשורה אליו.</p></footer>
 <script>
 {
-const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// סרטונים: קובץ רגיל באתר, או מתוך הדף עצמו כשהכול בקובץ אחד
-const urls={};
-function src(n){
-  const e=$('m-'+n); if(!e)return 'media/'+n+'.mp4';
-  if(!urls[n]){const b=atob(e.textContent.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);urls[n]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}))}
-  return urls[n];
-}
+const $=i=>document.getElementById(i), all=(s,r=document)=>[...r.querySelectorAll(s)], still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
 
-// פתיחה: אותו בוקר ממשיך, והסגנון מתחלף
-const tabs=[...$('acc').children]; let cur=1, seen=false, auto=!still, timer=0;
-function video(b){
-  let v=b.querySelector('video');
-  if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(b.dataset.v);b.insertBefore(v,b.querySelector('span'))}
+// סגנונות: רק הסרטון שבמרכז רץ, הבא נטען מראש
+const cards=all('#reel li'), dots=$('dots'); let cur=-1, seen=false;
+dots.innerHTML=cards.map(()=>'<i></i>').join('');
+function clip(c){
+  let v=c.querySelector('video');
+  if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src='media/'+c.dataset.v+'.mp4';v.onplaying=()=>v.classList.add('play');c.firstElementChild.append(v)}
   return v;
 }
-function show(i){
-  const old=tabs[cur].querySelector('video'), t=old?old.currentTime:0;
-  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-  cur=i; if(!seen||still)return;
-  const v=video(tabs[i]); if(old&&old!==v)old.pause();
-  const start=()=>{try{v.currentTime=t%(v.duration||10)}catch(e){}play(v)};
-  v.onplaying=()=>v.classList.add('on');
-  v.readyState>0?start():v.addEventListener('loadedmetadata',start,{once:true});
-  const n=tabs[(i+1)%tabs.length]; setTimeout(()=>video(n),300);
+function center(){
+  const r=$('reel').getBoundingClientRect(), m=r.left+r.width/2; let best=0, d=1e9;
+  const max=$('reel').scrollWidth-$('reel').clientWidth, at=Math.abs($('reel').scrollLeft);
+  cards.forEach((c,i)=>{const b=c.getBoundingClientRect(), x=Math.abs(b.left+b.width/2-m);if(x<d){d=x;best=i}});
+  if(max>4&&at<8)best=0; if(max>4&&max-at<8)best=cards.length-1;
+  return best;
 }
-function loop(){clearInterval(timer);if(auto&&seen)timer=setInterval(()=>show((cur+1)%tabs.length),2600)}
-tabs.forEach((b,i)=>b.onclick=()=>{auto=false;loop();show(i)});
+function pick(i){
+  if(i!==cur){cards.forEach((c,k)=>{c.classList.toggle('on',k===i);if(k!==i){const v=c.querySelector('video');if(v)v.pause()}});[...dots.children].forEach((e,k)=>e.classList.toggle('on',k===i));cur=i}
+  if(seen&&!still){play(clip(cards[i]));const n=cards[i+1];if(n)setTimeout(()=>clip(n),500)}
+}
+let tick=0;
+$('reel').addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>pick(center()),90)},{passive:true});
+cards.forEach((c,i)=>c.addEventListener('click',()=>{c.scrollIntoView({behavior:still?'auto':'smooth',inline:'center',block:'nearest'});seen=true;pick(i)}));
+pick(0);
+
+// כתוביות: גרירה, ומילה-מילה או שורה
+const line=['צילמתי.','עכשיו','מי','יערוך','את זה?'], cc=$('ccap'); let mode=1, w=0;
+function draw(){cc.innerHTML=line.map((t,i)=>mode&&i>w?'':`<span class="${mode&&i===w?'n':''}">${t}</span>`).join(' ')}
+draw(); if(!still)setInterval(()=>{if(mode){w=(w+1)%(line.length+2);if(w<line.length)draw()}},480); else{w=4;draw()}
+function setMode(m){mode=m;w=m?0:4;draw();$('byword').setAttribute('aria-pressed',!!m);$('byline').setAttribute('aria-pressed',!m)}
+$('byword').onclick=()=>setMode(1); $('byline').onclick=()=>setMode(0);
+let y=66; const place=v=>{y=Math.max(6,Math.min(80,v));cc.style.top=y+'%';cc.setAttribute('aria-valuenow',Math.round(100-y))};
+let from=null;
+cc.addEventListener('pointerdown',e=>{from=[e.clientY,y];cc.setPointerCapture(e.pointerId)});
+cc.addEventListener('pointermove',e=>{if(from)place(from[1]+(e.clientY-from[0])/$('cshot').clientHeight*100)});
+for(const t of['pointerup','pointercancel'])cc.addEventListener(t,()=>{from=null});
+cc.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();place(y+(e.key==='ArrowUp'?-4:4))}});
 
 // עריכה בלחיצה
 const parts=[[9],[7,1],[12],[5,1],[8],[10,1],[13],[4,1],[9],[8,1],[11],[4,1]];
-$('tl').innerHTML=parts.map(([w,g])=>`<i${g?' class="g"':''} style="width:${w*.84}%"></i>`).join('');
+$('tl').innerHTML=parts.map(([n,g])=>`<i${g?' class="g"':''} style="width:${n*.84}%"></i>`).join('');
 const words=[...$('cap').children]; let busy=0;
-function clock(a,b){if(still){$('clock').textContent='0:'+b;return}clearInterval(clock.id);let n=a;const s=a>b?-1:1,id=clock.id=setInterval(()=>{n+=s;$('clock').textContent='0:'+String(n).padStart(2,'0');if(n===b)clearInterval(id)},26)}
-function edit(){
+function clock(a,b){clearInterval(clock.id);if(still){$('clock').textContent='0:'+b;return}let n=a;const s=a>b?-1:1,id=clock.id=setInterval(()=>{n+=s;$('clock').textContent='0:'+String(n).padStart(2,'0');if(n===b)clearInterval(id)},26)}
+$('go').onclick=()=>{
   const me=++busy, on=$('cut').classList.toggle('done');
-  words.forEach(w=>w.className='');
+  words.forEach(x=>x.className='');
   $('go').textContent=on?'להחזיר למקור':'לערוך';
   $('state').textContent=on?'בלי שתיקות, עם זום וכתוביות':'הפסים האדומים הם שתיקות';
   clock(on?41:25,on?25:41);
-  if(on)words.forEach((w,i)=>setTimeout(()=>{if(me===busy)words.forEach((x,k)=>x.className=k<i?'v':k===i?'v n':'')},still?0:700+i*420));
-}
-$('go').onclick=edit;
+  if(on)words.forEach((x,i)=>setTimeout(()=>{if(me===busy)words.forEach((z,k)=>z.className=k<i?'v':k===i?'v n':'')},still?0:700+i*420));
+};
+
+// הסגנון שלכם
+const shot=document.querySelector('#brand .shot');
+all('#brand .pick button').forEach(b=>b.onclick=()=>{
+  all('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(b.dataset.c){shot.style.setProperty('--c',b.dataset.c);shot.querySelector('p').style.setProperty('--c',b.dataset.c)}
+  else shot.querySelector('p').style.fontFamily=`'${b.dataset.f}',Heebo,sans-serif`;
+});
+
+// סצנה אחת
+$('fix').onclick=()=>{const ok=$('bad').classList.toggle('ok');$('bad').src='media/'+(ok?'s3':'s3b')+'.jpg';$('fix').textContent=ok?'להחזיר':'להחליף רק את השלישית'};
 
 // סרטונים רצים רק כשרואים אותם
 const tw=$('twin');
 const eye=new IntersectionObserver(es=>{for(const e of es){
-  if(e.target===tw){if(still)continue;if(e.isIntersecting){if(!tw.src)tw.src=src('twin');play(tw)}else tw.pause()}
-  else{seen=e.isIntersecting;if(seen)show(cur);else{const v=tabs[cur].querySelector('video');if(v)v.pause()}loop()}
+  if(e.target===tw){if(still)continue;if(e.isIntersecting){if(!tw.src)tw.src='media/twin.mp4';play(tw)}else tw.pause()}
+  else{seen=e.isIntersecting;if(seen)pick(center());else all('#reel video').forEach(v=>v.pause())}
 }},{threshold:.15});
-eye.observe(tw); eye.observe($('acc'));
-tw.onclick=()=>{if(!tw.src)tw.src=src('twin');tw.paused?play(tw):tw.pause()};
+eye.observe(tw); eye.observe($('reel'));
+tw.onclick=()=>{if(!tw.src)tw.src='media/twin.mp4';tw.paused?play(tw):tw.pause()};
 
 // קישור לתקנון פותח אותו
 const terms=()=>{if(location.hash==='#terms')$('terms').open=true};
 addEventListener('hashchange',terms);terms();
-for(const a of document.querySelectorAll('a[href="#terms"]'))a.addEventListener('click',()=>{$('terms').open=true});
+for(const a of all('a[href="#terms"]'))a.addEventListener('click',()=>{$('terms').open=true});
 
 // רכישה: כאן ייכנס קישור התשלום. כל עוד הוא ריק, שום דבר לא נשלח ולא נשמר
 const PAY_URL='';
